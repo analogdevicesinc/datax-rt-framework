@@ -574,7 +574,7 @@ install:
 gits:
   - name: datax-rt-framework
     url: https://github.com/analogdevicesinc/datax-rt-framework.git
-    commit: main
+    commit: v0.4.0-b.1
     group: [datax-rt]
 
   - name: toolchains/msdk
