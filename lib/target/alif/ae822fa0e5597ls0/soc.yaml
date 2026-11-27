@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+family: alif
+
+subsystems:
+  ae822fa0e5597ls0/rtss_he:
+    arch: arm
+    toolchain:
+      zephyr: zephyr
+  ae822fa0e5597ls0/rtss_hp:
+    arch: arm
+    toolchain:
+      zephyr: zephyr
+  ae822fa0e5597ls0/apss:
+    arch: arm
+    toolchain:
+      posix:
+        variant: alif-apss-linux
+        env: [ALIF_APSS_SYSROOT]

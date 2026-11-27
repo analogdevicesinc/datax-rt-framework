@@ -1,0 +1,43 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: gain
+  type: double
+  default: 1.0
+  validation:
+    bounds: [0.0, 10.0]
+- id: step
+  type: int
+  default: 4
+  validation:
+    multiple-of: 2
+- id: level
+  type: float
+  default: 0.5
+  validation:
+    gt: 0.0
+- id: ceiling
+  type: float
+  default: 0.9
+  validation:
+    lt: 1.0
+- id: min-gain
+  type: double
+  default: 0.0
+  validation:
+    gt-eq: 0.0
+- id: max-gain
+  type: double
+  default: 10.0
+  validation:
+    lt-eq: 10.0
+- id: threshold
+  type: double
+  default: 5.0
+  validation:
+    ne: 0.0
+- id: priority
+  type: int
+  default: 1
+  validation:
+    one-of: [1, 2, 3]

@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: ext-gain
+type: node
+description: >
+  Multiplies each float sample by the gain parameter k. A stand-in for external algorithm C code.
+
+parameters:
+  definitions:
+    - id: k
+      type: float
+      default: 2.0
+      description: "Gain applied to each sample"
+
+dataflow:
+  input: [float]
+  output: [float]
+
+build:
+  class-name: ExtGainNode
+  header: ext_gain_node.hpp
+  cmake-module: ext_gain_node

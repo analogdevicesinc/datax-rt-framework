@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: iio-source
+type: node
+description: >
+  IIO source node reading interleaved samples from a no-OS IIO device
+  buffer and producing a deinterleaved int32_t output buffer.
+
+parameters:
+  definitions:
+    - id: buffer-size
+      type: uint
+      default: 32
+      description: "Number of samples per channel in the output buffer"
+      validation:
+        bounds: [1, 1024]
+    - id: nb-channels
+      type: uint
+      default: 1
+      description: "Number of channels to acquire from the IIO device"
+
+dataflow:
+  output: [int32_t]
+
+build:
+  class-name: IIOSourceNode
+  header: modules/iio/iio_source_node.hpp
+  cmake-module: iio_source
+  needs-iio-server: true
+  zephyr:
+    kconfig:
+      - CONFIG_NEWLIB_LIBC=y

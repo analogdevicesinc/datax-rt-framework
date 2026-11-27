@@ -1,0 +1,287 @@
+{% include "snippets/license_header_star.j2" %}
+{% set iio = view.iio %}
+{% set has_iio = iio is not none %}
+{% set is_multi_target = targets | length > 1 %}
+{% set is_parent = view.role == "parent" %}
+{% set is_child = view.role == "child" %}
+{% set has_endpoints = view.endpoints | length > 0 %}
+{% set in_process_peers = view.in_process_peers | default([]) %}
+{% set is_in_process = in_process_peers | length > 0 %}
+{% set in_process_endpoints = view.endpoints | selectattr("link_descriptor_id", "equalto", "in-process") | list %}
+{% set port_endpoints = view.endpoints | rejectattr("link_descriptor_id", "equalto", "in-process") | list %}
+{# NodeFactory entries for one target's nodes; each starts with a newline, so call at the end of the NodeFactory() line #}
+{% macro factory_entries(target, host) %}
+{% for node in chains | nodes_for(target) %}
+{% if node.is_external %}
+{{ "\n" }}        .add<{{ node.class_name }}>({{ node.enum_name }}, "{{ node.id | id_normalize }}", ext_{{ node.enum_name }}_desc)
+{%- elif node.component.build.needs_iio_server %}
+{{ "\n" }}        .add({{ node.enum_name }}, "{{ node.id | id_normalize }}", [&s_server](NodeId id, atl::String name) {
+            return atl::make_unique<{{ node.component.build.class_name }}>(id, atl::move(name), s_server);
+        })
+{%- elif node.component.build.needs_host_id %}
+{{ "\n" }}        .add<{{ node.component.build.class_name }}>({{ node.enum_name }}, "{{ node.id | id_normalize }}", HostId{{ host }})
+{%- else %}
+{{ "\n" }}        .add<{{ node.component.build.class_name }}>({{ node.enum_name }}, "{{ node.id | id_normalize }}")
+{%- endif %}
+{% endfor %}
+{% endmacro %}
+{# Port and link construction for each endpoint; emits whole lines, so call it directly before the line that follows #}
+{% macro port_links(endpoints, host) %}
+{% for ep in endpoints %}
+{% for p in ep.ports %}
+{% if p.factory == "dt_alias" %}
+    auto {{ ep.peer_id }}_{{ p.slot }} = atl::make_unique<{{ p.class_name }}>(DEVICE_DT_GET(DT_ALIAS({{ p.config.device }})), {{ p.config.baud }});
+{% elif p.factory != "create" %}
+    auto {{ ep.peer_id }}_{{ p.slot }} = {{ p.class_name }}::{{ p.factory }}({{ p.config.vid }}, {{ p.config.pid }}, {{ p.config.baud }});
+{% elif "host" in p.config %}
+    auto {{ ep.peer_id }}_{{ p.slot }} = atl::make_unique<{{ p.class_name }}>("{{ p.config.host }}", {{ p.config.port }});
+{% else %}
+    auto {{ ep.peer_id }}_{{ p.slot }} = atl::make_unique<{{ p.class_name }}>("{{ p.config.device }}", {{ p.config.baud }});
+{% endif %}
+{% endfor %}
+    auto {{ ep.peer_id }}_link = atl::make_rc<{{ ep.link_class }}>(HostId{{ host }}, {% for p in ep.ports %}atl::move({{ ep.peer_id }}_{{ p.slot }}), {% endfor %}PIPELINE.manager_host);
+{% if "handshake-timeout-ms" in ep.link_config %}
+    {{ ep.peer_id }}_link->set_handshake_timeout({{ ep.link_config["handshake-timeout-ms"] }});
+{% endif %}
+{% endfor %}
+{% endmacro %}
+{# IIO tap entry of the parent's NodeFactory; emits whole lines, so call it directly before the closing ";" #}
+{% macro iio_tap_entry() %}
+{% if is_parent and iio and iio.sink_class_name %}
+        .add(NodeIioTap, "IIO_TAP", [&s_server](NodeId id, atl::String name) {
+            return atl::make_unique<{{ iio.sink_class_name }}>(id, atl::move(name), s_server);
+        })
+{% endif %}
+{% endmacro %}
+{# Start the parent's pipeline (and IIO, when enabled) and run its poll loop; call with "-}}" #}
+{% macro parent_run() %}
+{% if has_iio %}
+    auto iio_server = IioServer::create(*pipeline_manager, PIPELINE);
+    s_server = iio_server.get();
+    pipeline_manager->init_tap(
+        NodeIioTap,
+        {
+{% for k, v in (iio.parameters or {}).items() %}
+            ParameterValue{.name = "{{ k | replace('-', '_') }}", .value = "{{ v }}"},
+{% endfor %}
+        }
+    );
+    pipeline_manager->set_state(ChainState::IDLE);
+    pipeline_manager->set_state(ChainState::RUNNING);
+
+    // Poll a few times so the chains initialize
+    for (int i = 0; i < 100; ++i) {
+        pipeline_manager->poll();
+    }
+    iio_server->init_iio();
+{% else %}
+    pipeline_manager->set_state(ChainState::IDLE);
+    pipeline_manager->set_state(ChainState::RUNNING);
+{% endif %}
+    while (true) {
+        pipeline_manager->poll();
+{% if has_iio %}
+        iio_server->run_iio_step();
+{% endif %}
+        Thread::sleep_ms(1);
+    }
+{% endmacro %}
+
+{# Includes #}
+#include "core/logging.hpp"
+DXRT_LOG_MODULE_REGISTER(main, DXRT_LOG_LEVEL);
+
+#include "core/node_factory.hpp"
+#include "host_config.hpp"
+
+{# Headers for node types — deduplicated across all targets in this binary #}
+{% set _all_node_targets = [view.id] + (in_process_peers | map(attribute="id") | list) %}
+{% set _node_includes = [] %}
+{% for target_id in _all_node_targets %}
+{% for node in chains | nodes_for(target_id) %}
+{% if node.include not in _node_includes %}{% set _ = _node_includes.append(node.include) %}{% endif %}
+{% endfor %}
+{% endfor %}
+{% for inc in _node_includes | sort %}
+#include "{{ inc }}"
+{% endfor %}
+
+{% set external_nodes = chains | external_nodes_for(_all_node_targets) %}
+{% if external_nodes %}
+{# Algorithm headers declaring the external C symbols. #}
+extern "C" {
+{% for inc in external_nodes | map(attribute="external") | map(attribute="include") | unique %}
+{% if inc is string and inc | trim %}
+#include "{{ inc }}"
+{% endif %}
+{% endfor %}
+}
+{% endif %}
+
+{% if is_parent %}
+#include "core/thread.hpp"
+{% endif %}
+{% if (port_endpoints or is_in_process) and is_parent %}
+#include "modules/thread_per_task_executor.hpp"
+{% endif %}
+{% if has_iio and is_parent %}
+#include "modules/iio/iio_server.hpp"
+{% if iio.sink_header %}
+#include "{{ iio.sink_header }}"
+{% endif %}
+{% endif %}
+#include "core/pipeline_runner.hpp"
+
+{% if has_endpoints %}
+{% for header in view.link_headers %}
+#include "{{ header }}"
+{% endfor %}
+{% if is_in_process %}
+{% for peer in in_process_peers %}
+{% for header in peer.link_headers %}
+{% if header not in view.link_headers %}
+#include "{{ header }}"
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% endif %}
+{% else %}
+#include "core/local_link.hpp"
+{% endif %}
+{% if platform == "noos" %}
+#include <new>
+#include <mxc_sys.h>
+#include "target/maxim/max32690/console.hpp"
+{% endif %}
+
+using namespace {{ namespace }};
+
+{% for node in external_nodes %}
+{% set ext = node.external %}
+{% set tag = "ext_" ~ node.enum_name %}
+{% set algo_params = ext.get("algo-params") or [] %}
+{% if algo_params %}
+static const AlgorithmParameter {{ tag }}_params[] = {
+{% for p in algo_params %}
+    {"{{ p | replace('-', '_') }}", &{{ p | replace('-', '_') }}},
+{% endfor %}
+};
+{% endif %}
+static AlgorithmDescriptor {{ tag }}_desc{
+    .initialize = {{ ext.get("initialize") or "nullptr" }},
+    .step = {{ ext.step }},
+    .terminate = {{ ext.get("terminate") or "nullptr" }},
+    .ext_inputs = &{{ ext["input-symbol"] }},
+    .ext_outputs = &{{ ext["output-symbol"] }},
+    .num_inputs = {{ ext.get("num-inputs") or 1 }},
+    .num_outputs = {{ ext.get("num-outputs") or 1 }},
+    .element_size = sizeof({{ ext.get("element-type") or "double" }}),
+    .in_block = {{ ext.get("in-block", 1) }},
+    .out_block = {{ ext.get("out-block", 1) }},
+{% if algo_params %}
+    .params = {{ tag }}_params,
+    .num_params = {{ algo_params | length }},
+{% else %}
+    .params = nullptr,
+    .num_params = 0,
+{% endif %}
+};
+{% endfor %}
+{% if is_in_process %}
+static auto s_bus = atl::make_rc<InProcessLink::Bus>();
+
+{% for peer in in_process_peers %}
+static void {{ peer.id }}_thread()
+{
+    auto factory = NodeFactory(){{ factory_entries(peer.id, peer.id) }}
+    ;
+    auto link = atl::make_rc<InProcessLink>(HostId{{ peer.id }}, s_bus);
+    run_host(PIPELINE, atl::move(factory), link, atl::make_rc<ThreadPerTaskExecutor>());
+}
+
+{% endfor %}
+{% endif %}
+
+{% if is_in_process and is_parent %}
+static void {{ view.id }}_main()
+{
+{% if has_iio %}
+    IioServer* s_server = nullptr;
+
+{% endif %}
+    auto factory = NodeFactory(){{ factory_entries(view.id, view.id) }}
+{{ iio_tap_entry() }}    ;
+    auto in_process_link = atl::make_rc<InProcessLink>(HostId{{ view.id }}, s_bus);
+    auto hosts = PIPELINE.get_unique_hosts();
+    in_process_link->connect(hosts);
+{% if port_endpoints %}
+{{ port_links(port_endpoints, view.id) }}    LinkRoute routes[] = {
+        {.link = in_process_link, .peers = { {% for ep in in_process_endpoints %}HostId{{ ep.peer_id }}{% if not loop.last %}, {% endif %}{% endfor %} }},
+{% for ep in port_endpoints %}
+        {.link = {{ ep.peer_id }}_link, .peers = {HostId{{ ep.peer_id }}}},
+{% endfor %}
+    };
+    auto pipeline_manager = create_pipeline_manager(PIPELINE, atl::move(factory), atl::Span<const LinkRoute>(routes), atl::make_rc<ThreadPerTaskExecutor>());
+{% else %}
+    auto pipeline_manager = create_pipeline_manager(PIPELINE, atl::move(factory), in_process_link, atl::make_rc<ThreadPerTaskExecutor>());
+{% endif %}
+{{ parent_run() -}}
+}
+
+{% endif %}
+int main()
+{
+{% if platform == "noos" %}
+    MXC_SYS_Clock_Select(MXC_SYS_CLOCK_IPO);
+    SystemCoreClockUpdate();
+    init_console();
+{% endif %}
+    DXRT_LOG_INF("STARTING %s", DXRT_TARGET);
+
+{% if is_in_process and is_parent %}
+{% for peer in in_process_peers %}
+    auto {{ peer.id }}_handle = Thread::spawn(&{{ peer.id }}_thread);
+{% endfor %}
+    Thread::sleep_ms(50);
+    {{ view.id }}_main();
+{% for peer in in_process_peers %}
+    {{ peer.id }}_handle.join();
+{% endfor %}
+{% else %}
+{% if has_iio and is_parent %}
+    IioServer* s_server = nullptr;
+
+{% endif %}
+    auto factory = NodeFactory(){{ factory_entries(view.id, view.id) }}
+{{ iio_tap_entry() }}    ;
+
+{# Link Setup #}
+{% if port_endpoints %}
+{{ port_links(port_endpoints, view.id) }}    LinkRoute routes[] = {
+{% for ep in port_endpoints %}
+        {.link = {{ ep.peer_id }}_link, .peers = {HostId{{ ep.peer_id }}}},
+{% endfor %}
+    };
+{% else %}
+    auto link = atl::make_rc<LocalLink>();
+{% endif %}
+
+{# Parent Setup #}
+{% if is_parent %}
+    {% if port_endpoints %}
+    auto pipeline_manager = create_pipeline_manager(PIPELINE, atl::move(factory), atl::Span<const LinkRoute>(routes), atl::make_rc<ThreadPerTaskExecutor>());
+    {% else %}
+    auto pipeline_manager = create_pipeline_manager(PIPELINE, atl::move(factory), link);
+    {% endif %}
+{{ parent_run() -}}
+{% endif %}
+{% if is_child %}
+{% if port_endpoints %}
+    run_host(PIPELINE, atl::move(factory), atl::Span<const LinkRoute>(routes));
+{% else %}
+    run_host(PIPELINE, atl::move(factory), link);
+{% endif %}
+{% endif %}
+{% endif %}
+    return 0;
+}

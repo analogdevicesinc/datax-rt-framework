@@ -1,0 +1,93 @@
+{% include "snippets/license_header_hash.j2" %}
+
+{%- set _project_name = name + "_" + view.id | replace("-", "_") %}
+{%- set has_iio = view.iio is not none %}
+{%- set child_targets = targets | selectattr("role", "equalto", "child") | list %}
+{%- set has_endpoints = view.endpoints | length > 0 %}
+{%- set is_parent = view.role == "parent" %}
+
+cmake_minimum_required(VERSION 3.31)
+
+set(DXRT_PLATFORM "{{ platform }}")
+set(DXRT_TARGET "{{ view.target }}" CACHE STRING "Target board/SoC/subsystem")
+{% if settings and settings.log_level is not none %}
+set(DXRT_LOG_LEVEL {{ settings.log_level }})
+{% endif %}
+
+find_package(DataxRtFramework 0.4.0 REQUIRED)
+project({{ _project_name }} LANGUAGES CXX C)
+
+{% if platform != "zephyr" %}
+add_executable(app)
+{% endif -%}
+
+{% set external_nodes = chains | external_nodes_for([view.id] + (view.in_process_peers | default([]) | map(attribute="id") | list)) %}
+{% for node in external_nodes %}
+{% set ext = node.external %}
+register_module(
+    NAME ext_{{ node.enum_name }}
+    SOURCES
+{% for src in ext.sources %}
+        ${CMAKE_CURRENT_SOURCE_DIR}/{{ src }}
+{% endfor %}
+{% if ext.get("headers") %}
+    HEADERS
+{% for hdr in ext.get("headers") %}
+        ${CMAKE_CURRENT_SOURCE_DIR}/{{ hdr }}
+{% endfor %}
+{% endif %}
+    MODULE_DEPENDENCIES
+        {{ ext.get("module-dependency") or node.component.build.cmake_module }}
+)
+{% if ext.get("compile-options") %}
+target_compile_options(dxrt_ext_{{ node.enum_name }}_module INTERFACE
+{% for opt in ext.get("compile-options") %}
+    {{ opt }}
+{% endfor %}
+)
+{% endif %}
+{% endfor %}
+
+{%- set _in_process_peers = view.in_process_peers | default([]) %}
+{%- set _all_binary_targets = [view.id] + (_in_process_peers | map(attribute="id") | list) %}
+{%- set _cmake_mods = [] %}
+{%- for tid in _all_binary_targets %}
+{%- for m in chains | cmake_targets_for(tid) %}
+{%- if m not in _cmake_mods %}{% set _ = _cmake_mods.append(m) %}{% endif %}
+{%- endfor %}
+{%- endfor %}
+target_link_libraries(app PRIVATE
+{% for target in _cmake_mods | sort %}
+    {{ target }}
+{% endfor %}
+{% for node in external_nodes %}
+    dxrt::ext_{{ node.enum_name }}
+{% endfor %}
+{% if has_endpoints and is_parent %}
+    dxrt::thread_per_task_executor
+{% endif %}
+{% if has_iio %}
+    dxrt::iio
+{% endif %}
+{% for mod in view.link_modules %}
+    {{ mod | cmake_target_name }}
+{% endfor %}
+    $<TARGET_NAME_IF_EXISTS:dxrt::target>
+)
+
+target_sources(app PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../host_config.hpp
+)
+
+target_include_directories(app PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
+{% set ext_files = [] %}
+{% for node in external_nodes %}
+{% set _ = ext_files.extend(node.external.sources + (node.external.get("headers") or [])) %}
+{% endfor %}
+{% for dir in ext_files | map("dirname") | reject("equalto", ".") | unique %}
+    ${CMAKE_CURRENT_SOURCE_DIR}/{{ dir }}
+{% endfor %}
+)

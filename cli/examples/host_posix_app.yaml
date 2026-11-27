@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: posix_app
+platform: posix
+
+settings:
+  log-level: 3
+
+targets:
+  - id: main
+    role: parent
+    target: host
+
+chains:
+  - id: main
+    target: main
+    nodes:
+
+      - id: counter-float
+        target: main
+        parameters:
+          min-value: 0
+          max-value: 5.0
+          offset: 0
+          num-samples: 32
+
+      - id: gain
+        target: main
+        parameters:
+          scale-linear: 2

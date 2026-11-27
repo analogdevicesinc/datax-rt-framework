@@ -1,0 +1,3 @@
+# Python tools of the Alif package, installed into the workspace venv.
+# Vela compiles models for the Arm Ethos-U NPUs at build time (ethos_inference).
+ethos-u-vela==5.2.0

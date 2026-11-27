@@ -1,0 +1,176 @@
+Copyright (c) 2026 Analog Devices, Inc.
+SPDX-License-Identifier: Apache-2.0
+
+Alif OV5675 driver (alifsemi/zephyr_alif @ 70e2551a24773cb03c7d55b04efbc695c87a3d9c) on Zephyr 4.5,
+applied by ../modules/modules.cmake to the fetched drivers/video/ov5675.c.
+
+- The 4.5 video API: no endpoint arguments, set_stream() takes a buffer type, controls through
+  the video_ctrl framework (exposure and gain registered at init, defaulting to what the register
+  tables leave for 1296x972; set_ctrl() reads their value, and programming a mode writes it back
+  over the tables'), VIDEO_DEVICE_DEFINE so the CPI and CSI-2 drivers' controls reach the sensor.
+
+--- a/drivers/video/ov5675.c
++++ b/drivers/video/ov5675.c
+@@ -1,6 +1,11 @@
+ /*
+  * SPDX-FileCopyrightText: Copyright Alif Semiconductor
+  * SPDX-License-Identifier: Apache-2.0
++ *
++ * Modified 2026 by Analog Devices, Inc.: ported to the Zephyr 4.5 video
++ * API (no endpoints, buffer types, the video_ctrl framework for exposure and gain,
++ * VIDEO_DEVICE_DEFINE).
++ * See packages/alif/zephyr/drivers/README.rst.
+  */
+ 
+ #define DT_DRV_COMPAT ovti_ov5675
+@@ -9,7 +14,7 @@
+ #include <zephyr/device.h>
+ #include <zephyr/sys/byteorder.h>
+ #include <zephyr/drivers/video.h>
+-#include <zephyr/drivers/video-controls.h>
++#include "video_common.h"
+ #include <zephyr/sys/util.h>
+ #include <zephyr/drivers/i2c.h>
+ #include <zephyr/drivers/gpio.h>
+@@ -54,6 +59,8 @@
+ 
+ struct ov5675_data {
+ 	struct video_format fmt;
++	struct video_ctrl exposure;
++	struct video_ctrl gain;
+ 	bool is_streaming;
+ #ifdef CONFIG_PM_DEVICE
+ 	bool needs_reinit;
+@@ -379,9 +386,13 @@
+ 	return NULL;
+ }
+ 
++static int ov5675_set_exposure(const struct device *dev, uint32_t val);
++static int ov5675_set_gain(const struct device *dev, uint32_t val);
++
+ static int ov5675_program_fmt(const struct device *dev, const struct video_format *fmt)
+ {
+ 	const struct ov5675_mode *mode = ov5675_find_mode(fmt);
++	struct ov5675_data *data = dev->data;
+ 	int ret;
+ 
+ 	if (!mode) {
+@@ -401,7 +412,13 @@
+ 		return ret;
+ 	}
+ 
+-	return 0;
++	/* The tables overwrite exposure and gain: keep the controls' values */
++	ret = ov5675_set_exposure(dev, data->exposure.val);
++	if (ret) {
++		return ret;
++	}
++
++	return ov5675_set_gain(dev, data->gain.val);
+ }
+ 
+ #ifdef CONFIG_PM_DEVICE
+@@ -463,14 +480,22 @@
+ 
+ 	data->is_streaming = false;
+ 
+-	return 0;
++	ret = video_init_ctrl(&data->exposure, dev, VIDEO_CID_EXPOSURE,
++			      (struct video_ctrl_range){.min = OV5675_EXPO_MIN >> 4,
++							 .max = OV5675_EXPO_MAX >> 4,
++							 .step = 1, .def = 0x1f20 >> 4});
++	if (ret) {
++		return ret;
++	}
++
++	return video_init_ctrl(&data->gain, dev, VIDEO_CID_GAIN,
++			       (struct video_ctrl_range){.min = OV5675_GAIN_MIN * 8,
++							  .max = OV5675_GAIN_MAX * 8,
++							  .step = 8, .def = 0x400 * 8});
+ }
+ 
+-static int ov5675_set_fmt(const struct device *dev, enum video_endpoint_id ep,
+-			  struct video_format *fmt)
++static int ov5675_set_fmt(const struct device *dev, struct video_format *fmt)
+ {
+-	ARG_UNUSED(ep);
+-
+ 	struct ov5675_data *data = dev->data;
+ 	int ret;
+ 
+@@ -501,11 +526,8 @@
+ 	return 0;
+ }
+ 
+-static int ov5675_get_fmt(const struct device *dev, enum video_endpoint_id ep,
+-			  struct video_format *fmt)
++static int ov5675_get_fmt(const struct device *dev, struct video_format *fmt)
+ {
+-	ARG_UNUSED(ep);
+-
+ 	struct ov5675_data *data = dev->data;
+ 
+ 	*fmt = data->fmt;
+@@ -541,14 +563,13 @@
+ 	{0},
+ };
+ 
+-static int ov5675_get_caps(const struct device *dev, enum video_endpoint_id ep,
+-			   struct video_caps *caps)
++static int ov5675_get_caps(const struct device *dev, struct video_caps *caps)
+ {
+ 	caps->format_caps = ov5675_fmts;
+ 	return 0;
+ }
+ 
+-static int ov5675_set_stream(const struct device *dev, bool enable)
++static int ov5675_set_stream(const struct device *dev, bool enable, enum video_buf_type type)
+ {
+ 	struct ov5675_data *data = dev->data;
+ 	const struct ov5675_config *cfg = dev->config;
+@@ -626,9 +647,9 @@
+ 	return ov5675_write_reg(&cfg->i2c, OV5675_REG_GAIN_L, g & 0xFF);
+ }
+ 
+-static int ov5675_set_ctrl(const struct device *dev, unsigned int cid, void *value)
++static int ov5675_set_ctrl(const struct device *dev, uint32_t cid)
+ {
+-	uint32_t val;
++	struct ov5675_data *data = dev->data;
+ #ifdef CONFIG_PM_DEVICE
+ 	int ret;
+ 
+@@ -638,13 +659,11 @@
+ 	}
+ #endif
+ 
+-	val = (uint32_t)POINTER_TO_UINT(value);
+-
+ 	switch (cid) {
+ 	case VIDEO_CID_EXPOSURE:
+-		return ov5675_set_exposure(dev, val);
++		return ov5675_set_exposure(dev, data->exposure.val);
+ 	case VIDEO_CID_GAIN:
+-		return ov5675_set_gain(dev, val);
++		return ov5675_set_gain(dev, data->gain.val);
+ 	default:
+ 		return -ENOTSUP;
+ 	}
+@@ -669,7 +688,7 @@
+ 
+ 	/* Stop streaming if active */
+ 	if (data->is_streaming) {
+-		ret = ov5675_set_stream(dev, false);
++		ret = ov5675_set_stream(dev, false, VIDEO_BUF_TYPE_OUTPUT);
+ 		if (ret) {
+ 			LOG_ERR("Failed to stop stream during suspend: %d", ret);
+ 			return ret;
+@@ -810,6 +829,7 @@
+                                                                                    \
+ 	DEVICE_DT_INST_DEFINE(i, &ov5675_init, PM_DEVICE_DT_INST_GET(i),	   \
+ 			&ov5675_data_##i, &ov5675_cfg_##i, POST_KERNEL,		   \
+-			CONFIG_VIDEO_INIT_PRIORITY, &ov5675_driver_api);
++			CONFIG_VIDEO_INIT_PRIORITY, &ov5675_driver_api);		   \
++	VIDEO_DEVICE_DEFINE(ov5675_##i, DEVICE_DT_INST_GET(i), NULL);
+ 
+ DT_INST_FOREACH_STATUS_OKAY(OV5675_DEVICE_DEFINE)

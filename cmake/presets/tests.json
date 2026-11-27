@@ -1,0 +1,128 @@
+{
+    "version": 10,
+    "$comment": "Test presets — configure/build/test/workflow presets for unit and CMake tests.",
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json",
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/logging.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "test-enabled",
+            "hidden": true,
+            "description": "Enable unit tests",
+            "cacheVariables": {
+                "DXRT_WITH_TESTS": "ON",
+                "DXRT_WERROR": "ON"
+            }
+        },
+        {
+            "name": "cmake-test-enabled",
+            "hidden": true,
+            "description": "Enable CMake-only tests",
+            "cacheVariables": {
+                "DXRT_WITH_CMAKE_TESTS": "ON",
+                "DXRT_WERROR": "ON"
+            }
+        },
+        {
+            "name": "tests-linux",
+            "displayName": "Linux Unit Tests",
+            "description": "Build unit tests for Linux",
+            "inherits": [
+                "base",
+                "test-enabled",
+                "log-info"
+            ],
+            "cacheVariables": {
+                "DXRT_TARGET": "host",
+                "DXRT_PLATFORM": "posix"
+            }
+        },
+        {
+            "name": "cmake-tests-linux",
+            "displayName": "Linux CMake Tests",
+            "description": "Register and run CMake function and integration tests on the host toolchain",
+            "inherits": [
+                "base",
+                "cmake-test-enabled"
+            ],
+            "cacheVariables": {
+                "DXRT_TARGET": "host",
+                "DXRT_PLATFORM": "posix"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "tests-linux",
+            "displayName": "Linux Unit Tests",
+            "configurePreset": "tests-linux"
+        },
+        {
+            "name": "cmake-tests-linux",
+            "displayName": "Linux CMake Tests",
+            "configurePreset": "cmake-tests-linux"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "tests-linux",
+            "displayName": "Linux Unit Tests",
+            "configurePreset": "tests-linux",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "jobs": 0
+            }
+        },
+        {
+            "name": "cmake-tests-linux",
+            "displayName": "Linux CMake Tests",
+            "configurePreset": "cmake-tests-linux",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "jobs": 0
+            }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "tests-linux",
+            "displayName": "Linux Unit Tests",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "tests-linux"
+                },
+                {
+                    "type": "build",
+                    "name": "tests-linux"
+                },
+                {
+                    "type": "test",
+                    "name": "tests-linux"
+                }
+            ]
+        },
+        {
+            "name": "cmake-tests-linux",
+            "displayName": "Linux CMake Tests",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "cmake-tests-linux"
+                },
+                {
+                    "type": "test",
+                    "name": "cmake-tests-linux"
+                }
+            ]
+        }
+    ]
+}

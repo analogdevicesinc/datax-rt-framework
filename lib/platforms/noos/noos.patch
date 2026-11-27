@@ -1,0 +1,655 @@
+diff --git a/drivers/adc/ad7124/ad7124.c b/drivers/adc/ad7124/ad7124.c
+index 51e7de870..6ca38690b 100644
+--- a/drivers/adc/ad7124/ad7124.c
++++ b/drivers/adc/ad7124/ad7124.c
+@@ -196,7 +196,6 @@ int32_t ad7124_read_register2(struct ad7124_dev *dev,
+ 			      uint32_t *readval)
+ {
+ 	int32_t ret;
+-
+ 	ret = ad7124_read_register(dev, &dev->regs[reg]);
+ 	if (ret)
+ 		return ret;
+@@ -402,10 +402,12 @@ int32_t ad7124_read_data(struct ad7124_dev *dev,
+ 	regs = dev->regs;
+ 
+ 	/* Read the value of the Status Register */
+ 	ret = ad7124_read_register(dev, &regs[AD7124_Data]);
++	if (ret)
++		return ret;
+ 
+ 	/* Get the read result */
+ 	*p_data = regs[AD7124_Data].value;
+ 
+ 	return 0;
+ }
+@@ -1048,6 +1047,8 @@ int32_t ad7124_setup(struct ad7124_dev **device,
+ 
+ 	dev->regs = init_param->regs;
+ 	dev->spi_rdy_poll_cnt = init_param->spi_rdy_poll_cnt;
++	dev->irq = NULL;
++	dev->irq_id = 0;
+ 
+ 	/* Initialize the SPI communication. */
+ 	ret = no_os_spi_init(&dev->spi_desc, init_param->spi_init);
+diff --git a/drivers/adc/ad7124/ad7124.h b/drivers/adc/ad7124/ad7124.h
+index 985806cf6..7bca1a1d7 100644
+--- a/drivers/adc/ad7124/ad7124.h
++++ b/drivers/adc/ad7124/ad7124.h
+@@ -522,6 +522,8 @@ struct ad7124_dev {
+ 	struct ad7124_channel_setup setups[AD7124_MAX_SETUPS];
+ 	/* Channel Mapping*/
+ 	struct ad7124_channel_map chan_map[AD7124_MAX_CHANNELS];
++	struct no_os_irq_ctrl_desc *irq;
++	uint32_t irq_id;
+ };
+ 
+ struct ad7124_init_param {
+diff --git a/drivers/adc/ad7124/iio_ad7124.c b/drivers/adc/ad7124/iio_ad7124.c
+index 482d071db..b807bdc6c 100644
+--- a/drivers/adc/ad7124/iio_ad7124.c
++++ b/drivers/adc/ad7124/iio_ad7124.c
+@@ -69,12 +69,12 @@ static int ad7124_iio_change_scale_chan(void *device, char *buf, uint32_t len,
+ 					intptr_t priv);
+ 
+ static struct iio_attribute channel_attributes[] = {
+-	{
+-		.name = "filter_low_pass_3db_frequency",
+-		.priv = 0,
+-		.show = ad7124_iio_read_filter_3db,
+-		.store = ad7124_iio_write_filter_3db
+-	},
++	// {
++		// .name = "filter_low_pass_3db_frequency",
++		// .priv = 0,
++		// .show = ad7124_iio_read_filter_3db,
++		// .store = ad7124_iio_write_filter_3db
++	// },
+ 	{
+ 		.name = "offset",
+ 		.priv = 0,
+@@ -173,16 +173,31 @@ static int ad7124_iio_read_offset_chan(void *device, char *buf, uint32_t len,
+ 	int32_t ret;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	ret = ad7124_read_register2(desc, (AD7124_OFFS0_REG + config_opt),
+ 				    &value);
++	if (ret != 0)
++		goto end;
++
++	if (desc->irq)
++		ret = no_os_irq_enable(desc->irq, desc->irq_id);
++
+ 	if (ret != 0)
+ 		return ret;
+ 
+ 	return snprintf(buf, len, "%"PRIX32"", value);
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++
++	if (ret != 0)
++		return ret;
+ }
+ 
+ /**
+@@ -201,18 +216,34 @@ static int ad7124_iio_change_offset_chan(void *device, char *buf,
+ 	int32_t ret;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	sscanf(buf, "%ld", &reg_val);
+ 
+ 	ret = ad7124_write_register2(desc, (AD7124_OFFS0_REG + config_opt),
+ 				     reg_val);
++	if (ret != 0)
++		goto end;
++
++	if (desc->irq)
++		ret = no_os_irq_enable(desc->irq, desc->irq_id);
++
+ 	if (ret != 0)
+ 		return ret;
+ 
+ 	return len;
++
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++
++	if (ret != 0)
++		return ret;
+ }
+ 
+ /**
+@@ -232,30 +263,45 @@ static int ad7124_iio_read_raw_chan(void *device, char *buf, uint32_t len,
+ 	uint32_t reg_temp;
+ 	int32_t ret;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_read_register2(desc, (AD7124_CH0_MAP_REG + channel->ch_num),
+ 				    &reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	reg_temp |= AD7124_CH_MAP_REG_CH_ENABLE;
+ 	ret = ad7124_write_register2(desc, (AD7124_CH0_MAP_REG + channel->ch_num),
+ 				     reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	ret = ad7124_wait_for_conv_ready(desc, 10000);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	ret = ad7124_read_data(desc, &value);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	reg_temp &= ~AD7124_CH_MAP_REG_CH_ENABLE;
+ 	ret = ad7124_write_register2(desc, (AD7124_CH0_MAP_REG + channel->ch_num),
+ 				     reg_temp);
++	if (ret != 0)
++		goto end;
++
++	if (desc->irq)
++		ret = no_os_irq_enable(desc->irq, desc->irq_id);
++
+ 	if (ret != 0)
+ 		return ret;
+ 
+ 	return snprintf(buf, len, "%"PRId32"", (uint32_t)value);
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++
++	if (ret != 0)
++		return ret;
+ }
+ 
+ /**
+@@ -277,16 +323,19 @@ static int ad7124_iio_read_filter_3db(void *device, char *buf, uint32_t len,
+ 	uint32_t reg_temp;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	odr = (uint32_t)ad7124_get_odr(desc, config_opt);
+ 	ret = ad7124_read_register2(desc,
+ 				    (AD7124_FILT0_REG + config_opt),
+ 				    &reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	value = (reg_temp >> 21) & 0x7;
+ 	switch (value) {
+ 	case 0:
+@@ -301,7 +350,17 @@ static int ad7124_iio_read_filter_3db(void *device, char *buf, uint32_t len,
+ 		return -EINVAL;
+ 	}
+ 
++	if (desc->irq)
++		ret = no_os_irq_enable(desc->irq, desc->irq_id);
++	if (ret != 0)
++		return ret;
++
+ 	return snprintf(buf, len, "%"PRId32"", value);
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	if (ret != 0)
++		return ret;
+ }
+ 
+ /**
+@@ -323,9 +382,12 @@ static int ad7124_iio_write_filter_3db(void *device, char *buf, uint32_t len,
+ 	uint32_t reg_temp;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	sscanf(buf, "%ld", &freq);
+ 
+@@ -344,20 +406,24 @@ static int ad7124_iio_write_filter_3db(void *device, char *buf, uint32_t len,
+ 				    (AD7124_FILT0_REG + config_opt),
+ 				    &reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	reg_temp &= ~AD7124_FILT_REG_FILTER(~0);
+ 	reg_temp |= AD7124_FILT_REG_FILTER(new_filter);
+ 	ret = ad7124_write_register2(desc,
+ 				     (AD7124_FILT0_REG + config_opt),
+ 				     reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	ret = ad7124_set_odr(desc, (float)new_odr, config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+-	return len;
++	ret = len;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -377,13 +443,20 @@ static int ad7124_iio_read_odr_chan(void *device, char *buf, uint32_t len,
+ 	int32_t ret;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	odr = (uint32_t)ad7124_get_odr(desc, config_opt);
+ 
+-	return snprintf(buf, len, "%"PRId32"", odr);
++	ret = snprintf(buf, len, "%"PRId32"", odr);
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -403,17 +476,24 @@ static int ad7124_iio_change_odr_chan(void *device, char *buf, uint32_t len,
+ 	int32_t ret;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	sscanf(buf, "%ld", &new_odr);
+ 
+ 	ret = ad7124_set_odr(desc, (float)new_odr, config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+-	return len;
++	ret = len;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -436,15 +516,18 @@ static int ad7124_iio_read_scale_chan(void *device, char *buf, uint32_t len,
+ 	uint32_t reg_temp;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	ret = ad7124_read_register2(desc,
+ 				    (AD7124_CFG0_REG + config_opt),
+ 				    &reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	pga_bits = reg_temp & 0x7;
+ 	bipolar = (reg_temp >> 11) & 0x1;
+ 	if (bipolar != 0)
+@@ -452,7 +535,11 @@ static int ad7124_iio_read_scale_chan(void *device, char *buf, uint32_t len,
+ 	else
+ 		lsb_val = vref_mv / pow(2, (adc_bit_no + pga_bits));
+ 
+-	return snprintf(buf, len, "%f", lsb_val);
++	ret = snprintf(buf, len, "%f", lsb_val);
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -499,9 +586,12 @@ static int ad7124_iio_change_scale_chan(void *device, char *buf, uint32_t len,
+ 	int32_t ret;
+ 	uint8_t config_opt;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	ret = ad7124_iio_get_ch_config_opt(desc, channel->ch_num, &config_opt);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+ 	sscanf(buf, "%f", &new_scale);
+ 
+@@ -509,7 +599,7 @@ static int ad7124_iio_change_scale_chan(void *device, char *buf, uint32_t len,
+ 				    (AD7124_CFG0_REG + config_opt),
+ 				    &reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 	bipolar = (reg_temp >> 11) & 0x1;
+ 	if (bipolar != 0)
+ 		lsb_val = vref_mv / pow(2, (adc_bit_no - 1));
+@@ -525,9 +615,13 @@ static int ad7124_iio_change_scale_chan(void *device, char *buf, uint32_t len,
+ 				     (AD7124_CFG0_REG + config_opt),
+ 				     reg_temp);
+ 	if (ret != 0)
+-		return ret;
++		goto end;
+ 
+-	return len;
++	ret = len;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -570,21 +664,28 @@ static int32_t iio_ad7124_update_active_channels(void *dev, uint32_t mask)
+ 	int32_t ret;
+ 	uint32_t reg_temp;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	while (get_next_ch_idx(mask, ch_idx, &ch_idx)) {
+ 		ret = ad7124_read_register2(desc,
+ 					    (AD7124_CH0_MAP_REG + ch_idx),
+ 					    &reg_temp);
+ 		if (ret != 0)
+-			return ret;
++			goto end;
+ 		reg_temp |= AD7124_CH_MAP_REG_CH_ENABLE;
+ 		ret = ad7124_write_register2(desc,
+ 					     (AD7124_CH0_MAP_REG + ch_idx),
+ 					     reg_temp);
+ 		if (ret != 0)
+-			return ret;
++			goto end;
+ 	}
+ 
+-	return 0;
++	ret  = 0;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -599,21 +700,28 @@ static int32_t iio_ad7124_close_channels(void *dev)
+ 	int32_t ret;
+ 	uint32_t reg_temp;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	for (ch_idx = 0; ch_idx < 16; ch_idx++) {
+ 		ret = ad7124_read_register2(desc,
+ 					    (AD7124_CH0_MAP_REG + ch_idx),
+ 					    &reg_temp);
+ 		if (ret != 0)
+-			return ret;
++			goto end;
+ 		reg_temp &= ~AD7124_CH_MAP_REG_CH_ENABLE;
+ 		ret = ad7124_write_register2(desc,
+ 					     (AD7124_CH0_MAP_REG + ch_idx),
+ 					     reg_temp);
+ 		if (ret != 0)
+-			return ret;
++			goto end;
+ 	}
+ 
+-	return 0;
++	ret = 0;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	return ret;
+ }
+ 
+ /**
+@@ -628,18 +736,26 @@ static int32_t iio_ad7124_get_active_channels(struct ad7124_dev * desc,
+ 	int32_t ret, i;
+ 	uint32_t reg_temp;
+ 
++	if (desc->irq)
++		no_os_irq_disable(desc->irq, desc->irq_id);
++
+ 	*mask = 0;
+ 	for (i = 0; i < 16; i++) {
+ 		ret = ad7124_read_register2(desc,
+ 					    (AD7124_CH0_MAP_REG + i),
+ 					    &reg_temp);
+ 		if (ret != 0)
+-			return ret;
++			goto end;
+ 		if (reg_temp & AD7124_CH_MAP_REG_CH_ENABLE)
+ 			*mask |= 1 << i;
+ 	}
+ 
+-	return 0;
++	ret = 0;
++end:
++	if (desc->irq)
++		no_os_irq_enable(desc->irq, desc->irq_id);
++	if (ret != 0)
++		return ret;
+ }
+ 
+ /**
+@@ -691,6 +807,38 @@ static int32_t iio_ad7124_read_samples(void *dev, int32_t *buff,
+ 	return nb_samples;
+ }
+ 
++static int32_t iio_ad7124_write_register2(void *dev,
++			       uint32_t reg,
++			       uint32_t writeval)
++{
++	struct ad7124_dev *desc = (struct ad7124_dev *)dev;
++	int32_t ret;
++
++	no_os_irq_disable(desc->irq, desc->irq_id);
++	ret = ad7124_write_register2(desc, reg, writeval);
++	no_os_irq_enable(desc->irq, desc->irq_id);
++	if (ret != 0)
++		return ret;
++
++	return 0;
++}
++
++static int32_t iio_ad7124_read_register2(void *dev,
++			      uint32_t reg,
++			      uint32_t *readval)
++{
++	struct ad7124_dev *desc = (struct ad7124_dev *)dev;
++	int32_t ret;
++
++	no_os_irq_disable(desc->irq, desc->irq_id);
++	ret = ad7124_read_register2(desc, reg, readval);
++	no_os_irq_enable(desc->irq, desc->irq_id);
++	if (ret != 0)
++		return ret;
++
++	return 0;
++}
++
+ struct iio_device iio_ad7124_device = {
+ 	.num_ch = NO_OS_ARRAY_SIZE(ad7124_channels),
+ 	.channels = ad7124_channels,
+@@ -700,7 +848,7 @@ struct iio_device iio_ad7124_device = {
+ 	.pre_enable = iio_ad7124_update_active_channels,
+ 	.post_disable = iio_ad7124_close_channels,
+ 	.read_dev = iio_ad7124_read_samples,
+-	.debug_reg_read = (int32_t (*)())ad7124_read_register2,
+-	.debug_reg_write = (int32_t (*)())ad7124_write_register2
++	.debug_reg_read = (int32_t (*)())iio_ad7124_read_register2,
++	.debug_reg_write = (int32_t (*)())iio_ad7124_write_register2
+ };
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,14 +25,14 @@
+ if(${NATIVE_BUILD})
+     # In-tree build (full no-OS repo)
+     message(STATUS "In-tree build detected")
+-    set(NO_OS_TOOLCHAIN_PATH "drivers/platform/${PLATFORM}/toolchain.cmake")
++    set(NO_OS_TOOLCHAIN_PATH "${CMAKE_SOURCE_DIR}/drivers/platform/${PLATFORM}/toolchain.cmake")
+     set(NO_OS_DEFCONFIG_PATH "${CMAKE_SOURCE_DIR}/board_configs/${PLATFORM}/${BOARD_CONFIG_FILE}")
+
+-elseif(EXISTS "${CMAKE_SOURCE_DIR}/_deps/no-os-core-src")
++elseif(EXISTS "${CMAKE_BINARY_DIR}/_deps/no-os-core-src")
+     # Out-of-tree build with FetchContent
+     message(STATUS "Out-of-tree build with FetchContent detected")
+-    set(NO_OS_TOOLCHAIN_PATH "_deps/no-os-core-src/drivers/platform/${PLATFORM}/toolchain.cmake")
+-    set(NO_OS_DEFCONFIG_PATH "${CMAKE_SOURCE_DIR}/_deps/no-os-core-src/board_configs/${PLATFORM}/${BOARD_CONFIG_FILE}")
++    set(NO_OS_TOOLCHAIN_PATH "${CMAKE_BINARY_DIR}/_deps/no-os-core-src/drivers/platform/${PLATFORM}/toolchain.cmake")
++    set(NO_OS_DEFCONFIG_PATH "${CMAKE_BINARY_DIR}/_deps/no-os-core-src/board_configs/${PLATFORM}/${BOARD_CONFIG_FILE}")
+
+ elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/drivers")
+     # Out-of-tree build using add_subdirectory (no-OS as subdirectory)
+@@ -55,8 +55,8 @@
+ # produces a path that does not exist.  Fail here with the offending path
+ # instead of letting CMake report a generic "toolchain file not found".
+ if(NOT CMAKE_TOOLCHAIN_FILE)
+-    no_os_require_path("${CMAKE_SOURCE_DIR}/${NO_OS_TOOLCHAIN_PATH}"
+-        "Toolchain file not found: ${CMAKE_SOURCE_DIR}/${NO_OS_TOOLCHAIN_PATH}. Is PLATFORM=${PLATFORM} a supported platform?")
++    no_os_require_path("${NO_OS_TOOLCHAIN_PATH}"
++        "Toolchain file not found: ${NO_OS_TOOLCHAIN_PATH}. Is PLATFORM=${PLATFORM} a supported platform?")
+ endif()
+
+ # Set DEFAULT_DEFCONFIG based on detected paths
+@@ -88,7 +88,7 @@
+
+ # Set toolchain file if not already set
+ if(DEFINED NO_OS_TOOLCHAIN_PATH AND NOT CMAKE_TOOLCHAIN_FILE)
+-    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_SOURCE_DIR}/${NO_OS_TOOLCHAIN_PATH}")
++    set(CMAKE_TOOLCHAIN_FILE "${NO_OS_TOOLCHAIN_PATH}")
+ endif()
+
+ # Default to a debuggable build when the user hasn't picked one.  The base
+@@ -191,7 +191,7 @@ target_include_directories(no-os PUBLIC
+ # Force-include the generated config header so source files don't need
+ # explicit #include "no_os_config.h" — matches the Make build where
+ # symbols arrive via -D CFLAGS.
+-target_compile_options(no-os PUBLIC -include no_os_config.h)
++target_compile_options(no-os PUBLIC "SHELL:-include no_os_config.h")
+ list(APPEND GENERATE_CONFIG_ARGS "--defconfig")
+ list(APPEND GENERATE_CONFIG_ARGS ${DEFAULT_DEFCONFIG})
+ 
+diff --git a/iio/iio.c b/iio/iio.c
+--- a/iio/iio.c
++++ b/iio/iio.c
+@@ -364,6 +364,18 @@
+ }
+ 
+ /**
++ * @brief Sets timeout value.
++ * @param ctx           - IIO instance and conn instance.
++ * @param timeout	    - Value to be set.
++ * @return Positive if index was set, an error code otherwise.
++ */
++static int iio_set_timeout(struct iiod_ctx *ctx, uint32_t timeout)
++{
++	// Return 0 for now as timeout is not implemented for clients that set a timeout
++	return 0;
++}
++
++/**
+  * @brief Read all attributes from an attribute list.
+  * @param device - Physical instance of a device.
+  * @param buf - Buffer where values are read.
+@@ -2057,6 +2069,7 @@
+ 	ops->send = iio_send;
+ 	ops->recv = iio_recv;
+ 	ops->set_buffers_count = iio_set_buffers_count;
++	ops->set_timeout = iio_set_timeout;
+ 
+ 	iiod_param.instance = ldesc;
+ 	iiod_param.ops = ops;
+diff --git a/iio/iiod.c b/iio/iiod.c
+index 892bd9035..76b8c6d8c 100644
+--- a/iio/iiod.c
++++ b/iio/iiod.c
+@@ -615,7 +615,7 @@ static int32_t iiod_run_cmd(struct iiod_desc *desc,
+ 		.name = data->attr,
+ 		.channel = data->channel
+ 	};
+-	int32_t ret;
++	int32_t ret = 0;
+ 
+ 	switch (data->cmd) {
+ 	case IIOD_CMD_HELP:
+@@ -681,6 +681,7 @@ static int32_t iiod_run_cmd(struct iiod_desc *desc,
+ 		ret = desc->ops.refill_buffer(&ctx, data->device);
+ 		if (NO_OS_IS_ERR_VALUE(ret)) {
+ 			conn->res.val = ret;
++			return ret;
+ 			break;
+ 		}
+ 		conn->res.val = data->bytes_count;
+diff --git a/network/linux_socket/linux_socket.c b/network/linux_socket/linux_socket.c
+--- a/network/linux_socket/linux_socket.c
++++ b/network/linux_socket/linux_socket.c
+@@ -208,6 +208,11 @@
+ 	int32_t ret;
+ 	struct sockaddr_in saddr = {0};
+ 	socklen_t len;
++	int reuse = 1;
++
++	/* Rebind while a closed connection is still in TIME_WAIT, so the
++	 * IIO server can restart on the same port */
++	setsockopt(sock_id, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse));
+ 
+ 	saddr.sin_family = AF_INET;
+ 	saddr.sin_port = htons(port);

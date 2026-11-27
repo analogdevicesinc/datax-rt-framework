@@ -1,0 +1,25 @@
+#pragma once
+
+#define DXRT_LOG_LEVEL @DXRT_LOG_LEVEL@
+#define DXRT_PLATFORM "@DXRT_PLATFORM@"
+#define DXRT_TARGET "@DXRT_TARGET@"
+#define DXRT_VERSION "@DataxRtFramework_VERSION@"
+
+// Platform selector
+#cmakedefine DXRT_PLATFORM_ZEPHYR
+#cmakedefine DXRT_PLATFORM_POSIX
+#cmakedefine DXRT_PLATFORM_BM
+#cmakedefine DXRT_PLATFORM_NOOS
+
+// Optional features
+#cmakedefine DXRT_PROFILING_ENABLED
+#cmakedefine DXRT_PROFILING_CTF
+
+// Number of cores sharing the profiling UART on this SoC.
+// Automatically set.
+#cmakedefine DXRT_PROFILING_UART_NUM_PEERS @DXRT_PROFILING_UART_NUM_PEERS@
+
+// Contiguous 0-based rank of this core among the UART-sharing profiling peers.
+// Derived at configure time from DXRT_PROFILING_PEERS by cmake/modules/profiling.cmake.
+// Undefined for single-host builds (no turn guard needed).
+#cmakedefine DXRT_PROFILING_UART_PEER_RANK @DXRT_PROFILING_UART_PEER_RANK@

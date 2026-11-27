@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: camera
+type: node
+description: >
+  OV5675 camera source on the Alif Ensemble E8 RTSS-HP, through Zephyr's video API on the Alif
+  video drivers that packages/alif/zephyr/modules/modules.cmake fetches. One snapshot per poll into
+  the devicetree's camera_frame region: whole 1296x972 RAW10 frames, one uint16_t per pixel, one
+  channel per row. Needs the devicetree's cam node (alif/ensemble_e8_camera.dtsi) and
+  CONFIG_VIDEO.
+
+dataflow:
+  output: [uint16_t]
+
+build:
+  class-name: CameraNode
+  header: alif/modules/zephyr/camera/camera_node.hpp
+  cmake-module: alif::camera

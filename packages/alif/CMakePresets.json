@@ -1,0 +1,7 @@
+{
+    "version": 10,
+    "$comment": "Developer aggregate for Alif examples; also included by the framework root.",
+    "include": [
+        "examples/CMakePresets.json"
+    ]
+}

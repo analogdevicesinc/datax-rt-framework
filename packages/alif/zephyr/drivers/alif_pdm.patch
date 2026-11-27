@@ -1,0 +1,78 @@
+Copyright (c) 2026 Analog Devices, Inc.
+SPDX-License-Identifier: Apache-2.0
+
+Alif PDM driver (alifsemi/zephyr_alif @ 70e2551a24773cb03c7d55b04efbc695c87a3d9c) on upstream
+Zephyr, applied by ../modules/modules.cmake to the fetched drivers/audio/alif_pdm.c.
+
+- Accept -ENOSYS from clock_control_configure(): upstream clock_control_alif has no configure op,
+  and its on() already programs the source mux.
+- Set CGU CLK_ENA bit 24 (76.8 MHz HFOSCx2) at init, as Alif's clock driver does for the PDM
+  clock on Ensemble gen 2. Already set at boot on the DK-E8, kept for parity.
+- ISR: when no slab block is free, reuse the oldest unread block (or drop the samples) instead of
+  disabling the PDM interrupt, which stopped capture for good.
+- Declare the API with DEVICE_API(): upstream deprecated struct _dmic_ops.
+
+--- a/drivers/audio/alif_pdm.c
++++ b/drivers/audio/alif_pdm.c
+@@ -1,6 +1,13 @@
+ /*
+  * Copyright (C) 2025 Alif Semiconductor.
+  * SPDX-License-Identifier: Apache-2.0
++ *
++ * Modified 2026 by Analog Devices, Inc.: accept -ENOSYS from clock_control_configure(), which
++ * upstream Zephyr's Alif clock driver does not implement; enable the 76.8 MHz source in CGU
++ * CLK_ENA, which Alif's clock driver does and upstream's doesn't; and keep capturing when the
++ * reader runs out of blocks, reusing the oldest unread one, instead of disabling the interrupt.
++ * Also declares the API with DEVICE_API(), which replaces the deprecated struct _dmic_ops.
++ * See packages/alif/zephyr/drivers/README.rst.
+  */
+ 
+ #define DT_DRV_COMPAT alif_alif_pdm
+@@ -1136,8 +1143,17 @@
+ 
+ 		pdmdata->data_buffer = get_slab(pdmdata);
+ 		if (pdmdata->data_buffer == NULL) {
+-			sys_write32(0, reg_base + PDM_INTERRUPT_REGISTER);
+-			return;
++			/*
++			 * Out of blocks (the reader stalled): reuse the oldest unread one instead of
++			 * disabling the interrupt, which stopped capture for good. If the reader holds
++			 * every block, drop these samples; the FIFO is already drained above.
++			 */
++			struct pdm_block oldest;
++
++			if (k_msgq_get(&pdmdata->buf_queue, &oldest, K_NO_WAIT) != 0) {
++				return;
++			}
++			pdmdata->data_buffer = oldest.buf;
+ 		}
+ 		pdmdata->buf_index = 0;
+ 	}
+@@ -1200,9 +1216,17 @@
+ 		return -ENODEV;
+ 	}
+ 
++	/*
++	 * Ensemble gen 2 (E4/E6/E8): the PDM's 76.8 MHz clock is HFOSC x2, gated by CGU CLK_ENA
++	 * bit 24. Alif's clock driver sets it when the PDM clock is turned on; upstream
++	 * clock_control_alif only opens the EXPMST0_CTRL gate, leaving the PDM unclocked.
++	 */
++	sys_set_bit(DT_REG_ADDR_BY_NAME(DT_NODELABEL(clockctrl), cgu) + 0x14U, 24U);
++
+ 	/* Configure PDM clock sources */
+ 	ret = clock_control_configure(cfg->clk_dev, cfg->clkid, NULL);
+-	if (ret != 0) {
++	/* Upstream clock_control_alif has no configure op; its on() programs the source mux. */
++	if (ret != 0 && ret != -ENOSYS) {
+ 		LOG_ERR("Unable to configure clock: err:%d", ret);
+ 		return ret;
+ 	}
+@@ -1249,7 +1273,7 @@
+ 	return 0;
+ }
+ 
+-static const struct _dmic_ops dmic_alif_pdm_api = {
++static DEVICE_API(dmic, dmic_alif_pdm_api) = {
+ 	.configure = dmic_alif_pdm_configure,
+ 	.trigger = dmic_alif_pdm_trigger,
+ 	.read = dmic_alif_pdm_read,

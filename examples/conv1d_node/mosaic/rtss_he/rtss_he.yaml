@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: external
+  parameters:
+    include: rtss_he.h
+    element-type: float
+    sources: [rtss_he/rtss_he.c]
+    headers: [rtss_he/rtss_he.h]
+    initialize: rtss_he_initialize
+    step: rtss_he_step
+    terminate: rtss_he_terminate
+    input-symbol: conv1d_in
+    num-inputs: 1
+    output-symbol: conv1d_out
+    num-outputs: 8
+    in-block: 256
+    out-block: 256

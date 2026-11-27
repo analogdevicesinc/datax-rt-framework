@@ -1,0 +1,59 @@
+{% include "snippets/license_header_hash.j2" %}
+{% set has_iio = view.iio is not none %}
+
+CONFIG_CPP=y
+CONFIG_STD_CPP20=y
+CONFIG_STD_C17=y
+
+CONFIG_STATIC_INIT_GNU=y
+
+# Serial & UART
+CONFIG_SERIAL=y
+CONFIG_UART_USE_RUNTIME_CONFIGURE=y
+CONFIG_CONSOLE=y
+CONFIG_UART_CONSOLE=y
+
+# Logging
+CONFIG_LOG=y
+# 0=OFF, 1=ERR, 2=WRN, 3=INF, 4=DBG
+CONFIG_LOG_DEFAULT_LEVEL={{ settings.log_level if settings and settings.log_level is not none else 4 }}
+CONFIG_LOG_MAX_LEVEL=4
+# Keep Zephyr kernel logs quieter than framework module logs.
+CONFIG_KERNEL_LOG_LEVEL_WRN=y
+CONFIG_LOG_MODE_IMMEDIATE=y
+CONFIG_CBPRINTF_FP_SUPPORT=y
+
+# Stack & Heap sizes
+CONFIG_MAIN_STACK_SIZE=32768
+CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE=262144
+CONFIG_HEAP_MEM_POOL_SIZE=262144
+
+# Ring buffer support for signal processing
+CONFIG_RING_BUFFER=y
+
+# Debugging
+CONFIG_THREAD_NAME=y
+CONFIG_STACK_SENTINEL=y
+CONFIG_DEBUG=y
+CONFIG_DEBUG_OPTIMIZATIONS=y
+# CONFIG_NO_OPTIMIZATIONS=y  # Disabled for better DSP performance
+
+# Enhanced debugging for DSP operations
+CONFIG_FAULT_DUMP=2
+CONFIG_EXTRA_EXCEPTION_INFO=y
+CONFIG_INIT_STACKS=y
+CONFIG_STACK_USAGE=y
+CONFIG_THREAD_STACK_INFO=y
+
+# Component-specific Kconfig entries
+{% for node in chains | nodes_for(view.id) | unique(attribute="component.id") | sort(attribute="component.id") %}
+{% if node.component and node.component.build and node.component.build.zephyr %}
+{% for entry in node.component.build.zephyr.kconfig %}
+{{ entry }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+{% if has_iio %}
+CONFIG_NEWLIB_LIBC=y
+{% endif %}

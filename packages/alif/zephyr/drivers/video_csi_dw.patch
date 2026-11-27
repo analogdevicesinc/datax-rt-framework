@@ -1,0 +1,257 @@
+Copyright (c) 2026 Analog Devices, Inc.
+SPDX-License-Identifier: Apache-2.0
+
+Alif MIPI CSI-2 receiver driver (alifsemi/zephyr_alif @ 70e2551a24773cb03c7d55b04efbc695c87a3d9c)
+on Zephyr 4.5, applied by ../modules/modules.cmake to the fetched drivers/video/video_csi_dw.c.
+
+- The 4.5 video API: no endpoint arguments (format and caps checks on the buffer type instead),
+  stream start/stop and set_stream() take a buffer type, VIDEO_DEVICE_DEFINE with the sensor as
+  source instead of forwarding controls.
+- The driver's own controls (D-PHY frequency, camera select) were written for the old
+  pointer-based control API and are dropped: the D-PHY frequency comes from the sensor
+  endpoint's link-frequencies, the camera is the first one (port@0, J16).
+- Accept -ENOSYS from clock_control_set_rate(): upstream clock_control_alif has no set_rate op.
+  The pixel clock divider is set at boot instead (alif_camera_init.c).
+
+--- a/drivers/video/video_csi_dw.c
++++ b/drivers/video/video_csi_dw.c
+@@ -1,6 +1,12 @@
+ /*
+  * Copyright (C) 2024 Alif Semiconductor.
+  * SPDX-License-Identifier: Apache-2.0
++ *
++ * Modified 2026 by Analog Devices, Inc.: ported to the Zephyr 4.5 video
++ * API (no endpoints, buffer types, VIDEO_DEVICE_DEFINE; the D-PHY frequency and camera
++ * select controls, written for the old control API, are dropped), and accept -ENOSYS from
++ * clock_control_set_rate(), which upstream Zephyr's Alif clock driver does not implement.
++ * See packages/alif/zephyr/drivers/README.rst.
+  */
+ #define DT_DRV_COMPAT snps_designware_csi
+ 
+@@ -10,6 +16,7 @@
+ #include <stdlib.h>
+ #include <zephyr/kernel.h>
+ #include <zephyr/drivers/video.h>
++#include "video_common.h"
+ #include <zephyr/sys/util.h>
+ #include "video_csi_dw.h"
+ #include <zephyr/drivers/mipi_dphy/dphy_dw.h>
+@@ -352,7 +359,7 @@
+ 	tmp = (uint32_t)pixclock;
+ 	ret = clock_control_set_rate(config->clk_dev, config->pixclk,
+ 			(clock_control_subsys_rate_t)tmp);
+-	if (ret) {
++	if (ret && ret != -ENOSYS) {
+ 		LOG_ERR("Failed to set pixel clock rate to CPI and CSI!");
+ 		return ret;
+ 	}
+@@ -472,7 +479,7 @@
+ 
+ 	/* Enable CMOS sensor streaming */
+ 	if (config->sensor[data->current_sensor]) {
+-		ret = video_stream_start(config->sensor[data->current_sensor]);
++		ret = video_stream_start(config->sensor[data->current_sensor], VIDEO_BUF_TYPE_OUTPUT);
+ 		if (ret) {
+ 			LOG_ERR("Failed to start sensor stream!");
+ 			return ret;
+@@ -510,7 +517,7 @@
+ 
+ 	/* Disable CMOS sensor streaming */
+ 	if (config->sensor[data->current_sensor]) {
+-		ret = video_stream_stop(config->sensor[data->current_sensor]);
++		ret = video_stream_stop(config->sensor[data->current_sensor], VIDEO_BUF_TYPE_OUTPUT);
+ 		if (ret) {
+ 			LOG_ERR("Failed to stop sensor stream!");
+ 			return ret;
+@@ -525,7 +532,7 @@
+ 	return 0;
+ }
+ 
+-static int csi2_dw_set_stream(const struct device *dev, bool enable)
++static int csi2_dw_set_stream(const struct device *dev, bool enable, enum video_buf_type type)
+ {
+ 	if (enable) {
+ 		return csi2_dw_stream_start(dev);
+@@ -534,8 +541,7 @@
+ 	}
+ }
+ 
+-static int csi2_dw_set_format(const struct device *dev, enum video_endpoint_id ep,
+-			      struct video_format *fmt)
++static int csi2_dw_set_format(const struct device *dev, struct video_format *fmt)
+ {
+ 	const struct csi2_dw_config *config = dev->config;
+ 	struct csi2_dw_data *data = dev->data;
+@@ -544,7 +550,7 @@
+ 	int i;
+ 
+ 	if (config->sensor[data->current_sensor]) {
+-		ret = video_set_format(config->sensor[data->current_sensor], ep, fmt);
++		ret = video_set_format(config->sensor[data->current_sensor], fmt);
+ 		if (ret) {
+ 			LOG_ERR("Failed to set Sensor pixel format!");
+ 			return ret;
+@@ -601,19 +607,18 @@
+ 	return ret;
+ }
+ 
+-static int csi2_dw_get_format(const struct device *dev, enum video_endpoint_id ep,
+-		       struct video_format *fmt)
++static int csi2_dw_get_format(const struct device *dev, struct video_format *fmt)
+ {
+ 	const struct csi2_dw_config *config = dev->config;
+ 	struct csi2_dw_data *data = dev->data;
+ 	int ret = -ENODEV;
+ 
+-	if (!fmt || (ep != VIDEO_EP_OUT && ep != VIDEO_EP_ALL)) {
++	if (!fmt || fmt->type != VIDEO_BUF_TYPE_OUTPUT) {
+ 		return -EINVAL;
+ 	}
+ 
+ 	if (config->sensor[data->current_sensor]) {
+-		ret = video_get_format(config->sensor[data->current_sensor], ep, fmt);
++		ret = video_get_format(config->sensor[data->current_sensor], fmt);
+ 		if (ret) {
+ 			LOG_ERR("Failed to get sensor format!");
+ 		}
+@@ -623,14 +628,13 @@
+ 	return ret;
+ }
+ 
+-static int csi2_dw_get_caps(const struct device *dev, enum video_endpoint_id ep,
+-			    struct video_caps *caps)
++static int csi2_dw_get_caps(const struct device *dev, struct video_caps *caps)
+ {
+ 	const struct csi2_dw_config *config = dev->config;
+ 	struct csi2_dw_data *data = dev->data;
+ 
+-	if (ep != VIDEO_EP_OUT && ep != VIDEO_EP_ALL) {
+-		LOG_ERR("Invalid endpoint, ep - %d", ep);
++	if (caps->type != VIDEO_BUF_TYPE_OUTPUT) {
++		LOG_ERR("Invalid type, type - %d", caps->type);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -638,113 +642,14 @@
+ 	 * Get the pipeline capabilities from sensor and
+ 	 * send the same data to user.
+ 	 */
+-	return video_get_caps(config->sensor[data->current_sensor], ep, caps);
+-}
+-
+-static int csi2_dw_set_ctrl(const struct device *dev, unsigned int cid, void *value)
+-{
+-	const struct csi2_dw_config *config = dev->config;
+-	struct csi2_dw_data *data = dev->data;
+-	uintptr_t regs = DEVICE_MMIO_GET(dev);
+-	int ret = 0;
+-
+-	switch (cid) {
+-	case VIDEO_CID_ALIF_CSI_DPHY_FREQ:
+-		data->phy[data->current_sensor].pll_fin = *((uint32_t *)value);
+-		LOG_DBG("DPHY New PLL Freq. %d", data->phy[data->current_sensor].pll_fin);
+-		break;
+-	case VIDEO_CID_ALIF_CSI_CURR_CAM:
+-		{
+-			uint8_t tmp = 0;
+-
+-			tmp = *((uint8_t *)value);
+-
+-			if (!(data->sensors_map & BIT(tmp))) {
+-				LOG_ERR("Invalid sensor provided to switch to!");
+-				return -EINVAL;
+-			}
+-
+-			/* Flush IPI FIFO */
+-			sys_set_bits(regs + CSI_IPI_MEM_FLUSH, CSI_IPI_MEM_FLUSH_FLUSH);
+-
+-			ret = dphy_dw_slave_select(config->rx_dphy, tmp);
+-			if (ret) {
+-				LOG_ERR("Failed to switch selected camera!");
+-				return ret;
+-			}
+-			data->current_sensor = tmp;
+-
+-			if (data->current_sensor) {
+-				LOG_DBG("Using Standard Camera");
+-			} else {
+-				LOG_DBG("Using Selfie Camera");
+-			}
+-			break;
+-		}
+-	default:
+-		/* This CID is not supported with the CSI driver. */
+-		ret = -ENOTSUP;
+-	}
+-
+-	/* Set control call to Sensor device. */
+-	if (config->sensor[data->current_sensor]) {
+-		/*
+-		 * If ret is non-zero, the CID was not supported by CSI-2 bus controller.
+-		 * In such a case, we depend on sensor device to get support status of CID.
+-		 *
+-		 * else ret is zero, which means that the CID was supported in CSI-2
+-		 * controller. Thus, we can mark the set_ctrl as success even if camera
+-		 * sensor does not support the CID. Hence, ignore the return status from
+-		 * set_ctrl call to sensor device.
+-		 */
+-		if (ret) {
+-			ret = video_set_ctrl(config->sensor[data->current_sensor], cid, value);
+-			if (ret) {
+-				LOG_ERR("CID Is neither supported by pipeline, nor by CSI IP.");
+-				return ret;
+-			}
+-		} else {
+-			video_set_ctrl(config->sensor[data->current_sensor], cid, value);
+-		}
+-	} else {
+-		LOG_ERR("Invalid sensor selected!");
+-		return -ENODEV;
+-	}
+-
+-	return 0;
++	return video_get_caps(config->sensor[data->current_sensor], caps);
+ }
+ 
+-static int csi2_dw_get_ctrl(const struct device *dev, unsigned int cid, void *value)
+-{
+-	const struct csi2_dw_config *config = dev->config;
+-	struct csi2_dw_data *data = dev->data;
+-	int ret;
+-
+-	switch (cid) {
+-	case VIDEO_CID_ALIF_CSI_CURR_CAM:
+-		*((uint8_t *)value) = data->current_sensor;
+-		ret = 0;
+-		break;
+-	default:
+-		ret = -ENOTSUP;
+-	}
+-
+-	if (!ret) {
+-		video_get_ctrl(config->sensor[data->current_sensor], cid, value);
+-		return 0;
+-	} else {
+-		return video_get_ctrl(config->sensor[data->current_sensor], cid, value);
+-	}
+-}
+-
+-
+ static DEVICE_API(video, csi2_dw_driver_api) = {
+ 	.set_format = csi2_dw_set_format,
+ 	.get_format = csi2_dw_get_format,
+ 	.set_stream = csi2_dw_set_stream,
+ 	.get_caps = csi2_dw_get_caps,
+-	.set_ctrl = csi2_dw_set_ctrl,
+-	.get_ctrl = csi2_dw_get_ctrl,
+ };
+ 
+ static int csi_enable_clocks(const struct device *dev)
+@@ -1007,6 +912,7 @@
+ 	IF_ENABLED(CONFIG_PM_DEVICE, (PM_DEVICE_DT_INST_DEFINE(i, csi2_dw_pm_action);))           \
+ 	DEVICE_DT_INST_DEFINE(i, &csi2_dw_init, PM_DEVICE_DT_INST_GET(i), &data_##i, &config_##i, \
+ 		POST_KERNEL, CONFIG_VIDEO_MIPI_CSI2_DW_INIT_PRIORITY, &csi2_dw_driver_api);       \
++	VIDEO_DEVICE_DEFINE(csi2_dw_##i, DEVICE_DT_INST_GET(i), CSI2_GET_SENSOR(i, 0));          \
+                                                                                                    \
+ 	static void csi2_dw_config_func_##i(const struct device *dev)                              \
+ 	{                                                                                          \

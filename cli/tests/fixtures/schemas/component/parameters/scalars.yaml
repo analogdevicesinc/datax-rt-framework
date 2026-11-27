@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: p-float
+  type: float
+  default: 1.0
+- id: p-double
+  type: double
+  default: 3.14
+- id: p-int
+  type: int
+  default: -1
+- id: p-uint
+  type: uint
+  default: 0
+- id: p-bool
+  type: bool
+  default: true
+- id: p-string
+  type: string
+  default: hello

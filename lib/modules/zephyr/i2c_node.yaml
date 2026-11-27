@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: i2c
+type: node
+description: >
+  I2C bus node for read/write operations via the Zephyr I2C driver API.
+  Supports controller and target roles with read and write operation modes,
+  optional register addressing, 10-bit addressing, and automatic bus recovery.
+
+include:
+  - path: ./dts/bindings/dxrt-i2c-config.yaml
+    format: dts-binding-zephyr
+
+requires-peripherals:
+  - when: {i2c-bus: i2c0}
+    enable: i2c0
+  - when: {i2c-bus: i2c1}
+    enable: i2c1
+
+dataflow:
+  input: [uint8_t]
+  output: [uint8_t]
+
+build:
+  class-name: I2CNode
+  header: modules/zephyr/i2c_node.hpp
+  zephyr:
+    kconfig:
+      - CONFIG_I2C=y

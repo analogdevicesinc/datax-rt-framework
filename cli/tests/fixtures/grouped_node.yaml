@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: dmic
+type: node
+description: DMIC capture node with mutually exclusive parameter groups.
+dataflow:
+  output: [int32_t]
+build:
+  class-name: DMICNode
+  header: dmic_node.hpp
+parameters:
+  definitions:
+    - id: sample-rate
+      type: float
+      default: 48000.0
+    - id: ch-pair
+      type: uint
+      default: 1
+    - id: clk-rate
+      type: uint
+      default: 3072000
+  groups:
+    - id: ch-pair
+      description: Channel-pair controls.
+      params: [ch-pair, sample-rate]
+    - id: peripheral
+      description: Peripheral-level controls.
+      params: [clk-rate]
+  mutual-exclusion:
+    - [ch-pair, peripheral]

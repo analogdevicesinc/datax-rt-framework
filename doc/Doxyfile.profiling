@@ -1,0 +1,7 @@
+@INCLUDE = Doxyfile.base
+PROJECT_NAME     = "Profiling API"
+INPUT            = ../lib/modules/profiling/profiling.hpp
+OUTPUT_DIRECTORY = _doxygen/profiling
+
+# Expose the enabled code path so Doxygen sees the real declarations.
+PREDEFINED      += DXRT_PROFILING_ENABLED=1

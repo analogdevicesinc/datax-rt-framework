@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+family: maxim
+
+subsystems:
+  max32690/m4:
+    arch: arm
+    links:
+      - id: usb-cdc
+        link: stream
+        ports:
+          io:
+            transport: usb-cdc
+            settings:
+              vid: 2923
+              pid: 60
+    toolchain:
+      zephyr: zephyr
+      bm:
+        variant: maxim-sdk
+        env: [MAXIM_LIBRARIES]
+      noos:
+        variant: maxim-sdk
+        env: [MAXIM_LIBRARIES]

@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# The fork sources Kconfig.dmic_alif under "if AUDIO_DMIC" (drivers/audio/Kconfig)
+if AUDIO_DMIC
+rsource "drivers/audio/Kconfig.dmic_alif"
+endif
+
+# Only there while the Ethernet driver comes from Zephyr main
+orsource "drivers/ethernet/Kconfig.alif"
+
+# As in the fork's drivers/video/Kconfig
+if VIDEO_DRIVERS
+rsource "drivers/video/Kconfig.ov5675"
+rsource "drivers/video/Kconfig.alif"
+rsource "drivers/video/Kconfig.dw"
+endif
+
+# From the fork's drivers/mipi_dphy/Kconfig
+menuconfig MIPI_DPHY
+	bool "MIPI D-PHY host controllers"
+	help
+	  MIPI D-PHY host controllers for DSI and CSI-2 clients.
+
+if MIPI_DPHY
+module = MIPI_DPHY
+module-str = mipi_dphy
+source "subsys/logging/Kconfig.template.log_config"
+
+rsource "drivers/mipi_dphy/Kconfig.dw"
+endif

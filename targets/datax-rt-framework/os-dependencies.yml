@@ -1,0 +1,68 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# CIM host prerequisites are documented in doc/prerequisites.rst, not installed here.
+# Common package lists using YAML anchors for DRY
+ubuntu_packages: &ubuntu_pkgs
+  # Build tools
+  - build-essential
+  - gperf
+  - ninja-build
+  # Device / hardware
+  - device-tree-compiler
+  - dfu-util
+  - libftdi1-2
+  - libhidapi-hidraw0
+  # Networking
+  - ca-certificates
+  - openssh-client
+  # Utilities
+  - fakeroot
+  - file
+  - libmagic1
+  - unzip
+  - xz-utils
+  - zlib1g-dev
+  # OpenOCD / USB debugging
+  - libhidapi-libusb0
+  - libusb-0.1-4
+
+# Linux x86_64 (Intel/AMD) dependencies
+linux-x86_64:
+  ubuntu-26.04: &ubuntu_apt_dependencies
+    command: "apt-get install --no-install-recommends"
+    packages: *ubuntu_pkgs
+
+  ubuntu-24.04: *ubuntu_apt_dependencies
+
+  ubuntu-22.04: *ubuntu_apt_dependencies
+  debian-13: *ubuntu_apt_dependencies
+
+# Linux ARM64 (same packages as x86_64)
+linux-aarch64:
+  ubuntu-26.04: *ubuntu_apt_dependencies
+  ubuntu-24.04: *ubuntu_apt_dependencies
+  ubuntu-22.04: *ubuntu_apt_dependencies
+  debian-13: *ubuntu_apt_dependencies
+
+# macOS. Apple Silicon builds the host, no-OS and Zephyr examples; Intel macOS has no upstream
+# Zephyr SDK, so it builds the host and no-OS examples only. The list follows Zephyr's own macOS
+# getting-started packages, without Python/CMake (provided by the workspace) and without the
+# QEMU/OpenOCD extras (the Zephyr SDK bundles OpenOCD).
+macos_packages: &macos_pkgs
+  - dtc
+  - gperf
+  - libmagic
+  - ninja
+
+macos:
+  macos-any:
+    command: "brew install"
+    packages: *macos_pkgs
+
+# Backward compatibility — generic linux (defaults to x86_64 behavior)
+linux:
+  ubuntu-26.04: *ubuntu_apt_dependencies
+  ubuntu-24.04: *ubuntu_apt_dependencies
+  ubuntu-22.04: *ubuntu_apt_dependencies
+  debian-13: *ubuntu_apt_dependencies

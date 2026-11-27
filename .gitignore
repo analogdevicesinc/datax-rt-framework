@@ -1,0 +1,51 @@
+.vscode/
+
+# Any file or directory with ".local" in its name is user-specific and never committed
+**/*.local*
+
+# Build artifacts
+build*/
+logs
+
+# Python virtual environments
+**/venv/
+**/.venv/
+
+# Python bytecode
+**/__pycache__
+
+# Local cache files
+.cache/
+
+# Node modules
+**/node_modules/
+doc/package-lock.json
+doc/package.json
+
+# Documentation build files
+doc/_build
+doc/_doxygen/
+
+# Local development files
+.worktrees/
+
+# Claude (Plugin) files
+.claude/
+.serena/
+
+CMakeUserPresets.json
+**/compile_commands.json
+
+# Local temporary files
+.tmp
+
+debug-arm.log
+
+# Descriptors for nodes and signal chain YAML files
+schemas/datax-rt-component.schema.json
+schemas/datax-rt-signal-chain.schema.json
+
+demo_chains/
+doc/autogen
+doc/packages/
+doc/managed/

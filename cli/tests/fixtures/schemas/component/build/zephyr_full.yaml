@@ -1,0 +1,9 @@
+class-name: GainNode
+cmake-module: gain
+header: gain_node.hpp
+zephyr:
+  kconfig:
+    - CONFIG_GAIN_ENABLE=y
+    - CONFIG_DSP_PIPELINE=1
+  conf: [gain.conf]
+  overlay: [gain.overlay]

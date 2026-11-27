@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: unknown-node-target
+platform: zephyr
+targets:
+  - id: dsp
+    role: parent
+    target: test_board/test_soc/mcu
+chains:
+  - id: main
+    target: dsp
+    nodes:
+      - id: gain
+        target: nonexistent

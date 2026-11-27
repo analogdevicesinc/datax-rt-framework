@@ -1,0 +1,44 @@
+{% include "snippets/license_header_star.j2" %}
+
+{#- Collect nodes for this target that have DTS bindings -#}
+{%- set target_nodes = [] -%}
+{%- for chain in chains -%}
+  {%- for node in chain.nodes -%}
+    {%- if (node.target or chain.target) == view.id and node.dts_bindings -%}
+      {%- set _ = target_nodes.append(node) -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{#- Collect required peripheral enables across all target nodes -#}
+{%- set required_peripherals = [] -%}
+{%- for node in target_nodes -%}
+  {%- for p in node.required_peripherals -%}
+    {%- if p not in required_peripherals -%}
+      {%- set _ = required_peripherals.append(p) -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{%- if not target_nodes and not required_peripherals %}
+/* No node-specific DT configuration for this target. */
+{%- else %}
+
+/ {
+{% for node in target_nodes %}
+{%- set label = node.id | replace("-", "_") ~ "_cfg_" ~ node.instance %}
+	{{ label }}: {{ label }} {
+		status = "okay";
+		compatible = "{{ node.dts_bindings[0].compatible }}";
+		node-id = <{{ node.enum_index }}>;
+{{ node.dt_properties | join("\n") }}
+	};
+{% endfor %}
+};
+
+{% for peripheral in required_peripherals %}
+&{{ peripheral }} {
+	status = "okay";
+};
+{% endfor %}
+{%- endif %}

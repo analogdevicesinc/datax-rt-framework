@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: iio_demo
+platform: zephyr
+description: Two counter/gain chains on the APARD32690 MAX32690, with an IIO tap.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: m4
+    role: parent
+    target: apard32690/max32690/m4
+    iio: true
+
+chains:
+  - id: chain1
+    target: m4
+    nodes:
+      - id: counter-uint32
+      - id: gain
+
+  - id: chain2
+    target: m4
+    nodes:
+      - id: counter-uint32
+      - id: gain
+      - id: gain
+      - id: iio-sink

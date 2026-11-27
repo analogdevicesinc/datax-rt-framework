@@ -1,0 +1,48 @@
+# Shared Doxygen configuration for all API doc groups.
+# Per-group Doxyfiles inherit this via @INCLUDE = Doxyfile.base
+#
+# Reference: https://www.doxygen.nl/manual/config.html
+
+# -- Extraction -------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+# -- Input defaults ----------------------------------------------------------
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.hpp
+EXCLUDE_PATTERNS       = */test/* */tests/* */examples/*
+
+# -- Output -----------------------------------------------------------------
+# Only XML for Breathe. Sphinx handles HTML.
+GENERATE_XML           = YES
+XML_OUTPUT             = xml
+XML_PROGRAMLISTING     = YES
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+
+# -- Preprocessing -----------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+PREDEFINED             = __attribute__(x)=
+PREDEFINED            += constexpr
+
+# -- Breathe RST Embedding ---------------------------------------------------
+# Enables \rst / \endrst blocks in Doxygen comments to be processed as RST
+# by Sphinx/Breathe. This allows cross-references to Sphinx docs from API docs.
+# Reference: https://breathe.readthedocs.io/en/latest/directives.html#aliases
+ALIASES                = "rst=\verbatim embed:rst:leading-asterisk"
+ALIASES                += "endrst=\endverbatim"
+
+# -- Warnings ----------------------------------------------------------------
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+
+# -- Diagrams (disabled - Sphinx/Mermaid handles diagrams) -------------------
+HAVE_DOT               = NO

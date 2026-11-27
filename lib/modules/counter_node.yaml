@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: counter
+type: node
+description: >
+  Counter/ramp generator producing incrementing values
+  from min-value to max-value with wrap-around.
+
+template:
+  arguments: [SampleType]
+  aliases:
+    counter-float:
+      SampleType: float
+    counter-double:
+      SampleType: double
+    counter-int32:
+      SampleType: int32_t
+    counter-uint32:
+      SampleType: uint32_t
+    counter-int16:
+      SampleType: int16_t
+
+parameters:
+  definitions:
+    - id: min-value
+      type: float
+      default: 0.0
+      description: "Minimum counter value"
+    - id: max-value
+      type: float
+      default: 1.0
+      description: "Maximum counter value (wraps to min-value)"
+    - id: offset
+      type: float
+      default: 0.0
+      description: "Offset added to counter value"
+    - id: num-samples
+      type: uint
+      default: 32
+      description: "Number of samples per output buffer"
+      validation:
+        bounds: [1, 65536]
+
+dataflow:
+  output: [SampleType]
+
+build:
+  class-name: CounterNode<SampleType>
+  header: modules/counter_node.hpp

@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: channel
+  type: uint
+  required: true
+  description: Hardware channel index — must be supplied by the consumer.

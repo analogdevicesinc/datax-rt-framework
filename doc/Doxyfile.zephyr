@@ -1,0 +1,4 @@
+@INCLUDE = Doxyfile.base
+PROJECT_NAME     = "Zephyr API"
+INPUT            = ../lib/modules/zephyr
+OUTPUT_DIRECTORY = _doxygen/zephyr

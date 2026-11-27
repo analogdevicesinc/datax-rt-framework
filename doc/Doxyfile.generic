@@ -1,0 +1,5 @@
+@INCLUDE = Doxyfile.base
+RECURSIVE = NO
+PROJECT_NAME     = "Generic API"
+INPUT            = ../lib/modules/
+OUTPUT_DIRECTORY = _doxygen/generic

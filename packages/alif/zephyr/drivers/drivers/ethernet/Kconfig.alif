@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# As Zephyr main's drivers/ethernet/dwc_mac/Kconfig defines it
+config ETH_ALIF_DWC_ETHER_QOS
+	bool "Driver for DWC Ethernet QoS-based Alif Ensemble"
+	depends on ETH_DRIVER
+	depends on SOC_FAMILY_ENSEMBLE_RTSS
+	depends on DT_HAS_ALIF_ENSEMBLE_ETH_ENABLED
+	select ETH_DWC_ETHER_QOS_CORE
+	select NOCACHE_MEMORY if ARCH_HAS_NOCACHE_MEMORY_SUPPORT
+	select PINCTRL
+	select CLOCK_CONTROL
+	default y

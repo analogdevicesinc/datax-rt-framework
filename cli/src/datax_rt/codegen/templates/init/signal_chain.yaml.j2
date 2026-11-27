@@ -1,0 +1,24 @@
+version: "1.0.0"
+name: {{ name }}
+platform: {{ platform }}
+description: "A description of your signal chain application."
+
+# Application-level settings.
+settings:
+  log-level: 3    # Firmware log level: 0=NONE, 1=ERR, 2=WRN, 3=INF, 4=DBG
+
+# Targets define the hardware platforms where a chain can be executed.
+targets:
+  - id: <id>    # Unique identifier for this target
+    role: <role>
+    target: <target>    # Replace with your target identifier
+
+# Signal chains define the processing flow of your application.
+chains:
+  - id: main
+    nodes:
+      # Each node represents a processing block in the signal chain.
+      # - id: <component_id>
+      #   target: <target_id>             # MUST match a target ID defined above
+      #   parameters:
+      #     <parameter_id>: <value>

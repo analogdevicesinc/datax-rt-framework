@@ -1,0 +1,589 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+################################################################################
+# DataX-RT Framework — CIM Workspace Manifest
+#
+#   cim init --source <datax-rt-framework repository> --target datax-rt-framework
+################################################################################
+
+################################################################################
+variables:
+  # Toolchain versions, used in the archive names and URLs below. Bump a version here together
+  # with the sha256 of every entry that uses it: for the Zephyr SDK, copy them from the release's
+  # sha256.sum; for the ARM toolchain, from the .sha256asc next to each download;
+  # for LLVM, from the official GitHub release asset's SHA-256 digest.
+  # sdk-ng release tag (with the leading v) and the version in its archive names (without it).
+  ZEPHYR_SDK_VERSION: v1.0.1
+  ZEPHYR_SDK_ARCHIVE_VERSION: 1.0.1
+  ARM_GNU_VERSION: 13.3.rel1
+  LLVM_VERSION: 23.1.5
+
+  # uv provisions the workspace Python, so setup does not depend on the host's Python
+  UV_VERSION: 0.13.3
+  PYTHON_VERSION: "3.13"
+
+  # Zephyr only uses ccache 4.12 or newer, which the distribution packages predate.
+  # Bump together with the sha256 of each ccache entry, from the release's asset digests.
+  CCACHE_VERSION: 4.14.3
+
+  # SEGGER J-Link (onboard J-Link-OB on the Alif Ensemble DevKit: RTT console)
+  JLINK_VERSION: V986
+  JLINK_SHA256: bf8c36d3d423553106407049b85bc916917d7a61f4a5f41a86af12410dab5a85
+
+  # Alif Security Toolkit (SETOOLS): signs, packages and writes images to the Ensemble MRAM
+  ALIF_SETOOLS_VERSION: SE_FW_1.112.00_DEV
+  # Override per invocation: make sdk-build DXRT_EXAMPLE=iio_demo
+  DXRT_EXAMPLE: host_posix
+
+  # Workspace paths.
+  # Defined explicitly: CIM would otherwise derive it from `gits:` below, but a workspace created
+  # with `--exclude-group datax-rt` (externally supplied checkout) skips that clone.
+  DATAX_RT_FRAMEWORK_DIR: ${{ WORKSPACE }}/datax-rt-framework
+
+  DATAX_RT_FRAMEWORK_ROOT: ${{ DATAX_RT_FRAMEWORK_DIR }}
+  DXRT_VENV: ${{ WORKSPACE }}/.venv
+  ZEPHYR_WORKSPACE: ${{ WORKSPACE }}/zephyr-ws
+  ZEPHYR_BASE: ${{ ZEPHYR_WORKSPACE }}/zephyr
+  TOOLCHAIN_ZEPHYR_SDK: ${{ WORKSPACE }}/toolchains/zephyr-sdk
+  ZEPHYR_SDK_DIR: ${{ TOOLCHAIN_ZEPHYR_SDK }}
+  ZEPHYR_SDK_INSTALL_DIR: ${{ TOOLCHAIN_ZEPHYR_SDK }}
+  # MSDK_DIR is defined by CIM for the `toolchains/msdk` git below.
+  MAXIM_LIBRARIES: ${{ MSDK_DIR }}/Libraries
+  ARM_NONE_EABI_DIR: ${{ WORKSPACE }}/toolchains/arm-none-eabi
+  DXRT_LLVM_BIN: ${{ WORKSPACE }}/toolchains/llvm/bin
+  JLINK_DIR: ${{ WORKSPACE }}/toolchains/jlink
+  ALIF_SETOOLS_DIR: ${{ WORKSPACE }}/toolchains/alif-setools
+  # Alif's A32 Linux: prebuilt BASE_IMAGES/ and TINY_IMAGES/, and the SDK's target sysroot/
+  ALIF_APSS_DIR: ${{ WORKSPACE }}/toolchains/alif-apss
+
+  # Explicit package roots shared by workspace Make and CMake.
+  DATAX_RT_PACKAGE_ALIF_ROOT: ${{ DATAX_RT_FRAMEWORK_ROOT }}/packages/alif
+  DATAX_RT_PACKAGE_PATH: ${{ DATAX_RT_PACKAGE_ALIF_ROOT }}
+
+  # West manifest within the framework checkout; a target that extends this one can override it.
+  DXRT_WEST_MANIFEST_FILE: zephyr/west.yml
+
+################################################################################
+# Toolchains section - download and install toolchains
+#
+# os:/arch: act as filters
+################################################################################
+toolchains:
+  # uv, used to install the workspace Python and exposed on PATH during activation. The archive
+  # contains a directory with the uv and uvx binaries, which unpacks into toolchains/uv/.
+  - name: uv-x86_64-unknown-linux-gnu.tar.gz
+    url: https://github.com/astral-sh/uv/releases/download/${{ UV_VERSION }}
+    destination: toolchains/uv
+    strip_components: 1
+    os: linux
+    arch: x86_64
+    sha256: e4f169ec380f1793b898a6f1fcbacd22db25cf7ca0349a6e96ffb85b69998d04
+
+  - name: uv-aarch64-unknown-linux-gnu.tar.gz
+    url: https://github.com/astral-sh/uv/releases/download/${{ UV_VERSION }}
+    destination: toolchains/uv
+    strip_components: 1
+    os: linux
+    arch: arm64
+    sha256: 611ff684f193a84d2fdad29c5f12505d02ece94984c7c982cdde950eba5c95b9
+
+  - name: uv-aarch64-apple-darwin.tar.gz
+    url: https://github.com/astral-sh/uv/releases/download/${{ UV_VERSION }}
+    destination: toolchains/uv
+    strip_components: 1
+    os: darwin
+    arch: arm64
+    sha256: bf1e4fb6f5f5079a2902ad3f3a9e2d337575b226a1378f2449d8404353650608
+
+  - name: uv-x86_64-apple-darwin.tar.gz
+    url: https://github.com/astral-sh/uv/releases/download/${{ UV_VERSION }}
+    destination: toolchains/uv
+    strip_components: 1
+    os: darwin
+    arch: x86_64
+    sha256: 5c35634957db7ebd9c2e4cc6c66b8979fb2c26a6b0dbd1d214d6acbac4033a89
+
+  # ccache, exposed on PATH during activation. Each archive contains a directory with the
+  # ccache binary, which unpacks into toolchains/ccache/. The macOS binary is universal.
+  - name: ccache-${{ CCACHE_VERSION }}-linux-x86_64-musl-static.tar.xz
+    url: https://github.com/ccache/ccache/releases/download/v${{ CCACHE_VERSION }}
+    destination: toolchains/ccache
+    strip_components: 1
+    os: linux
+    arch: x86_64
+    sha256: d553fac006ed93a37342cee9228cf4e13dd66690fa1a8075c54c7bace9b72ae6
+
+  - name: ccache-${{ CCACHE_VERSION }}-linux-aarch64-musl-static.tar.xz
+    url: https://github.com/ccache/ccache/releases/download/v${{ CCACHE_VERSION }}
+    destination: toolchains/ccache
+    strip_components: 1
+    os: linux
+    arch: arm64
+    sha256: f13e56bdb02f62b6f08f54ac527a0a7674dff22ea607167f33621fe2f2ded37b
+
+  - name: ccache-${{ CCACHE_VERSION }}-darwin.tar.gz
+    url: https://github.com/ccache/ccache/releases/download/v${{ CCACHE_VERSION }}
+    destination: toolchains/ccache
+    strip_components: 1
+    os: darwin
+    arch: arm64
+    sha256: 764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5
+
+  - name: ccache-${{ CCACHE_VERSION }}-darwin.tar.gz
+    url: https://github.com/ccache/ccache/releases/download/v${{ CCACHE_VERSION }}
+    destination: toolchains/ccache
+    strip_components: 1
+    os: darwin
+    arch: x86_64
+    sha256: 764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5
+
+  # Official LLVM binaries (Clang and LLD) for the Alif A32 Linux toolchain.
+  # Upstream builds these on Ubuntu 22.04 for compatibility with the supported Linux hosts.
+  - name: LLVM-${{ LLVM_VERSION }}-Linux-X64.tar.xz
+    url: https://github.com/llvm/llvm-project/releases/download/llvmorg-${{ LLVM_VERSION }}
+    destination: toolchains/llvm
+    strip_components: 1
+    os: linux
+    arch: x86_64
+    sha256: f72edb0b36580ece7f52e23858f00c18fad4e87395ea7ad05d7e55c39f8fc78a
+
+  - name: LLVM-${{ LLVM_VERSION }}-Linux-ARM64.tar.xz
+    url: https://github.com/llvm/llvm-project/releases/download/llvmorg-${{ LLVM_VERSION }}
+    destination: toolchains/llvm
+    strip_components: 1
+    os: linux
+    arch: arm64
+    sha256: 44f1e4b7a125b2763d56386a199928dd57ec32e151cc6042dce2f7b0da7bb651
+
+  - name: LLVM-${{ LLVM_VERSION }}-macOS-ARM64.tar.xz
+    url: https://github.com/llvm/llvm-project/releases/download/llvmorg-${{ LLVM_VERSION }}
+    destination: toolchains/llvm
+    strip_components: 1
+    os: darwin
+    arch: arm64
+    sha256: aba592b4a15e8f90c634c5367b51ec8418b8bcd2829865db331a17dc9418dcff
+
+  - name: arm-gnu-toolchain-${{ ARM_GNU_VERSION }}-x86_64-arm-none-eabi.tar.xz
+    url: https://developer.arm.com/-/media/Files/downloads/gnu/${{ ARM_GNU_VERSION }}/binrel
+    destination: toolchains/arm-none-eabi
+    strip_components: 1
+    os: linux
+    arch: x86_64
+    sha256: 95c011cee430e64dd6087c75c800f04b9c49832cc1000127a92a97f9c8d83af4
+
+  - name: arm-gnu-toolchain-${{ ARM_GNU_VERSION }}-aarch64-arm-none-eabi.tar.xz
+    url: https://developer.arm.com/-/media/Files/downloads/gnu/${{ ARM_GNU_VERSION }}/binrel
+    destination: toolchains/arm-none-eabi
+    strip_components: 1
+    os: linux
+    arch: arm64
+    sha256: c8824bffd057afce2259f7618254e840715f33523a3d4e4294f471208f976764
+
+  - name: arm-gnu-toolchain-${{ ARM_GNU_VERSION }}-darwin-arm64-arm-none-eabi.tar.xz
+    url: https://developer.arm.com/-/media/Files/downloads/gnu/${{ ARM_GNU_VERSION }}/binrel
+    destination: toolchains/arm-none-eabi
+    strip_components: 1
+    os: darwin
+    arch: arm64
+    sha256: fb6921db95d345dc7e5e487dd43b745e3a5b4d5c0c7ca4f707347148760317b4
+
+  - name: arm-gnu-toolchain-${{ ARM_GNU_VERSION }}-darwin-x86_64-arm-none-eabi.tar.xz
+    url: https://developer.arm.com/-/media/Files/downloads/gnu/${{ ARM_GNU_VERSION }}/binrel
+    destination: toolchains/arm-none-eabi
+    strip_components: 1
+    os: darwin
+    arch: x86_64
+    sha256: 1ab00742d1ed0926e6f227df39d767f8efab46f5250505c29cb81f548222d794
+
+  # Zephyr SDK (arm-zephyr-eabi), used by the Zephyr examples. Two archives per host, with
+  # different destination/strip: the minimal bundle (cmake/ + hosttools) strips one level
+  # into toolchains/zephyr-sdk/, and the GNU toolchain unpacks into toolchains/zephyr-sdk/gnu/.
+  # No macOS x86_64 (Intel) Zephyr SDK entries: upstream publishes none for that host, so Zephyr
+  # examples such as iio_demo cannot be built there.
+  #
+  # Linux x86_64 Host OS
+  - name: zephyr-sdk-${{ ZEPHYR_SDK_ARCHIVE_VERSION }}_linux-x86_64_minimal.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk
+    strip_components: 1
+    os: linux
+    arch: x86_64
+    # The Linux bundles ship hosttools as a self-extracting installer, not as an
+    # unpacked tree; running it is what produces hosttools/sysroots/..., including openocd
+    # and its MAX32 target configs.
+    post_install_commands: |
+      ./hosttools/zephyr-sdk-x86_64-hosttools-standalone-0.10.sh -y -d ${{ PWD }}/hosttools
+    sha256: ca9bc0ff66fafca1dac9d592a36d953cf16d096a9d09b1c0357f021cf9f6a7eb
+
+  - name: toolchain_gnu_linux-x86_64_arm-zephyr-eabi.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk/gnu
+    strip_components: 0
+    os: linux
+    arch: x86_64
+    sha256: 21b85981cb5a1818d9bc53d82af80f208946ec038b982ff1907287572ed3a634
+
+  # Linux AArch64 Host OS
+  - name: zephyr-sdk-${{ ZEPHYR_SDK_ARCHIVE_VERSION }}_linux-aarch64_minimal.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk
+    strip_components: 1
+    os: linux
+    arch: arm64
+    post_install_commands: |
+      ./hosttools/zephyr-sdk-aarch64-hosttools-standalone-0.10.sh -y -d ${{ PWD }}/hosttools
+    sha256: d79c5bfc68e679488659bea289a4026e52a64f03338875c8c9c850fff13cee30
+
+  - name: toolchain_gnu_linux-aarch64_arm-zephyr-eabi.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk/gnu
+    strip_components: 0
+    os: linux
+    arch: arm64
+    sha256: b9805b691f2f0a8926c92694cae378d05ba07b76abca745e216fcc52753cc4d6
+
+  # macOS arm64 Host OS. The minimal bundle already contains unpacked hosttools
+  # (hosttools/opt/openocd), so there is no post-install step.
+  - name: zephyr-sdk-${{ ZEPHYR_SDK_ARCHIVE_VERSION }}_macos-aarch64_minimal.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk
+    strip_components: 1
+    os: darwin
+    arch: arm64
+    sha256: 867063901f39528a6175a80ebc20367bd6cb440593e7e2650eda30392f1f6b65
+
+  - name: toolchain_gnu_macos-aarch64_arm-zephyr-eabi.tar.xz
+    url: https://github.com/zephyrproject-rtos/sdk-ng/releases/download/${{ ZEPHYR_SDK_VERSION }}
+    destination: toolchains/zephyr-sdk/gnu
+    strip_components: 0
+    os: darwin
+    arch: arm64
+    sha256: 4008edb5d4840cd994aedd7f1309bfb63e7243729d57839ebf1cc83c1f17c886
+
+################################################################################
+# High-level Makefile targets
+# sdk-[build/clean/flash/help] dispatch to datax-rt-framework-* targets
+# defined in datax-rt-framework.mk, which act on $(DXRT_EXAMPLE).
+#
+# Usage:
+#   make sdk-build DXRT_EXAMPLE=iio_demo
+#   DXRT_EXAMPLE=no_os_demo make sdk-run
+#
+################################################################################
+envsetup:
+  depends_on:
+    - install-sdk-deps
+  commands: |
+    @$(MAKE) --no-print-directory install-project-setup
+    @echo "DataX-RT workspace ready."
+    @echo "Activate with: source $(WORKSPACE)/dxrt-setup.sh"
+
+build: |
+  @$(MAKE) --no-print-directory datax-rt-framework-build
+
+clean: |
+  @$(MAKE) --no-print-directory datax-rt-framework-clean
+
+test: |
+  @$(MAKE) --no-print-directory datax-rt-framework-test
+
+flash: |
+  @$(MAKE) --no-print-directory datax-rt-framework-flash
+
+help: |
+  @$(MAKE) --no-print-directory datax-rt-framework-help
+  @if [ "$(origin DXRT_EXAMPLE)" = "command line" ] || [ "$(origin DXRT_EXAMPLE)" = "environment" ] || [ "$(origin DXRT_EXAMPLE)" = "environment override" ]; then \
+    echo ""; \
+    echo "--------------------------------------------------------------------------------"; \
+    echo ""; \
+    $(MAKE) --no-print-directory $(DXRT_EXAMPLE)-help; \
+  fi
+
+################################################################################
+# Makefile includes
+################################################################################
+makefile_include:
+  - include ${{ DATAX_RT_FRAMEWORK_DIR }}/datax-rt-framework.mk
+
+################################################################################
+# Copy files — from the manifest target directory to the workspace
+################################################################################
+copy_files:
+  # NOTE: dxrt-env.sh is generated by the env-vars install step -- never edit it by hand.
+  - source: dxrt-setup.sh
+    dest: dxrt-setup.sh
+
+  # `dest:` is spelled out literally rather than templated:
+  # Keep these in step with the matching `variables:` above when bumping a version.
+  # APFW0002 serves Alif's latest release; omit a fixed checksum so refreshed downloads
+  # accept upstream updates rather than failing verification against an older release.
+  - source: https://alifsemi.com/download/APFW0002
+    dest: downloads/app-release-exec-linux-SE_FW_1.112.00_DEV.tar
+    cache: true
+    symlink: true
+
+  # Alif's A32 Linux release APSS-v2.3.0 is a single 1.4 GB zip; e8_linux_chain needs ~197 MB of
+  # it: the DevKit BASE kernel, devicetree and TF-A, the TINY rootfs, and the SDK installer (for
+  # its target sysroot). Those are stored uncompressed, so each is a byte range of the zip; the
+  # ?part= (GitHub ignores it) gives each its own cache entry. On a release bump, list the new
+  # ranges (compress_type 0 = stored) and take the sha256s from the unzipped files:
+  #   python3 -c 'import sys,zipfile as Z,struct as S;f=open(sys.argv[1],"rb")
+  #   for i in Z.ZipFile(f).infolist():f.seek(i.header_offset+26);o=i.header_offset+30+sum(S.unpack("<HH",f.read(4)));print(f"{o}-{o+i.file_size-1}",i.compress_type,i.filename)' APSS-vX.zip
+  - source: https://github.com/alifsemi/alif_linux-apss-build-setup/releases/download/APSS-v2.3.0/APSS-v2.3.0.zip?part=bl32.bin
+    dest: downloads/alif-apss/BASE_IMAGES/bl32.bin
+    headers:
+      Range: "bytes=328152064-328172684"
+    cache: true
+    symlink: true
+    sha256: f62f2f3e2f7d0d30253b96e859d3af2ad659e7783e1cf10b041e7961774e3ab2
+
+  - source: https://github.com/alifsemi/alif_linux-apss-build-setup/releases/download/APSS-v2.3.0/APSS-v2.3.0.zip?part=devkit-e8.dtb
+    dest: downloads/alif-apss/BASE_IMAGES/devkit-e8.dtb
+    headers:
+      Range: "bytes=328172791-328209256"
+    cache: true
+    symlink: true
+    sha256: ec4b588530a32db9ed947f043fa546061bee2a5d79dd5c35aa9999e6acd82611
+
+  - source: https://github.com/alifsemi/alif_linux-apss-build-setup/releases/download/APSS-v2.3.0/APSS-v2.3.0.zip?part=xipImage
+    dest: downloads/alif-apss/BASE_IMAGES/xipImage
+    headers:
+      Range: "bytes=328209358-331273647"
+    cache: true
+    symlink: true
+    sha256: fd800e8807d15caafce3d9ccdc3367e8264d2e27a52e0fefb65375b46d5a40f6
+
+  - source: https://github.com/alifsemi/alif_linux-apss-build-setup/releases/download/APSS-v2.3.0/APSS-v2.3.0.zip?part=tiny-rootfs
+    dest: downloads/alif-apss/TINY_IMAGES/alif-tiny-image-devkit-e8.rootfs.cramfs-xip
+    headers:
+      Range: "bytes=345562148-346897443"
+    cache: true
+    symlink: true
+    sha256: a65f4c82ddd723c52ae82f286c3ed4fef389f8b6dd1d249bdc869fec1a8c6288
+
+  - source: https://github.com/alifsemi/alif_linux-apss-build-setup/releases/download/APSS-v2.3.0/APSS-v2.3.0.zip?part=sdk
+    dest: downloads/alif-apss/sdk-installer.sh
+    headers:
+      Range: "bytes=349276294-540070012"
+    cache: true
+    symlink: true
+    sha256: 15d027a89fdf45f83aa7febe7a36d3202e969e5692e980aaaa02b38e7d9f7a02
+
+################################################################################
+# Install targets
+################################################################################
+install:
+  # Extension hook: a target that extends this one adds its prerequisites here (see its overlay),
+  # so it does not have to repeat the sdk-deps list.
+  - name: sdk-deps-extra
+    commands: |
+      @true
+
+  - name: sdk-deps
+    depends_on:
+      - env-vars
+      - python-deps
+      - zephyr-sdk-verify
+      - zephyr-pip-deps
+      - jlink
+      - alif-setools
+      - alif-apss
+      - cramfs-tools
+      - sdk-deps-extra
+    commands: |
+      @echo "SDK dependencies ready."
+
+  - name: project-setup
+    depends_on:
+      - env-vars
+      - datax-rt-cli
+      - datax-rt-completion
+      - yaml-schemas
+    commands: |
+      @echo "Active checkout ready."
+
+  # Writes the workspace paths, mirroring the manifest `variables:` above, as a POSIX shell file
+  # that dxrt-setup.sh sources. Keep the two lists in step when adding a path.
+  # Targets that extend this one add their own variables as separate files in dxrt-env.d/,
+  # which dxrt-setup.sh sources after this one. dxrt-envcleanup.sh then lists every layer, which
+  # activation requires, and unsets every exported name when leaving the workspace.
+  - name: env-vars
+    commands: |
+      @printf '%s\n' \
+        '# Generated by make install-env-vars; do not edit.' \
+        'export DATAX_RT_FRAMEWORK_ROOT="$${DATAX_RT_FRAMEWORK_DIR:-$${WORKSPACE}/datax-rt-framework}"' \
+        'export DATAX_RT_FRAMEWORK_WORKSPACE="$${WORKSPACE}"' \
+        'export DXRT_VENV="$${WORKSPACE}/.venv"' \
+        'export DXRT_EXTRA_MODULES=""' \
+        'export DXRT_EXTRA_TARGETS=""' \
+        'export DATAX_RT_PACKAGE_ALIF_ROOT="$${DATAX_RT_FRAMEWORK_ROOT}/packages/alif"' \
+        'export DATAX_RT_PACKAGE_PATH="$${DATAX_RT_PACKAGE_ALIF_ROOT}"' \
+        'export ZEPHYR_WORKSPACE="$${WORKSPACE}/zephyr-ws"' \
+        'export ZEPHYR_BASE="$${ZEPHYR_WORKSPACE}/zephyr"' \
+        'export ZEPHYR_SDK_DIR="$${WORKSPACE}/toolchains/zephyr-sdk"' \
+        'export ZEPHYR_SDK_INSTALL_DIR="$${WORKSPACE}/toolchains/zephyr-sdk"' \
+        'export MAXIM_LIBRARIES="$${WORKSPACE}/toolchains/msdk/Libraries"' \
+        'export ARM_NONE_EABI_DIR="$${WORKSPACE}/toolchains/arm-none-eabi"' \
+        'export DXRT_LLVM_BIN="$${WORKSPACE}/toolchains/llvm/bin"' \
+        'export JLINK_DIR="$${WORKSPACE}/toolchains/jlink"' \
+        'export ALIF_SETOOLS_DIR="$${WORKSPACE}/toolchains/alif-setools"' \
+        'export ALIF_APSS_IMAGES="$${WORKSPACE}/toolchains/alif-apss"' \
+        'export ALIF_APSS_SYSROOT="$${WORKSPACE}/toolchains/alif-apss/sysroot"' \
+        'export CRAMFS_TOOLS_DIR="$${WORKSPACE}/toolchains/cramfs-tools"' \
+        > "$(WORKSPACE)/dxrt-env.sh"
+      @set -e; \
+      set -- "$(WORKSPACE)/dxrt-env.sh"; \
+      for env_file in "$(WORKSPACE)/dxrt-env.d/"*.sh; do \
+        [ ! -f "$$env_file" ] || set -- "$$@" "$$env_file"; \
+      done; \
+      { \
+        printf '# Generated by make install-env-vars; do not edit.\n'; \
+        for env_file in "$$@"; do printf '# Required layer: %s\n' "$${env_file#"$(WORKSPACE)/"}"; done; \
+        sed -n -E 's/^[[:space:]]*export ([a-zA-Z_][a-zA-Z0-9_]*)([= ].*)?$$/\1/p' "$$@" | \
+          sort -u | sed 's/.*/unset & || return/'; \
+      } > "$(WORKSPACE)/dxrt-envcleanup.sh"
+      @echo "Generated $(WORKSPACE)/dxrt-env.sh"
+
+  # The workspace venv is created from the first python3 on PATH, which is older than the CLI
+  # requires on some hosts (Ubuntu 24.04 ships 3.12). uv installs a managed Python into the
+  # workspace and puts it, and uv itself, first on PATH for `cim install pip`.
+  - name: python-deps
+    commands: |
+      @if [ -L "$(DXRT_VENV)" ]; then \
+        echo "ERROR: $(DXRT_VENV) is shared. Remove only this venv symlink and rerun setup to create a workspace-local environment." >&2; \
+        exit 1; \
+      fi
+      uv_dir="$(WORKSPACE)/toolchains/uv"; \
+      [ -x "$$uv_dir/uv" ] || cim install toolchains; \
+      export UV_PYTHON_INSTALL_DIR="$(WORKSPACE)/toolchains/python"; \
+      "$$uv_dir/uv" python install --managed-python --no-bin "$(PYTHON_VERSION)"; \
+      python_bin="$$("$$uv_dir/uv" python find --managed-python "$(PYTHON_VERSION)")"; \
+      PATH="$$(dirname "$$python_bin"):$$uv_dir:$$PATH" cim install pip
+
+  - name: zephyr-sdk-verify
+    commands: |
+      if [ "$$(uname -s)-$$(uname -m)" = "Darwin-x86_64" ]; then \
+        echo "Warning: no Zephyr SDK is published for macOS x86_64; Zephyr examples are unavailable on this host."; \
+        exit 0; \
+      fi; \
+      if [ ! -f "$(ZEPHYR_SDK_INSTALL_DIR)/cmake/Zephyr-sdkConfig.cmake" ]; then \
+        echo "[zephyr-sdk-verify] Zephyr SDK cmake/ subtree missing or stale; forcing toolchain reinstall..." >&2; \
+        cim install toolchains --force; \
+      fi
+
+  # Not git-scoped: the active checkout may be externally supplied. pip resolves
+  # requirements.txt's editable ./cli relative to this checkout. The Alif package's
+  # requirements.txt adds its build-time tools, such as Vela.
+  - name: datax-rt-cli
+    depends_on:
+      - env-vars
+    commands: |
+      @test -x "$(DXRT_VENV)/bin/pip" || { echo "ERROR: prepare SDK dependencies first (make install-sdk-deps)." >&2; exit 1; }
+      cd "$(DATAX_RT_FRAMEWORK_DIR)" && $(DXRT_VENV)/bin/pip install -r requirements.txt \
+        -r packages/alif/requirements.txt
+
+  - name: datax-rt-completion
+    depends_on:
+      - datax-rt-cli
+    commands: |
+      _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION=1 $(DXRT_VENV)/bin/datax-rt --install-completion bash
+
+  - name: yaml-schemas
+    depends_on:
+      - datax-rt-cli
+    commands: |
+      cd "$(DATAX_RT_FRAMEWORK_DIR)" && \
+      if ! "$(DXRT_VENV)/bin/datax-rt" schema export --output schemas; then \
+        echo "WARNING: YAML schema export failed; continuing workspace setup." >&2; \
+      fi
+
+  # The framework checkout is the west manifest repository; the west logic is in the
+  # datax-rt-framework-* targets of datax-rt-framework.mk, as each line of a `commands:` block
+  # would otherwise run in its own shell. Do not sentinel: updated manifest pins must be
+  # synchronized on subsequent setup runs.
+  # No `depends_on_gits`: CIM would drop this step from workspaces that exclude the
+  # `datax-rt` group to inject a local checkout, which still need the Zephyr workspace.
+  - name: zephyr-workspace
+    depends_on:
+      - python-deps
+    commands: |
+      $(MAKE) --no-print-directory datax-rt-framework-west-sync
+
+  - name: zephyr-pip-deps
+    depends_on:
+      - zephyr-workspace
+    commands: |
+      $(MAKE) --no-print-directory datax-rt-framework-zephyr-pip-deps
+
+  # Portable tarball rather than the .deb: no root, and no udevadm (the container has no udev).
+  # The download is gated behind SEGGER's license form; the POST accepts it.
+  # cim runs these in `( … ) && touch <sentinel>`, where set -e has no effect: hence `|| exit 1`.
+  - name: jlink
+    sentinel: true
+    commands: |
+      if [ "$$(uname -s)" != "Linux" ] || [ "$$(uname -m)" != "x86_64" ]; then
+        echo "Warning: jlink skipped (only the Linux/x86_64 package is wired up, host is $$(uname -s)/$$(uname -m))"
+        exit 0
+      fi
+      mkdir -p downloads $(JLINK_DIR) || exit 1
+      curl -fsSL -d accept_license_agreement=accepted -d submit="Download software" -o downloads/JLink_Linux_$(JLINK_VERSION)_x86_64.tgz https://www.segger.com/downloads/jlink/JLink_Linux_$(JLINK_VERSION)_x86_64.tgz || exit 1
+      echo "$(JLINK_SHA256)  downloads/JLink_Linux_$(JLINK_VERSION)_x86_64.tgz" | sha256sum -c - || exit 1
+      tar xzf downloads/JLink_Linux_$(JLINK_VERSION)_x86_64.tgz -C $(JLINK_DIR) --strip-components=1 || exit 1
+
+  # Unpacked into the workspace, not a read-only location: flash.sh stages images and the TOC
+  # config inside the toolkit's own build/ dir.
+  - name: alif-setools
+    sentinel: true
+    commands: |
+      if [ "$$(uname -s)" != "Linux" ] || [ "$$(uname -m)" != "x86_64" ]; then
+        echo "Warning: alif-setools skipped (only the Linux/x86_64 release is wired up, host is $$(uname -s)/$$(uname -m))"
+        exit 0
+      fi
+      mkdir -p $(ALIF_SETOOLS_DIR) || exit 1
+      tar xf downloads/app-release-exec-linux-$(ALIF_SETOOLS_VERSION).tar -C $(ALIF_SETOOLS_DIR) --strip-components=1 || exit 1
+
+  # The SDK installer carries its payload as a tar.xz after its MARKER: line. Only the target
+  # sysroot comes out, without its target executables, sources and docs (~110 of 307 MB): clang
+  # and lld build against it (cmake/toolchains/alif-apss-linux), the SDK's own gcc isn't needed.
+  - name: alif-apss
+    sentinel: true
+    commands: |
+      mkdir -p $(ALIF_APSS_DIR)/BASE_IMAGES $(ALIF_APSS_DIR)/TINY_IMAGES $(ALIF_APSS_DIR)/sysroot || exit 1
+      cp -L downloads/alif-apss/BASE_IMAGES/* $(ALIF_APSS_DIR)/BASE_IMAGES/ || exit 1
+      cp -L downloads/alif-apss/TINY_IMAGES/* $(ALIF_APSS_DIR)/TINY_IMAGES/ || exit 1
+      sdk=downloads/alif-apss/sdk-installer.sh
+      payload=$$(($$(grep -anm1 '^MARKER:$$' "$$sdk" | cut -d: -f1) + 1))
+      tail -n +$$payload "$$sdk" | tar xJ -C $(ALIF_APSS_DIR)/sysroot --strip-components=3 --exclude='*/usr/bin' --exclude='*/usr/src' --exclude='*/usr/share' ./sysroots/cortexa32hf-neon-poky-linux-musleabi || exit 1
+
+  # mkcramfs/cramfsck for repacking the A32 rootfs (lib/target/alif/…/linux/mkrootfs.sh)
+  - name: cramfs-tools
+    sentinel: true
+    depends_on_gits:
+      - toolchains/cramfs-tools
+    commands: |
+      if [ "$$(uname -s)" != "Linux" ]; then
+        echo "Warning: cramfs-tools skipped (it needs glibc headers, host is $$(uname -s))"
+        exit 0
+      fi
+      $(MAKE) -C $(CRAMFS_TOOLS_DIR)
+
+################################################################################
+# Git repositories
+################################################################################
+gits:
+  - name: datax-rt-framework
+    url: https://github.com/analogdevicesinc/datax-rt-framework.git
+    commit: main
+    group: [datax-rt]
+
+  - name: toolchains/msdk
+    url: https://github.com/analogdevicesinc/msdk.git
+    commit: v2024_10
+    group: [msdk]
+
+  # The commit Alif's meta-alif cramfs-tools recipe builds
+  - name: toolchains/cramfs-tools
+    url: https://github.com/npitre/cramfs-tools.git
+    commit: 23d032e6e0a973810c6aedf165441592641b60f4
+    group: [alif]

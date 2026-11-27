@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: posix-tcp
+type: port
+description: POSIX TCP stream port.
+port:
+  transports: [tcp]
+  platforms: [posix]
+parameters:
+  definitions:
+    - id: host
+      type: string
+      default: 127.0.0.1
+    - id: port
+      type: uint
+build:
+  class-name: PosixTcpStreamPort
+  header: modules/posix/tcp_stream_port.hpp
+  cmake-module: stream_transport
+  factory: create

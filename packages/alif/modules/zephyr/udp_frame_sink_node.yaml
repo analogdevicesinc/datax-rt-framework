@@ -1,0 +1,48 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: udp-frame-sink
+type: node
+description: >
+  Sends blocks over UDP from local-port to peer-port of CONFIG_NET_CONFIG_PEER_IPV4_ADDR. frame
+  mode: 8-bit frames (one channel per row, deinterleaved), whole rows per datagram, each led by
+  four little-endian uint16_t: frame number, first row, width, height. A grey frame goes as it
+  is, an RGB frame (Rgb8) as three planes, R, G, B, with three times the height in the header.
+  The e8_camera example's scripts/view_camera.py reassembles them (--rgb for RGB). block mode: one datagram per block, a little-endian
+  uint16_t block number, then the buffer's bytes (at most 1470). Blocks that arrive before the
+  network interface is up are dropped, but numbered. Needs CONFIG_NETWORKING, CONFIG_NET_SOCKETS
+  and CONFIG_NET_CONFIG_SETTINGS (for the peer address). With forward, passes each block on.
+
+parameters:
+  definitions:
+    - id: mode
+      type: string
+      default: frame
+      description: "frame (grey frames by rows) or block (any buffer, one datagram)"
+    - id: local-port
+      type: uint
+      default: 5000
+      description: "UDP port the board sends from"
+    - id: peer-port
+      type: uint
+      default: 5014
+      description: "UDP port of the peer the board sends to"
+    - id: scale
+      type: uint
+      default: 1
+      description: >
+        Frame mode: send every Nth pixel of every Nth row, a frame 1/N the width and height
+    - id: forward
+      type: bool
+      default: false
+      description: "Pass each block on to the next node after sending it"
+
+dataflow:
+  input: [uint8_t, uint16_t, Rgb8]
+  output: [uint8_t, uint16_t, Rgb8]
+
+build:
+  class-name: UdpFrameSinkNode
+  header: alif/modules/zephyr/udp_frame_sink_node.hpp
+  cmake-module: alif::udp_frame_sink

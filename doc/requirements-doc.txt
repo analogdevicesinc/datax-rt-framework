@@ -1,0 +1,14 @@
+breathe
+https://github.com/analogdevicesinc/doctools/releases/download/v0.5.5/adi-doctools.tar.gz
+myst-parser
+sphinx>=8.1
+sphinx-autobuild
+sphinx-copybutton
+sphinxcontrib-mermaid
+-e ../cli[docs]
+# Documentation tooling (scripts/docs-tooling.sh)
+mdformat>=0.7.0
+mdformat-frontmatter>=0.4.0
+pymarkdownlnt>=0.9.0
+doc8>=1.1.0
+rstcheck[sphinx]>=6.0.0

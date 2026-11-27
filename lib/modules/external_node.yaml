@@ -1,0 +1,94 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: external
+type: node
+description: >
+  Generic wrapper for an externally-generated algorithm. Configured via the
+  node's parameters: the algorithm's build sources and the C symbols that
+  populate the AlgorithmDescriptor.
+
+parameters:
+  definitions:
+    # Build integration - used in register_module()
+    - id: include
+      type: string
+      required: true
+      validation:
+        not-empty: true
+      description: "Header declaring the algorithm's extern symbols."
+    - id: element-type
+      type: string
+      default: double
+      description: >
+        Sample C type bound to ExternalNode<T> and used for sizeof() in the descriptor.
+    - id: sources
+      type: string_array
+      required: true
+      description: "Algorithm source files, relative to the chain file; become register_module SOURCES."
+    - id: headers
+      type: string_array
+      default: []
+      description: "Algorithm header files, relative to the chain file; become register_module HEADERS."
+    - id: compile-options
+      type: string_array
+      default: []
+      description: "Extra compile flags applied to the algorithm sources (e.g. -ffast-math)."
+    - id: module-dependency
+      type: string
+      description: "CMake module the generated module depends on (defaults to this component's cmake-module)."
+
+    # AlgorithmDescriptor entry points
+    - id: step
+      type: string
+      required: true
+      description: "Step function symbol; invoked every poll()."
+    - id: initialize
+      type: string
+      description: "Optional initialize function symbol; called on start()."
+    - id: terminate
+      type: string
+      description: "Optional terminate function symbol; called on stop()."
+
+    # AlgorithmDescriptor IO
+    - id: input-symbol
+      type: string
+      required: true
+      description: "Symbol of the algorithm's input buffer (ext_inputs base pointer)."
+    - id: num-inputs
+      type: uint
+      default: 1
+      description: "Number of input channels."
+    - id: output-symbol
+      type: string
+      required: true
+      description: "Symbol of the algorithm's output buffer (ext_outputs base pointer)."
+    - id: num-outputs
+      type: uint
+      default: 1
+      description: "Number of output channels."
+    - id: in-block
+      type: uint
+      default: 1
+      validation:
+        gt: 0
+      description: "Samples consumed per input channel per step() call."
+    - id: out-block
+      type: uint
+      default: 1
+      validation:
+        gt: 0
+      description: "Samples produced per output channel per step() call."
+
+    # Tunable algorithm parameters
+    - id: algo-params
+      type: string_array
+      default: []
+      description: >
+        Names of the algorithm's exported tunable globals.
+
+build:
+  class-name: ExternalNode
+  header: modules/external_node.hpp
+  cmake-module: external_node

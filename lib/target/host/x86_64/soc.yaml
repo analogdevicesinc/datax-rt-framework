@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Host target for x86_64 machines, selected as DXRT_TARGET=host/x86_64, or as DXRT_TARGET=host on
+# an x86_64 build machine. Building from another architecture uses the triplet's cross compiler.
+
+family: host
+
+subsystems:
+  x86_64:
+    arch: x86_64
+    links:
+      - id: usb-cdc
+        link: stream
+        ports:
+          io:
+            transport: usb-cdc
+      - id: uart
+        link: stream
+        ports:
+          io:
+            transport: uart
+            settings:
+              baud: [115200, 921600]
+      - id: tcp
+        link: stream
+        ports:
+          io:
+            transport: tcp
+            settings:
+              port: 5001
+      - id: in-process
+        link: in-process
+    toolchain:
+      posix:
+        variant: gcc
+        triplet: x86_64-linux-gnu

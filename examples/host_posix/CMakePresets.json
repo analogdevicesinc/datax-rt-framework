@@ -1,0 +1,42 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json",
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/logging.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "host-posix",
+            "displayName": "Host Posix",
+            "description": "Build host_posix (native compiler)",
+            "inherits": [
+                "base",
+                "log-debug"
+            ],
+            "cacheVariables": {
+                "DXRT_TARGET": "host",
+                "DXRT_PLATFORM": "posix",
+                "DXRT_EXAMPLE": "host_posix"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-posix",
+            "displayName": "Host Posix",
+            "configurePreset": "host-posix",
+            "jobs": 0
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "host-posix",
+            "displayName": "Host Posix",
+            "steps": [
+                { "type": "configure", "name": "host-posix" },
+                { "type": "build", "name": "host-posix" }
+            ]
+        }
+    ]
+}

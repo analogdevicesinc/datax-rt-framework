@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: micronet-vad
+type: node
+description: >
+  Speech gate built on a MicroNet keyword spotter (Arm ML-Zoo). Takes 16 kHz float audio; each
+  block that completes an MFCC frame classifies the last second on the Ethos-U55. Outputs two
+  int8s, the top class and the window's peak in dBFS, for VadControlNode. Same setup as
+  ethos-inference.
+
+parameters:
+  definitions:
+    - id: model
+      type: string
+      required: true
+      description: >
+        The MicroNet model's .tflite file name without the extension, one of those
+        alif_ethos_models() built into the image
+    - id: input-scale
+      type: float
+      default: 1.0
+      description: The model's input tensor scale
+    - id: input-zp
+      type: int
+      default: 0
+      description: The model's input tensor zero point
+    - id: output-scale
+      type: float
+      default: 1.0
+      description: The model's output tensor scale
+
+dataflow:
+  input: [float]
+  output: [int8_t]
+
+build:
+  class-name: MicroNetVadNode
+  header: alif/modules/zephyr/micronet/micronet_vad_node.hpp
+  cmake-module: alif::micronet

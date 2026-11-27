@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: conv1d_node
+platform: posix
+description: |-
+  Ramp feeding a mosaic-generated conv1d wrapped in an ExternalNode.
+  The capture/golden-check sink is an application-local node with no component
+  descriptor, so it is not part of the chain.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: host
+    role: parent
+    target: host
+
+chains:
+  - id: main
+    target: host
+    nodes:
+      - id: counter-float
+        parameters:
+          min-value: 0
+          max-value: 255
+          num-samples: 256
+
+      - id: external
+        parameters:
+          include: arm_cortexm0_core0.h
+          element-type: float
+          sources: [mosaic/arm_cortexm0/arm_cortexm0_core0.c]
+          headers: [mosaic/arm_cortexm0/arm_cortexm0_core0.h]
+          initialize: arm_cortexm0_initialize
+          step: arm_cortexm0_step
+          terminate: arm_cortexm0_terminate
+          input-symbol: conv1d_in
+          num-inputs: 1
+          output-symbol: conv1d_out
+          num-outputs: 8
+          in-block: 256
+          out-block: 256

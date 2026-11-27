@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: p-float-array
+  type: float_array
+  default: [1.0, 2.0]
+- id: p-double-array
+  type: double_array
+  default: [3.14]
+- id: p-int-array
+  type: int_array
+  default: [-1, 0, 1]
+- id: p-uint-array
+  type: uint_array
+  default: [0, 1, 2]
+- id: p-bool-array
+  type: bool_array
+  default: [true, false]
+- id: p-string-array
+  type: string_array
+  default: [alpha, beta]

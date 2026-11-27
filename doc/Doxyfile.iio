@@ -1,0 +1,4 @@
+@INCLUDE = Doxyfile.base
+PROJECT_NAME     = "IIO Component API"
+INPUT            = ../lib/modules/iio 
+OUTPUT_DIRECTORY = _doxygen/iio

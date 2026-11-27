@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: bpf
+type: node
+description: Band-pass filter node.
+
+parameters:
+  definitions:
+    - id: bpf-lower-freq
+      type: float
+      default: 200.0
+      description: "Lower cutoff frequency of the band-pass filter"
+      validation:
+        gt-eq: 0.0
+    - id: bpf-upper-freq
+      type: float
+      default: 4000.0
+      description: "Upper cutoff frequency of the band-pass filter"
+      validation:
+        gt-eq: 0.0
+
+dataflow:
+  input: [int32_t]
+  output: [int32_t]
+
+build:
+  class-name: BPFNode
+  header: modules/bpf_node.hpp

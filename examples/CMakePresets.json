@@ -1,0 +1,14 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "e8_linux_chain/CMakePresets.json",
+        "e8_m55_chain/CMakePresets.json",
+        "host_posix/CMakePresets.json",
+        "custom_node/CMakePresets.json",
+        "conv1d_node/CMakePresets.json",
+        "external_algorithm/CMakePresets.json",
+        "iio_demo/CMakePresets.json",
+        "no_os_demo/CMakePresets.json"
+    ]
+}

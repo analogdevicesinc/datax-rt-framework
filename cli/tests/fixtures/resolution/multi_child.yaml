@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: multi-child
+type: node
+description: Includes both multi-a and multi-b — no overlap, should merge cleanly.
+build:
+  class-name: MultiChildNode
+  header: multi_child_node.hpp
+include:
+  - path: multi_a.yaml
+  - path: multi_b.yaml

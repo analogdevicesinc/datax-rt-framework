@@ -1,0 +1,54 @@
+/*
+ * Copyright (c) 2026 Analog Devices, Inc.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/* The PDM block, which upstream Zephyr has no node for, wired to the DevKit's microphones: PDM
+ * channels 4/5, data on P5_4, clock on P6_7
+ */
+
+#include <zephyr/dt-bindings/clock/alif-ensemble-clocks.h>
+
+/* EXPMST0_CTRL (offset 0x0 in CLKCTL_PER_SLV), which upstream doesn't define: bit 8 = PDM clock
+ * enable, bit 9 = source select. The parent only feeds get_rate(), which the PDM driver never
+ * calls.
+ */
+#define ALIF_EXPMST0_CTRL_REG 0x00U
+#define DXRT_ALIF_PDM_76M8_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_SLV, EXPMST0_CTRL, 8U, 1U, 0U, 1U, 9U, ALIF_PARENT_CLK_SYST_ACLK)
+
+/ {
+    aliases {
+        pdm-audio = &pdm;
+    };
+};
+
+&pinctrl {
+    pinctrl_pdm0: pinctrl_pdm0 {
+        group0 {
+            pinmux = <PIN_P6_7__PDM_C2_A>;
+        };
+
+        group1 {
+            pinmux = <PIN_P5_4__PDM_D2_B>;
+            input-enable;
+        };
+    };
+};
+
+&{/soc} {
+    pdm: pdm@4902d000 {
+        compatible = "alif,alif-pdm";
+        reg = <0x4902d000 0x1000>;
+        interrupt-parent = <&nvic>;
+        interrupts = <145 0>, <146 0>, <147 0>;
+        interrupt-names = "warning_intr", "error_intr", "audio_det_intr";
+        pinctrl-0 = <&pinctrl_pdm0>;
+        pinctrl-names = "default";
+        clocks = <&clockctrl DXRT_ALIF_PDM_76M8_CLK>;
+        fifo_watermark = <5>;
+        bypass_iir_filter = <1>;
+        status = "okay";
+    };
+};

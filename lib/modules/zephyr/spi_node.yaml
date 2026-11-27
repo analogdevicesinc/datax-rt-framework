@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: spi
+type: node
+description: >
+  SPI bus node for synchronous read/write/transceive operations
+  via the Zephyr SPI driver API.
+
+include:
+  - path: ./dts/bindings/dxrt-spi-config.yaml
+    format: dts-binding-zephyr
+
+requires-peripherals:
+  - enable: spi0
+
+dataflow:
+  input: [uint8_t]
+  output: [uint8_t]
+
+build:
+  class-name: SPINode
+  header: modules/zephyr/spi_node.hpp
+  zephyr:
+    kconfig:
+      - CONFIG_SPI=y

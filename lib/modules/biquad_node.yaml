@@ -1,0 +1,68 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: biquad
+type: node
+description: >
+  Multi-section cascaded biquad filter supporting lowpass, highpass,
+  bandpass, notch, peaking EQ, shelving, and allpass types.
+
+parameters:
+  definitions:
+    - id: filter-type
+      type: string
+      enum:
+        [
+          lowpass,
+          highpass,
+          bandpass_peak,
+          bandpass_0db,
+          notch,
+          allpass,
+          peaking_eq,
+          low_shelf,
+          high_shelf,
+        ]
+      default: lowpass
+      description: "Biquad filter type"
+    - id: sample-rate
+      type: float
+      default: 8000.0
+      description: "Sample rate in Hz"
+    - id: frequency
+      type: float
+      default: 0.0
+      description: "Filter center/cutoff frequency in Hz (0 = not set)"
+      validation:
+        bounds: [0.0, 96000.0]
+    - id: q
+      type: float
+      default: 0.7071067811865476
+      description: "Quality factor (Q) of the filter"
+      validation:
+        bounds: [0.0001, 100.0]
+    - id: gain-db
+      type: float
+      default: 0.0
+      description: "Gain in dB (used for peaking/shelf filters)"
+      validation:
+        bounds: [-80.0, 80.0]
+    - id: num-sections
+      type: uint
+      default: 1
+      description: "Number of cascaded biquad sections for steeper rolloff"
+      validation:
+        bounds: [1, 32]
+    - id: sos-coefficients
+      type: string
+      default: ""
+      description: "Manual SOS coefficients: 'b0,b1,b2,a1,a2[;b0,b1,b2,a1,a2;...]'"
+
+dataflow:
+  input: [float]
+  output: [float]
+
+build:
+  class-name: BiquadNode
+  header: modules/biquad_node.hpp

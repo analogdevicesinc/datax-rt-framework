@@ -1,0 +1,47 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: person-detect
+type: node
+description: >
+  Person detection on this core's Ethos-U NPU. Fits the RGB frame into the model input, 
+  runs a Vela-compiled int8 detector whose graph decodes its own
+  boxes (Synaptics' sr100_person_detection: two corner outputs [1, N, 2] in input pixels and a
+  score output [1, N, 1]; found by shape, quantization read from the model), keeps the candidates
+  scoring at least the threshold, removes overlaps (greedy NMS) and maps the boxes back to frame
+  pixels. Input: an RGB frame (Rgb8, bayer-bin's rgb format). Output (uint16_t): the detection
+  count, then max-detections slots of x1, y1, x2, y2 and score (per mille), best first. A failed
+  inference gives an empty block. The app builds the model in with alif_ethos_models(), adds the
+  NPU's devicetree node (alif/ensemble_e8_rtss_npu.dtsi) and enables
+  CONFIG_TENSORFLOW_LITE_MICRO, CONFIG_ETHOS_U and the core's CONFIG_ETHOS_U55_<MACs>.
+
+parameters:
+  definitions:
+    - id: model
+      type: string
+      required: true
+      description: >
+        The model's .tflite file name without the extension, one of those alif_ethos_models()
+        built into the image
+    - id: threshold
+      type: float
+      default: 0.5
+      description: "Lowest score kept (0-1); settable at run time"
+    - id: iou
+      type: float
+      default: 0.45
+      description: "Overlap (intersection over union) above which the lower-scoring box goes"
+    - id: max-detections
+      type: uint
+      default: 20
+      description: "Detection slots in the output"
+
+dataflow:
+  input: [Rgb8]
+  output: [uint16_t]
+
+build:
+  class-name: PersonDetectNode
+  header: alif/modules/zephyr/person/person_detect_node.hpp
+  cmake-module: alif::person_detect

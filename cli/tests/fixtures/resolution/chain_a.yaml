@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: chain-a
+type: node
+description: Leaf of the chain — includes chain-b (which includes base).
+build:
+  class-name: ChainANode
+  header: chain_a_node.hpp
+include:
+  - path: chain_b.yaml

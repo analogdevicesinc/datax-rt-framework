@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Compatibility rules for every host architecture.
+# No restrictions — all platform-compatible components are available.
+
+family: host
+members: []

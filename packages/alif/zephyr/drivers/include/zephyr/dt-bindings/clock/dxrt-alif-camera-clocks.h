@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) 2026 Analog Devices, Inc.
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+#ifndef DXRT_DT_BINDINGS_CLOCK_ALIF_CAMERA_CLOCKS_H_
+#define DXRT_DT_BINDINGS_CLOCK_ALIF_CAMERA_CLOCKS_H_
+
+#include <zephyr/dt-bindings/clock/alif-ensemble-clocks.h>
+
+/*
+ * The camera clocks in CLKCTL_PER_MST, in upstream's ALIF_CLK_CFG encoding. Upstream has no
+ * set_rate(), so alif_camera_init.c sets the pixel clock dividers.
+ */
+#define ALIF_CAMERA_PIXCLK_CTRL_REG 0x00U
+#define ALIF_CSI_PIXCLK_CTRL_REG 0x08U
+#ifndef ALIF_PERIPH_CLK_ENA_REG
+#    define ALIF_PERIPH_CLK_ENA_REG 0x0CU
+#endif
+#define ALIF_MIPI_CKEN_REG 0x40U
+
+/* CPI pixel clock, also the sensor's XVCLK: enable bit 0, source bit 4 (0 = SYST_ACLK) */
+#define DXRT_ALIF_CAMERA_PIX_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, CAMERA_PIXCLK_CTRL, 0U, 1U, 0U, 1U, 4U, ALIF_PARENT_CLK_SYST_ACLK)
+/* CSI-2 IPI pixel clock: enable bit 0, source bit 4 (0 = SYST_ACLK) */
+#define DXRT_ALIF_CSI_PIX_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, CSI_PIXCLK_CTRL, 0U, 1U, 0U, 1U, 4U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_CPI_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, PERIPH_CLK_ENA, 0U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_CSI_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, PERIPH_CLK_ENA, 24U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_MIPI_TXDPHY_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, MIPI_CKEN, 0U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_MIPI_RXDPHY_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, MIPI_CKEN, 4U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_MIPI_PLLREF_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, MIPI_CKEN, 8U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+#define DXRT_ALIF_MIPI_BYPASS_CLK \
+    ALIF_CLK_CFG(CLKCTL_PER_MST, MIPI_CKEN, 12U, 1U, 0U, 0U, 0U, ALIF_PARENT_CLK_SYST_ACLK)
+
+#endif

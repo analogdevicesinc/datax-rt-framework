@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: gain
+type: node
+description: Basic gain/scale processing node.
+dataflow:
+  input: [float, int32_t]
+  output: [float]
+build:
+  class-name: GainNode
+  header: gain_node.hpp

@@ -1,0 +1,81 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+description: I2C Node Configuration for DataX-RT Framework
+
+compatible: "adi,dxrt-i2c-config"
+
+include: base.yaml
+
+properties:
+  i2c-bus:
+    type: string
+    required: true
+    description: |
+      I2C controller to use. Must match a node label in the SoC devicetree.
+    enum:
+      - "i2c0"
+      - "i2c1"
+    default: "i2c0"
+  target-addr:
+    type: int
+    required: true
+    description: |
+      7-bit I2C device address (or 10-bit if addr-10bit is set).
+      In controller mode, this is the remote target's address.
+      In target mode, this is the address this node responds at.
+  bus-speed:
+    type: string
+    description: I2C bus speed mode.
+    enum:
+      - "standard"
+      - "fast"
+      - "fast-plus"
+    default: "fast"
+  role:
+    type: string
+    description: |
+      I2C role. Controller initiates bus transactions.
+      Target responds to transactions from a remote controller.
+      Target mode requires CONFIG_I2C_TARGET=y.
+    enum:
+      - "controller"
+      - "target"
+    default: "controller"
+  operation:
+    type: string
+    description: I2C operation mode.
+    enum:
+      - "read"
+      - "write"
+    default: "read"
+  addr-10bit:
+    type: boolean
+    description: Use 10-bit I2C addressing mode instead of 7-bit.
+  reg-addr:
+    type: int
+    description: |
+      Register address on the I2C target. If omitted, raw read/write
+      without register addressing is used.
+  reg-addr-size:
+    type: int
+    description: Register address size in bytes (1 or 2).
+    default: 1
+    enum:
+      - 1
+      - 2
+  transfer-size:
+    type: int
+    description: |
+      Number of bytes to read or write per poll cycle.
+      For read mode, this defines the output buffer size.
+      For write mode, this defines the TX staging buffer size.
+    default: 1
+  num-channels:
+    type: int
+    description: Number of logical data channels in the output buffer.
+    default: 1
+
+  node-id:
+    type: int
+    description: Framework node enum index, injected by codegen. Not a user parameter.

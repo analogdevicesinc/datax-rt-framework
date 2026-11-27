@@ -1,0 +1,59 @@
+Copyright (c) 2026 Analog Devices, Inc.
+SPDX-License-Identifier: Apache-2.0
+
+Alif video header (alifsemi/zephyr_alif @ 70e2551a24773cb03c7d55b04efbc695c87a3d9c) on Zephyr 4.5,
+applied by ../modules/modules.cmake to the fetched include/zephyr/drivers/video/video_alif.h.
+
+- Drop the pixel formats 4.5 defines itself (same values), alias the four Bayer formats 4.5
+  renamed (BGGR8 -> SBGGR8, ...) and keep Y6P/Y7P, which 4.5 dropped, at their 4.1 values.
+
+--- a/include/zephyr/drivers/video/video_alif.h
++++ b/include/zephyr/drivers/video/video_alif.h
+@@ -1,6 +1,10 @@
+ /*
+  * Copyright (C) 2024 Alif Semiconductor.
+  * SPDX-License-Identifier: Apache-2.0
++ *
++ * Modified 2026 by Analog Devices, Inc.: drop the pixel formats
++ * Zephyr 4.5 defines itself, alias the ones it renamed or dropped.
++ * See packages/alif/zephyr/drivers/README.rst.
+  */
+ #ifndef __ZEPHYR_INCLUDE_DRIVERS_ALIF_VIDEO_H__
+ #define __ZEPHYR_INCLUDE_DRIVERS_ALIF_VIDEO_H__
+@@ -8,7 +12,6 @@
+ #include <zephyr/device.h>
+ #include <stddef.h>
+ #include <zephyr/types.h>
+-#include <zephyr/drivers/video-controls.h>
+ #include <zephyr/drivers/video.h>
+ 
+ #ifdef __cplusplus
+@@ -56,21 +59,14 @@
+ #define VIDEO_PIX_FMT_GBRG16                 (VIDEO_FOURCC('G', 'B', '1', '6'))
+ #define VIDEO_PIX_FMT_GRBG16                 (VIDEO_FOURCC('G', 'R', '1', '6'))
+ #define VIDEO_PIX_FMT_RGGB16                 (VIDEO_FOURCC('R', 'G', '1', '6'))
+-#define VIDEO_PIX_FMT_Y10                    (VIDEO_FOURCC('Y', '1', '0', ' '))
+-#define VIDEO_PIX_FMT_Y12                    (VIDEO_FOURCC('Y', '1', '2', ' '))
+-#define VIDEO_PIX_FMT_Y14                    (VIDEO_FOURCC('Y', '1', '4', ' '))
+-#define VIDEO_PIX_FMT_YVYU                   (VIDEO_FOURCC('Y', 'V', 'Y', 'U'))
+-#define VIDEO_PIX_FMT_VYUY                   (VIDEO_FOURCC('V', 'Y', 'U', 'Y'))
+-#define VIDEO_PIX_FMT_UYVY                   (VIDEO_FOURCC('U', 'Y', 'V', 'Y'))
+-#define VIDEO_PIX_FMT_NV12                   (VIDEO_FOURCC('N', 'V', '1', '2'))
+-#define VIDEO_PIX_FMT_NV21                   (VIDEO_FOURCC('N', 'V', '2', '1'))
+-#define VIDEO_PIX_FMT_NV16                   (VIDEO_FOURCC('N', 'V', '1', '6'))
+-#define VIDEO_PIX_FMT_NV61                   (VIDEO_FOURCC('N', 'V', '6', '1'))
+-#define VIDEO_PIX_FMT_NV24                   (VIDEO_FOURCC('N', 'V', '2', '4'))
+-#define VIDEO_PIX_FMT_NV42                   (VIDEO_FOURCC('N', 'V', '4', '2'))
+ #define VIDEO_PIX_FMT_YUV422P                (VIDEO_FOURCC('4', '2', '2', 'P'))
+-#define VIDEO_PIX_FMT_YUV420                 (VIDEO_FOURCC('Y', 'U', '1', '2'))
+-#define VIDEO_PIX_FMT_YVU420                 (VIDEO_FOURCC('Y', 'V', '1', '2'))
++/* Renamed or dropped in Zephyr 4.5 */
++#define VIDEO_PIX_FMT_BGGR8 VIDEO_PIX_FMT_SBGGR8
++#define VIDEO_PIX_FMT_GBRG8 VIDEO_PIX_FMT_SGBRG8
++#define VIDEO_PIX_FMT_GRBG8 VIDEO_PIX_FMT_SGRBG8
++#define VIDEO_PIX_FMT_RGGB8 VIDEO_PIX_FMT_SRGGB8
++#define VIDEO_PIX_FMT_Y6P VIDEO_FOURCC('Y', '0', '6', 'P')
++#define VIDEO_PIX_FMT_Y7P VIDEO_FOURCC('Y', '0', '7', 'P')
+ 
+ enum csi2_data_type {
+ 	/* Data Type Non-Image data */

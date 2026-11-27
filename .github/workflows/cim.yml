@@ -1,0 +1,270 @@
+name: CIM Workspace
+
+# Proves that a bare CIM install plus the public manifest (targets/datax-rt-framework)
+# is enough to build the released examples through the CIM-generated Makefile.
+#
+# The workspace is created from this checkout: the manifest is read from it and the checkout
+# replaces the framework clone, so the commit under test is what gets built, while the
+# manifest itself stays unchanged and pins the branch that the change will land on.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+  push:
+    tags: ['**']
+    branches:
+      - main
+      - dev
+      - public-staging
+      - 'datax-rt-framework**'
+      - 'cim/**'
+    paths: &cim_paths
+      - targets/**
+      - zephyr/**
+      - packages/**/dxrt-package.yaml
+      - packages/**/cim.mk
+      - packages/**/CMakePresets.json
+      - examples/**/cim.mk
+      - examples/**/CMakePresets.json
+      - .github/workflows/cim.yml
+  pull_request:
+    paths: *cim_paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CIM_VERSION: v1.2.7
+  CIM_EXCLUDE_GROUPS: datax-rt
+  # macOS runners configure a system git credential helper that can prompt interactively and
+  # hang a clone; ignoring /etc/gitconfig avoids that. Every repository cloned here is public.
+  GIT_CONFIG_NOSYSTEM: "1"
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # One entry per host.
+      #   runner:     GitHub-hosted runner label.
+      #   cim_target: CIM release archive suffix for that host.
+      #   save_mirror: the one host that saves the CIM mirror cache (the others only restore it).
+      #   examples:   example directory names under examples/ or packages/alif/examples/, grouped
+      #               by framework platform.
+      #               The groups are defined once (anchors on the first entry) and reused by the
+      #               other hosts. A new example goes into the group of its DXRT_PLATFORM.
+      #               Intel macOS is not built here.
+      matrix:
+        include:
+          - name: ubuntu 24.04 (x86_64)
+            runner: ubuntu-24.04
+            cim_target: x86_64-unknown-linux-gnu
+            save_mirror: true
+            examples:
+              posix: &posix_examples
+                - host_posix
+                - conv1d_node
+                - external_algorithm
+              noos: &noos_examples
+                - no_os_demo
+              zephyr: &zephyr_examples
+                - iio_demo
+                - e8_m55_chain
+                - e8_linux_chain
+                - e8_mic
+                - e8_camera
+          - name: ubuntu 24.04 (arm64)
+            runner: ubuntu-24.04-arm
+            cim_target: aarch64-unknown-linux-gnu
+            examples:
+              posix: *posix_examples
+              noos: *noos_examples
+              zephyr: *zephyr_examples
+          - name: macos 15 (arm64)
+            runner: macos-15
+            cim_target: aarch64-apple-darwin
+            examples:
+              posix: *posix_examples
+              noos: *noos_examples
+              zephyr: *zephyr_examples
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Linux SDKs and official LLVM bundle need more space than the
+      # hosted image leaves available with its unused mobile/.NET SDKs.
+      - name: Free Linux runner disk space
+        if: runner.os == 'Linux'
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          df -h /
+
+      # Install the pinned CIM release from its release archive.
+      - name: Install CIM
+        env:
+          CIM_TARGET: ${{ matrix.cim_target }}
+        run: |
+          set -euo pipefail
+          archive="cim-suite-${CIM_VERSION}-${CIM_TARGET}"
+          cim_bin="$RUNNER_TEMP/cim-bin"
+          mkdir -p "$cim_bin"
+          curl -fsSL "https://github.com/analogdevicesinc/cim/releases/download/${CIM_VERSION}/${archive}.tar.gz" \
+            | tar -xz --strip-components=1 -C "$cim_bin" "${archive}/cim"
+          echo "$cim_bin" >> "$GITHUB_PATH"
+          echo "CIM_WORKSPACE_DIR=$RUNNER_TEMP/dsdk-datax-rt-framework" >> "$GITHUB_ENV"
+          echo "BUILD_RESULTS_FILE=$RUNNER_TEMP/cim-build-results" >> "$GITHUB_ENV"
+
+      # The generated Makefile needs GNU make >= 4.2 (.SHELLSTATUS); macOS ships 3.81.
+      - name: Install GNU make
+        if: runner.os == 'macOS'
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+
+      # GitHub cache archives are OS-scoped even when the source tree is portable. Share one
+      # mirror between the two Linux architectures; direct clones are cheaper on macOS than
+      # restoring an archive that GitHub cannot reuse across operating systems.
+      - name: Restore CIM mirror
+        id: mirror-cache
+        if: runner.os == 'Linux'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cim-mirror
+          key: cim-mirror-v3-${{ runner.os }}-${{ env.CIM_VERSION }}-${{ hashFiles('zephyr/west.yml', 'targets/datax-rt-framework/sdk.yml') }}
+          restore-keys: |
+            cim-mirror-v3-${{ runner.os }}-${{ env.CIM_VERSION }}-
+
+      # Pip wheels and uv downloads are host-specific. The cache is bounded by the pinned Python,
+      # Zephyr, and project dependency inputs rather than by the source revision.
+      - name: Restore Python download cache
+        id: python-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/pip-cache-${{ matrix.cim_target }}
+            ${{ runner.temp }}/uv-cache-${{ matrix.cim_target }}
+          key: cim-python-v1-${{ runner.os }}-${{ matrix.cim_target }}-${{ hashFiles('requirements.txt', 'cli/pyproject.toml', 'targets/datax-rt-framework/python-dependencies.yml', 'targets/datax-rt-framework/sdk.yml', 'zephyr/west.yml') }}
+          restore-keys: |
+            cim-python-v1-${{ runner.os }}-${{ matrix.cim_target }}-
+
+      # `cim init --full` would clone the framework at the commit the manifest pins instead of the
+      # one under test, so the group that clones it is excluded and this checkout takes its place.
+      - name: Set up workspace
+        env:
+          PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache-${{ matrix.cim_target }}
+          UV_CACHE_DIR: ${{ runner.temp }}/uv-cache-${{ matrix.cim_target }}
+        run: |
+          set -euo pipefail
+          mirror_args=(--no-mirror)
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            mirror_args=(--mirror "$RUNNER_TEMP/cim-mirror")
+          fi
+          cim init "${mirror_args[@]}" \
+            --yes \
+            --source "$GITHUB_WORKSPACE" \
+            --target datax-rt-framework \
+            --workspace "$CIM_WORKSPACE_DIR" \
+            --exclude-group "$CIM_EXCLUDE_GROUPS"
+          ln -s "$GITHUB_WORKSPACE" "$CIM_WORKSPACE_DIR/datax-rt-framework"
+          cd "$CIM_WORKSPACE_DIR"
+          cim install os-deps --yes
+          cim makefile --exclude-group "$CIM_EXCLUDE_GROUPS"
+          make sdk-envsetup
+
+      # Ccache participates in the Zephyr builds, but its compiler objects are discarded with
+      # each hosted runner. Keep one bounded entry per host architecture and OS.
+      - name: Restore compiler cache
+        id: ccache-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache-${{ matrix.cim_target }}
+          key: cim-ccache-v1-${{ runner.os }}-${{ matrix.cim_target }}-${{ env.CIM_VERSION }}-${{ hashFiles('targets/datax-rt-framework/sdk.yml') }}
+
+      - name: Build examples
+        id: build-examples
+        env:
+          CCACHE_DIR: ${{ runner.temp }}/ccache-${{ matrix.cim_target }}
+          PIP_CACHE_DIR: ${{ runner.temp }}/pip-cache-${{ matrix.cim_target }}
+          UV_CACHE_DIR: ${{ runner.temp }}/uv-cache-${{ matrix.cim_target }}
+          EXAMPLES: ${{ join(matrix.examples.posix, ' ') }} ${{ join(matrix.examples.noos, ' ') }} ${{ join(matrix.examples.zephyr, ' ') }}
+        run: |
+          cd "$CIM_WORKSPACE_DIR"
+          # shellcheck source=/dev/null
+          source ./dxrt-setup.sh
+
+          ccache --set-config=max_size=1G
+          ccache --zero-stats
+          : > "$BUILD_RESULTS_FILE"
+          failed=()
+          for example in $EXAMPLES; do
+            echo "::group::make sdk-build DXRT_EXAMPLE=$example"
+            if make sdk-build DXRT_EXAMPLE="$example"; then
+              echo "$example: ok" >> "$BUILD_RESULTS_FILE"
+            else
+              echo "::error title=Example build failed::$example"
+              echo "$example: FAILED" >> "$BUILD_RESULTS_FILE"
+              failed+=("$example")
+            fi
+            echo "::endgroup::"
+          done
+          ccache --show-stats
+          [ ${#failed[@]} -eq 0 ]
+
+      - name: Save Python download cache
+        if: ${{ !cancelled() && steps.build-examples.outcome != 'skipped' && steps.python-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/pip-cache-${{ matrix.cim_target }}
+            ${{ runner.temp }}/uv-cache-${{ matrix.cim_target }}
+          key: ${{ steps.python-cache.outputs.cache-primary-key }}
+
+      # Save the compiler cache once per manifest version. GitHub caches are immutable, so this
+      # entry warms source changes but cannot absorb newly compiled objects until the key changes.
+      - name: Save compiler cache
+        if: ${{ !cancelled() && steps.build-examples.outcome != 'skipped' && steps.ccache-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache-${{ matrix.cim_target }}
+          key: ${{ steps.ccache-cache.outputs.cache-primary-key }}
+
+      # The cache action writes its archive to the runner's disk, which the workspace (toolchains,
+      # checkouts, build output) has nearly filled. The mirror lives outside the workspace, so it
+      # can go before the designated Linux leg saves the archive.
+      - name: Free disk space for mirror save
+        if: ${{ !cancelled() && runner.os == 'Linux' && matrix.save_mirror && steps.mirror-cache.outputs.cache-hit != 'true' }}
+        run: |
+          df -h "$HOME"
+          rm -rf -- "$CIM_WORKSPACE_DIR"
+          df -h "$HOME"
+          du -sh "$RUNNER_TEMP/cim-mirror"
+
+      # Saved even when a build failed: the mirror does not depend on the build result.
+      - name: Save CIM mirror
+        if: ${{ !cancelled() && runner.os == 'Linux' && matrix.save_mirror && steps.mirror-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cim-mirror
+          key: ${{ steps.mirror-cache.outputs.cache-primary-key }}
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        env:
+          JOB_NAME: ${{ matrix.name }}
+        run: |
+          {
+            echo "### $JOB_NAME"
+            echo "- $(cim --version | head -n 1)"
+            sed 's/^/- /' "$BUILD_RESULTS_FILE" 2>/dev/null || echo "- No example was built"
+          } >> "$GITHUB_STEP_SUMMARY"

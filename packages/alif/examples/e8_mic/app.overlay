@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 2026 Analog Devices, Inc.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/*
+ * The SE loads the image into the core's ITCM and boots it there: 0x0 local, 0x50000000 global.
+ * The PDM node and the microphone pins come from the dxrt-alif-pdm snippet.
+ */
+/ {
+    chosen {
+        zephyr,flash = &itcm;
+    };
+
+    /* The HP's IIO server. UART4 is the HP board's console UART, enabled on no other core */
+    aliases {
+        iio-uart = &uart4;
+    };
+};
+
+/* Keep UART4 RX idle high with nothing attached: floating, it raises character-timeout interrupts
+ * with an empty FIFO that the driver never clears
+ */
+&uart4_default {
+    group0 {
+        bias-pull-up;
+    };
+};

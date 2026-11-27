@@ -1,0 +1,32 @@
+# {{ title }}
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+{% for comp in components %}
+{{ doc_id(comp) }}
+{% endfor %}
+```
+
+This catalog is reference documentation for DataX-RT components.
+It is generated from component descriptors and is intended for looking up
+component IDs, signal contracts, configuration surfaces, and build integration
+metadata.
+
+{% if descriptor_reference %}
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference]({{ descriptor_reference }}).
+
+{% endif %}
+## Catalog
+
+```{eval-rst}
+.. csv-table::
+	:header: "Component", "Role", "Input", "Output", "Summary"
+	:widths: 24 8 12 12 44
+
+{% for comp in components %}
+	":doc:`{{ doc_id(comp) }} <{{ doc_id(comp) }}>`", "``{{ comp.role.value }}``", "{{ ("``" ~ (comp.dataflow.input | join("``, ``")) ~ "``") if comp.dataflow and comp.dataflow.input else "—" }}", "{{ ("``" ~ (comp.dataflow.output | join("``, ``")) ~ "``") if comp.dataflow and comp.dataflow.output else "—" }}", "{{ (comp.description or "—").strip().split("\n")[0].replace('"', '""') }}"
+{% endfor %}
+```

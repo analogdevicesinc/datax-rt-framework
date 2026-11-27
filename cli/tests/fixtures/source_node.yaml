@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: sine-source
+type: node
+description: Sine wave source node.
+dataflow:
+  output: [float]
+build:
+  class-name: SineSourceNode
+  header: sine_source_node.hpp

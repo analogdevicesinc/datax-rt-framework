@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: ch-pair
+  description: Channel-pair controls active when cfg_mode = CH_PAIR.
+  params: [ch-pair, sample-rate]
+- id: peripheral
+  description: Peripheral-level controls active when cfg_mode = PERIPHERAL.
+  params: [clk-rate]

@@ -1,0 +1,65 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json",
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/logging.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "host-external-algorithm",
+            "displayName": "Host: external_algorithm",
+            "description": "Build external_algorithm for the host toolchain",
+            "inherits": [
+                "base",
+                "log-debug"
+            ],
+            "cacheVariables": {
+                "DXRT_EXAMPLE": "external_algorithm",
+                "DXRT_TARGET": "host",
+                "DXRT_PLATFORM": "posix"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-external-algorithm",
+            "displayName": "Host: external_algorithm",
+            "configurePreset": "host-external-algorithm",
+            "jobs": 0
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "host-external-algorithm",
+            "displayName": "Host: external_algorithm check",
+            "configurePreset": "host-external-algorithm",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "host-external-algorithm",
+            "displayName": "Host: external_algorithm",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "host-external-algorithm"
+                },
+                {
+                    "type": "build",
+                    "name": "host-external-algorithm"
+                },
+                {
+                    "type": "test",
+                    "name": "host-external-algorithm"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: in-process
+type: link
+description: Shared-bus in-process link between host threads in a single binary.
+link:
+  reach: off-chip
+  ports: []
+build:
+  class-name: InProcessLink
+  header: modules/in_process_link.hpp
+  cmake-module: in_process_link

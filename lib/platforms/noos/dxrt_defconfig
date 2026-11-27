@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# Kconfig defconfig for the DataX RT Framework no-OS bare-metal build.
+# Targets: APARD32690 (MAX32690 Cortex-M4) with AD7124 ADC + IIO.
+
+CONFIG_PLATFORM_DRIVERS=y
+CONFIG_MAXIM=y
+
+# Base driver subsystems (gates for platform-specific symbols below)
+CONFIG_UART=y
+CONFIG_SPI=y
+CONFIG_GPIO=y
+CONFIG_IRQ=y
+CONFIG_TIMER=y
+CONFIG_DMA=y
+
+# Maxim platform implementations
+CONFIG_UART_MAXIM=y
+CONFIG_UART_STDIO_MAXIM=y
+CONFIG_USB_UART_MAXIM=y
+CONFIG_SPI_MAXIM=y
+CONFIG_IRQ_MAXIM=y
+CONFIG_GPIO_MAXIM=y
+CONFIG_GPIO_IRQ_MAXIM=y
+CONFIG_TIMER_MAXIM=y
+CONFIG_DMA_MAXIM=y
+
+# IIO subsystem
+CONFIG_IIO=y
+
+# ADC driver
+CONFIG_ADC=y
+CONFIG_ADC_AD7124=y
+CONFIG_ADC_IIO_AD7124=y

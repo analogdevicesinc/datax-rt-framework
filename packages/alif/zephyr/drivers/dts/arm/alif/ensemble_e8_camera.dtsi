@@ -1,0 +1,46 @@
+/*
+ * Copyright (c) 2026 Analog Devices, Inc.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/*
+ * The E8's MIPI D-PHYs, CSI-2 receiver and CPI, disabled. Not in upstream's devicetree; addresses
+ * and interrupts from Alif's Zephyr fork.
+ */
+
+#include <zephyr/dt-bindings/clock/dxrt-alif-camera-clocks.h>
+
+&{/soc} {
+    /* id 0: the RX D-PHY (J16), id 1: the DSI TX D-PHY in RX mode (J22) */
+    dphy: d-phy@4903f000 {
+        compatible = "snps,designware-dphy";
+        reg = <0x4903f000 0x40>, <0x49033000 0x1000>, <0x49032000 0x1000>;
+        reg-names = "expmst_reg", "csi_reg", "dsi_reg";
+        #dphy-cells = <1>;
+        clocks = <&clockctrl DXRT_ALIF_MIPI_PLLREF_CLK>, <&clockctrl DXRT_ALIF_MIPI_BYPASS_CLK>,
+                 <&clockctrl DXRT_ALIF_MIPI_TXDPHY_CLK>, <&clockctrl DXRT_ALIF_MIPI_RXDPHY_CLK>;
+        clock-names = "pllref-clk", "pllbypass-clk", "tx-dphy-clk", "rx-dphy-clk";
+        status = "disabled";
+    };
+
+    csi: csi@49033000 {
+        compatible = "snps,designware-csi";
+        reg = <0x49033000 0x1000>;
+        interrupt-parent = <&nvic>;
+        interrupts = <344 0>;
+        clocks = <&clockctrl DXRT_ALIF_CSI_CLK>, <&clockctrl DXRT_ALIF_CSI_PIX_CLK>;
+        clock-names = "csi_clk", "pix_clk";
+        status = "disabled";
+    };
+
+    cam: cam@49030000 {
+        compatible = "alif,cam";
+        reg = <0x49030000 0x1000>;
+        interrupt-parent = <&nvic>;
+        interrupts = <345 0>;
+        clocks = <&clockctrl DXRT_ALIF_CPI_CLK>, <&clockctrl DXRT_ALIF_CAMERA_PIX_CLK>;
+        clock-names = "cam_clk", "pix_clk";
+        status = "disabled";
+    };
+};

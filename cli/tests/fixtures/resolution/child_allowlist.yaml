@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: child-allowlist
+type: node
+description: Inherits only gain from base.
+build:
+  class-name: ChildAllowlistNode
+  header: child_allowlist_node.hpp
+include:
+  - path: base_node.yaml
+    allow_list: [gain]

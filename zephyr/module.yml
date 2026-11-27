@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: dxrt
+build:
+  kconfig: lib/target/alif/Kconfig
+  settings:
+    dts_root: lib/modules/zephyr

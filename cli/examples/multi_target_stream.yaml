@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: multi_target_stream
+platform: posix
+description: |-
+  Multi-target example: counter running on Maxim MAX32690 (no-OS),
+  streamed via USB CDC to a Linux host running a gain and IIO tap.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: linux
+    role: parent
+    target: host
+    iio: true
+
+  - id: maxim
+    role: child
+    target: apard32690/max32690/m4
+    platform: noos
+
+links:
+  - between: [linux, maxim]
+    endpoints:
+      linux:
+        ports:
+          io:
+            device: /dev/ttyACM0
+
+chains:
+  - id: main
+    nodes:
+      - id: counter-uint32
+        target: maxim
+        parameters:
+          min-value: 0
+          max-value: 1024
+          num-samples: 256
+
+      - id: gain
+        target: linux
+        parameters:
+          scale-linear: 2.0

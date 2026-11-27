@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: circular-b
+description: Circular include — includes circular_a.
+build:
+  class-name: CircularBNode
+  header: circular_b_node.hpp
+include:
+  - path: circular_a.yaml

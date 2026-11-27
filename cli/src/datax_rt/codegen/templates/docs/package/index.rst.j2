@@ -1,0 +1,10 @@
+.. include:: {{ readme }}
+{% if entries %}
+
+.. toctree::
+   :maxdepth: 2
+
+{% for entry in entries %}
+   {{ entry }}
+{% endfor %}
+{% endif %}

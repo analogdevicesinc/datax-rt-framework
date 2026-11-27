@@ -1,0 +1,62 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: 1.0.0
+id: sinewave
+type: node
+description: >
+  Template-based sine wave generator:
+  amplitude * sin(2π·frequency·t + phase) + offset,
+  with per-channel quadrature phase offsets.
+
+template:
+  arguments: [SampleType]
+  aliases:
+    sinewave-float:
+      SampleType: float
+    sinewave-double:
+      SampleType: double
+    sinewave-int32:
+      SampleType: int32_t
+    sinewave-uint32:
+      SampleType: uint32_t
+    sinewave-int16:
+      SampleType: int16_t
+
+parameters:
+  definitions:
+    - id: frequency
+      type: float
+      default: 1.0
+      description: "Sine wave frequency in Hz"
+    - id: amplitude
+      type: float
+      default: 1.0
+      description: "Peak amplitude of the sine wave"
+    - id: offset
+      type: float
+      default: 0.0
+      description: "DC offset added to the waveform"
+    - id: phase
+      type: float
+      default: 0.0
+      description: "Initial phase in radians"
+    - id: sample-rate
+      type: float
+      default: 1000.0
+      description: "Sample rate in Hz"
+    - id: num-channels
+      type: uint
+      default: 2
+      description: "Number of output channels"
+    - id: num-samples
+      type: uint
+      default: 1024
+      description: "Number of samples per output buffer"
+
+dataflow:
+  output: [SampleType]
+
+build:
+  class-name: SineWaveNode<SampleType>
+  header: modules/sinewave_node.hpp

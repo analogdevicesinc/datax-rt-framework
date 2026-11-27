@@ -1,0 +1,51 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+description: SPI Node Configuration for DataX-RT Framework
+
+compatible: "adi,dxrt-spi-config"
+
+include: base.yaml
+
+properties:
+  # Framework-specific
+
+  buffer-size:
+    type: int
+    description: Size of transaction buffers in bytes
+    default: 1024
+
+  # SPI configuration (names follow Zephyr spi-device.yaml conventions)
+  spi-max-frequency:
+    type: int
+    description: Maximum SPI clock frequency in Hz
+    default: 1000000
+
+  spi-cpol:
+    type: boolean
+    description: |
+      SPI clock polarity which indicates the clock idle state.
+      If set, the clock idle state is logic high; otherwise, low.
+
+  spi-cpha:
+    type: boolean
+    description: |
+      SPI clock phase that indicates on which edge data is sampled.
+      If set, data is sampled on the second edge; otherwise, on the first edge.
+
+  spi-slave:
+    type: int
+    description: Chip select index for the target slave device
+    default: 0
+
+  spi-role:
+    type: string
+    description: SPI role - "master" or "slave"
+    default: "master"
+    enum:
+      - "master"
+      - "slave"
+
+  node-id:
+    type: int
+    description: Framework node enum index, injected by codegen. Not a user parameter.

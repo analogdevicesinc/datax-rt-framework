@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: posix-uart
+type: port
+description: POSIX termios serial port (also serves USB CDC-ACM ttys).
+port:
+  transports: [uart, usb-cdc]
+  platforms: [posix]
+parameters:
+  definitions:
+    - id: device
+      type: string
+      default: /dev/ttyACM1
+    - id: baud
+      type: uint
+      default: 115200
+build:
+  class-name: PosixUartPort
+  header: modules/posix/uart_stream_port.hpp
+  cmake-module: stream_transport
+  factory: create

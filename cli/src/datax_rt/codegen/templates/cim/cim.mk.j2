@@ -1,0 +1,79 @@
+{%- set mkdir_var = (name | upper | replace('-', '_')) + '_MKFILE_DIR' -%}
+{%- set parent_targets = targets | selectattr("role", "equalto", "parent") | list -%}
+{%- set child_targets = targets | selectattr("role", "equalto", "child") | list -%}
+{%- set other_targets = targets | rejectattr("role", "equalto", "parent") | rejectattr("role", "equalto", "child") | list -%}
+{%- set ordered_targets = parent_targets + child_targets + other_targets -%}
+{%- set parent = parent_targets | first -%}
+
+{{ mkdir_var }} := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
+{{ name | upper | replace('-', '_') }}_SELF_MAKE := @$(MAKE) --no-print-directory -f $(abspath $(lastword $(MAKEFILE_LIST)))
+
+.PHONY: {{ name }} {{ name }}-build {{ name }}-pre-flash {{ name }}-flash {{ name }}-clean {{ name }}-run {{ name }}-help{% for t in targets %} {{ name }}-{{ t.id }}-build {{ name }}-{{ t.id }}-flash {{ name }}-{{ t.id }}-clean{% endfor %}
+
+{{ name }}: {{ name }}-run
+
+{{ name }}-help:
+	@echo "{{ name }}: generated {{ platform }} application"
+	@echo "  Build directory: $({{ mkdir_var }})build"
+	@echo ""
+	@echo "Targets:"
+	@echo "  {{ name }}        - build, flash and run (default)"
+	@echo "  {{ name }}-build  - build all targets"
+	@echo "  {{ name }}-flash  - flash all targets"
+	@echo "  {{ name }}-clean  - remove this application's build directory"
+{% for t in ordered_targets %}
+	@echo "  {{ name }}-{{ t.id }}-build  - build {{ t.target }}"
+	@echo "  {{ name }}-{{ t.id }}-flash  - flash {{ t.target }}"
+	@echo "  {{ name }}-{{ t.id }}-clean  - remove the {{ t.id }} build directory"
+{% endfor %}
+
+# --- Unified targets ---
+{{ name }}-build:
+{% for t in ordered_targets %}
+	$({{ name | upper | replace('-', '_') }}_SELF_MAKE) {{ name }}-{{ t.id }}-build
+{% endfor %}
+
+{{ name }}-flash:
+{% for t in ordered_targets %}
+	$({{ name | upper | replace('-', '_') }}_SELF_MAKE) {{ name }}-{{ t.id }}-flash
+	sleep 1
+{% endfor %}
+
+{# grep -q exits early and breaks cmake's pipe, so drain it to /dev/null. #}
+{{ name }}-pre-flash:
+	@if cmake --build $({{ mkdir_var }})build/{{ name }}_{{ parent.id }} --target help | grep -w dxrt_pre_flash >/dev/null; then \
+		cmake --build $({{ mkdir_var }})build/{{ name }}_{{ parent.id }} --target dxrt_pre_flash; \
+	else \
+		echo "Skipping optional dxrt_pre_flash target"; \
+	fi
+
+{{ name }}-clean:
+	rm -rf $({{ mkdir_var }})build
+
+{{ name }}-run:
+	$({{ name | upper | replace('-', '_') }}_SELF_MAKE) {{ name }}-build
+	$({{ name | upper | replace('-', '_') }}_SELF_MAKE) {{ name }}-pre-flash
+	$({{ name | upper | replace('-', '_') }}_SELF_MAKE) {{ name }}-flash
+
+{% if platform == "posix" %}
+	$({{ mkdir_var }})build/{{ name }}_{{ parent.id }}/app
+{% endif %}
+
+# Per-target
+{% for t in ordered_targets %}# --- {{ t.id | upper }} ({{ t.target }}) ---
+{{ name }}-{{ t.id }}-build:
+	cmake -S $({{ mkdir_var }}){{ name }}_{{ t.id }} \
+	      -B $({{ mkdir_var }})build/{{ name }}_{{ t.id }}
+	cmake --build $({{ mkdir_var }})build/{{ name }}_{{ t.id }} --parallel
+
+{{ name }}-{{ t.id }}-flash:
+	@if cmake --build $({{ mkdir_var }})build/{{ name }}_{{ t.id }} --target help | grep -w dxrt_flash >/dev/null; then \
+		cmake --build $({{ mkdir_var }})build/{{ name }}_{{ t.id }} --target dxrt_flash; \
+	else \
+		echo "Skipping optional dxrt_flash target for {{ name }}_{{ t.id }}"; \
+	fi
+
+{{ name }}-{{ t.id }}-clean:
+	rm -rf $({{ mkdir_var }})build/{{ name }}_{{ t.id }}
+
+{% endfor %}

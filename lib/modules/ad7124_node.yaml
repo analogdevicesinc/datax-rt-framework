@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: ad7124
+type: node
+description: >
+  AD7124 sigma-delta ADC node with no-OS bare-metal
+  and Zephyr sensor subsystem drivers.
+
+parameters:
+  definitions:
+    - id: buffer-size
+      type: uint
+      default: 128
+      description: "Number of samples per output buffer"
+    - id: num-channels
+      type: uint
+      default: 2
+      description: "Number of ADC channels to sample"
+    - id: sampling-rate
+      type: float
+      default: 4800.0
+      description: "Sampling rate in Hz"
+    - id: channel-map
+      type: string
+      default: "voltage0_voltage1;voltage2_voltage3"
+      description: "Semicolon-separated AINP_AINM pairs per channel"
+
+dataflow:
+  output: [int32_t]
+
+build:
+  class-name: AD7124Node
+  header:
+    zephyr: modules/zephyr/ad7124_node.hpp
+    bm: modules/bm/ad7124_node.hpp
+    noos: modules/bm/ad7124_node.hpp

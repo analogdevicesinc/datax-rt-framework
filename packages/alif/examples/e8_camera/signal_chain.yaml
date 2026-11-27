@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: e8_camera
+platform: zephyr
+description: |-
+  OV5675 camera on the E8 DevKit's J16 -> 2x2 Bayer binning to RGB -> UDP preview to the PC
+  (passed on) -> person detection on the RTSS-HP's Ethos-U55 -> the boxes over UDP to the PC, 
+  numbered like the preview frames.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: hp
+    role: parent
+    target: ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp
+
+chains:
+  - id: person-chain
+    target: hp
+    nodes:
+      - id: camera
+
+      # Each 2x2 Bayer quad into one RGB pixel: 648 x 486.
+      #Raw sensor data is greenish: raise gain-r and gain-b to white-balance.
+      - id: bayer-bin
+        parameters:
+          format: rgb
+          pattern: grbg
+          gain-r: 1.47
+          gain-g: 1.0
+          gain-b: 2.0
+
+      # The preview, UDP port 5000 -> 5014 of the net config's
+      # peer, passes the frame on
+      - id: udp-frame-sink
+        parameters:
+          forward: true
+          scale: 2
+
+      # Synaptics' sr100_person_detection_256x480, built in with alif_ethos_models().
+      # Fits the frame into the model input int8 (size and quantization from the model)
+      - id: person-detect
+        parameters:
+          model: person_detection_256x480
+          threshold: 0.5
+          iou: 0.45
+          max-detections: 20
+
+      # The detections, UDP port 5001 -> 5015: one datagram per frame
+      - id: udp-frame-sink
+        parameters:
+          mode: block
+          local-port: 5001
+          peer-port: 5015

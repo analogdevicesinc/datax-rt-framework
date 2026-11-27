@@ -1,0 +1,47 @@
+{
+  "mode": {
+    "strict-config": true
+  },
+  "system": {
+    "exclude_path": [
+      "doc/_build/**",
+      "doc/_doxygen/**",
+      "doc/autogen/**",
+      "doc/.venv/**",
+      "cli/.venv/**",
+      "build/**",
+      ".worktrees/**"
+    ]
+  },
+  "extensions": {
+    "front-matter": {
+      "enabled": true
+    },
+    "markdown-tables": {
+      "enabled": true
+    }
+  },
+  "plugins": {
+    "line-length": {
+      "enabled": false
+    },
+    "first-line-heading": {
+      "enabled": false
+    },
+    "no-inline-html": {
+      "enabled": false
+    },
+    "no-duplicate-heading": {
+      "siblings_only": true
+    },
+    "ol-prefix": {
+      "style": "ordered"
+    },
+    "MD060": {
+      "enabled": false
+    },
+    "MD051": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: 1.0.0
+id: i2s
+type: node
+description: I2S audio interface node that inherits parameters from another component.
+include:
+  - path: process_node.yaml
+dataflow:
+  input: [int32_t]
+  output: [int32_t]
+build:
+  class-name: I2SNode
+  header: i2s_node.hpp

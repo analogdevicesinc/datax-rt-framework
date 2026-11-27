@@ -1,0 +1,81 @@
+/* 
+* Copyright (c) 2026 Analog Devices, Inc.
+*
+* SPDX-License-Identifier: BSD-3-Clause
+*/
+
+#include <zephyr/dt-bindings/adc/ad7124-adc.h>
+
+&gpio0 {
+    status = "okay";
+};
+
+&gpio2 {
+    status = "okay";
+};
+
+&zephyr_udc0 {
+    cdc_acm_uart0: cdc_acm_uart0 {
+        compatible = "zephyr,cdc-acm-uart";
+        label = "CDC_ACM_0";
+        status = "okay";
+    };
+};
+
+&spi3 {
+    status = "okay";
+    cs-gpios = <&gpio0 19 GPIO_ACTIVE_LOW>;
+    clock-frequency = <10000000>;
+
+    // Disable the conflicting device
+    adin1110@0 {
+        status = "disabled";
+    };
+    
+    ad7124: ad7124@0 {
+        status = "okay";
+        reg = <0>; // chip - select
+        compatible = "adi,ad7124-adc";
+        spi-max-frequency = <10000000>;
+        spi-cpol;
+        spi-cpha;
+        spi-hold-cs;
+        reference-enable;
+        
+        active-device = <1>; // ID_AD7124_8
+        adc-mode = <0>; // AD7124_CONTINUOUS
+        power-mode = <2>;
+        
+        bipolar-mask = <0xFF>; /* make all channels bipolar  */
+        filter-type-mask = <0xFFFF>; // SINC3
+        
+        #io-channel-cells = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        //channel@0 {
+            //reg = <0>;
+            //zephyr,gain = "ADC_GAIN_1";
+            //zephyr,reference = "ADC_REF_INTERNAL";
+            //zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 19200)>;
+            //zephyr,resolution = <24>;
+            //zephyr,differential;
+            //zephyr,input-positive = <AD7124_ADC_AIN0>;
+            //zephyr,input-negative = <AD7124_ADC_AIN1>;
+        //};
+    };
+};
+
+/ {
+    aliases {
+        iio-uart = &cdc_acm_uart0;
+    };
+    chosen {
+        zephyr,tracing-uart = &uart0;
+    };
+};
+
+/* Extend RAM to cover entire sram (1024KB contiguous) */
+&sram0 {
+    reg = <0x20000000 DT_SIZE_K(1024)>;
+};

@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: no_os_demo
+platform: noos
+description: AD7124 ADC through a gain stage, streamed out over IIO on the MAX32690.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: maxim
+    role: parent
+    target: apard32690/max32690/m4
+    iio: true
+
+chains:
+  - id: chain1
+    target: maxim
+    nodes:
+      - id: ad7124
+        parameters:
+          buffer-size: 256
+          num-channels: 2
+          sampling-rate: 9600
+
+      - id: gain
+        parameters:
+          scale-linear: 2
+
+      - id: iio-sink

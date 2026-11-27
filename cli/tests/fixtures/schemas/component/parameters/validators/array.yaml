@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: coeffs
+  type: float_array
+  default: [1.0, 2.0, 3.0]
+  validation:
+    fixed-size: 3
+- id: ids
+  type: uint_array
+  validation:
+    not-empty: true
+- id: tags
+  type: string_array
+  validation:
+    unique: true
+- id: levels
+  type: double_array
+  validation:
+    element-bounds: [0.0, 1.0]
+- id: choices
+  type: string_array
+  validation:
+    element-one-of: [a, b, c]
+- id: flags
+  type: uint_array
+  validation:
+    subset-of: [0, 1, 2, 3]
+- id: short-list
+  type: int_array
+  validation:
+    size-gt: 0
+- id: bounded-list
+  type: int_array
+  validation:
+    size-lt: 10

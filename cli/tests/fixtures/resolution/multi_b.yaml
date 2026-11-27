@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: multi-b
+type: node
+description: Second base for multi-include test — param z (no overlap with multi-a).
+build:
+  class-name: MultiBNode
+  header: multi_b_node.hpp
+parameters:
+  definitions:
+    - id: z
+      type: float
+      default: 0.0

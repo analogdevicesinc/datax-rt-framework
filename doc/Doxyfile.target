@@ -1,0 +1,4 @@
+@INCLUDE = Doxyfile.base
+PROJECT_NAME     = "Target-Specific API"
+INPUT            = ../lib/target
+OUTPUT_DIRECTORY = _doxygen/target

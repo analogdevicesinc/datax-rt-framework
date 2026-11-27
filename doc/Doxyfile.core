@@ -1,0 +1,15 @@
+@INCLUDE = Doxyfile.base
+PROJECT_NAME     = "Core API"
+INPUT            = ../lib/core
+OUTPUT_DIRECTORY = _doxygen/core
+ 
+EXCLUDE_PATTERNS = */bm/* */posix/* */zephyr/*
+
+EXCLUDE_PATTERNS    += */option.hpp
+EXCLUDE_PATTERNS    += */type_traits.hpp
+EXCLUDE_PATTERNS    += */utility.hpp
+# Breathe duplicates the constexpr qualifier on constructors (Doxygen emits it
+# as both an XML attribute and in the <type> element). Tracked upstream:
+# https://github.com/breathe-doc/breathe/issues/916
+# https://github.com/breathe-doc/breathe/pull/918
+EXCLUDE_PATTERNS    += */atomic.hpp

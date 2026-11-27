@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: noos-usb-cdc
+type: port
+description: No-OS USB CDC-ACM stream port.
+port:
+  transports: [usb-cdc]
+  platforms: [noos]
+parameters:
+  definitions:
+    - id: vid
+      type: uint
+      format: hex
+    - id: pid
+      type: uint
+      format: hex
+    - id: baud
+      type: uint
+      default: 115200
+    - id: write-timeout-ms
+      type: uint
+      default: 2000
+build:
+  class-name: NoosUartStreamPort
+  header: modules/bm/uart_stream_port.hpp
+  cmake-module: stream_transport
+  factory: usb_cdc

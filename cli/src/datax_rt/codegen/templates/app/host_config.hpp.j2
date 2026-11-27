@@ -1,0 +1,71 @@
+{% include "snippets/license_header_star.j2" %}
+
+{% set has_iio = targets | selectattr("iio") | list | length > 0 %}
+{% set parent_target = targets | selectattr("role", "equalto", "parent") | first | default(none) %}
+
+#pragma once
+
+#include "core/pipeline.hpp"
+
+namespace {{ namespace }} {
+
+enum Host : HostId
+{
+{% for target in targets %}
+    HostId{{ target.id }},
+{% endfor %}
+};
+
+enum NodeIds : NodeId
+{
+{% for node in chains | all_nodes %}
+    {{ node.enum_name }},
+{% endfor %}
+{% if has_iio %}
+    NodeIioTap
+{% endif %}
+};
+
+inline const Pipeline PIPELINE{
+    .name = "{{ name }}",
+    .chains = {
+{% for chain in chains %}
+        {
+            .id = {{ loop.index }},
+            .name = "{{ chain.id }}",
+            .nodes = {
+{% for node in chain.nodes %}
+                {.id = {{ node.enum_name }},
+                 .host = HostId{{ node.target }},
+{% if node.parameters %}
+                 .parameters = {
+{% for k, v in node.parameters.items() %}
+                     {.name = "{{ k | replace('-', '_') }}", .value = "{{ v }}"},
+{% endfor %}
+                 }},
+{% else %}
+                },
+{% endif %}
+{% endfor %}
+            },
+        },
+{% endfor %}
+    },
+{% if topology %}
+    .topology = {
+{% for edge in topology %}
+        {HostId{{ edge[0] }}, HostId{{ edge[1] }}},
+{% endfor %}
+    },
+{% endif %}
+{% if parent_target and targets | length > 1 %}
+    .manager_host = HostId{{ parent_target.id }},
+{% endif %}
+    .host_names = {
+{% for target in targets %}
+        {HostId{{ target.id }}, "{{ target.id }}"},
+{% endfor %}
+    },
+};
+
+} // namespace {{ namespace }}

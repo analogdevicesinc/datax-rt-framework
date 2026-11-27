@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: moving-average
+type: node
+description: Moving average with zero-filled per-channel history.
+
+parameters:
+  definitions:
+    - id: window-size
+      type: uint
+      default: 4
+      description: Number of samples in the averaging window.
+      validation:
+        bounds: [1, 1024]
+
+dataflow:
+  input: [float]
+  output: [float]
+
+build:
+  class-name: MovingAverageNode
+  header: moving_average_node.hpp

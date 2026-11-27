@@ -1,0 +1,50 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Install pre-commit hooks by running (from the cli/ directory):
+#   uv run pre-commit install
+#
+# To run all hooks manually against staged files:
+#   uv run pre-commit run
+#
+# To run against all files in the repo:
+#   uv run pre-commit run --all-files
+#
+# To uninstall the hooks:
+#   uv run pre-commit uninstall
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: format
+        name: Format code (ruff)
+        entry: uv run --directory cli task format
+        language: system
+        pass_filenames: false
+      - id: lint-fix
+        name: Lint with auto-fix (ruff)
+        entry: uv run --directory cli task lint-fix
+        language: system
+        pass_filenames: false
+      - id: typecheck
+        name: Type check (mypy)
+        entry: uv run --directory cli task typecheck
+        language: system
+        pass_filenames: false
+      - id: test
+        name: Run tests (pytest)
+        entry: uv run --directory cli task test
+        language: system
+        pass_filenames: false

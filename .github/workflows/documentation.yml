@@ -1,0 +1,355 @@
+name: Documentation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - dev
+    tags:
+      - 'v*.*.*'
+    paths: &doc_paths
+      - doc/**
+      - lib/**/include/**
+      - component/**/include/**
+      - '**.md'
+      - '**.rst'
+      - 'lib/modules/**/*.yaml'
+      - 'packages/**'
+      - 'cli/**'
+      - .github/workflows/documentation.yml
+  pull_request:
+    branches:
+      - main
+      - dev
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+    paths: *doc_paths
+
+concurrency:
+  group: docs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DEPLOY_BRANCH: gh-pages
+  DEFAULT_VERSION: main
+
+jobs:
+  docs-lint:
+    name: Format & Lint Docs (PR Files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event.action != 'closed'
+    env:
+      BASE_REF: ${{ github.base_ref || 'main' }}
+      EVENT_NAME: ${{ github.event_name }}
+      SOURCE_REF: ${{ github.ref }}
+      BEFORE_SHA: ${{ github.event.before }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Fetch all history for git diff
+          persist-credentials: false
+
+      - name: Select documentation files
+        run: |
+          set -euo pipefail
+          raw_files="$RUNNER_TEMP/docs-changed-files"
+          selected_files="$RUNNER_TEMP/docs-files"
+          : > "$selected_files"
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            git rev-parse --verify "origin/$BASE_REF^{commit}" >/dev/null
+            git diff --name-only -z --diff-filter=ACMR "origin/$BASE_REF...HEAD" > "$raw_files"
+          elif [[ "$EVENT_NAME" == "push" && "$SOURCE_REF" != refs/tags/* && ! "$BEFORE_SHA" =~ ^0+$ ]]; then
+            git diff --name-only -z --diff-filter=ACMR "$BEFORE_SHA" HEAD > "$raw_files"
+          else
+            git ls-files -z -- '*.md' '*.rst' > "$raw_files"
+          fi
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              *.md|*.rst)
+                if [[ "$file" == *$'\n'* || "$file" == *$'\r'* ]]; then
+                  echo '::error::Documentation tooling cannot accept newline-containing paths.'
+                  exit 1
+                fi
+                printf '%s\n' "$file" >> "$selected_files"
+                ;;
+            esac
+          done < "$raw_files"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: '3.13'
+          enable-cache: false  # no files may be selected, so there is nothing to cache
+
+      - name: Check Markdown formatting
+        id: mdformat_check
+        run: |
+          ./scripts/docs-tooling.sh format --check --fromstdin - < "$RUNNER_TEMP/docs-files"
+        continue-on-error: true
+
+      - name: Lint changed docs
+        id: docs_check
+        run: |
+          ./scripts/docs-tooling.sh lint --fromstdin - < "$RUNNER_TEMP/docs-files"
+        continue-on-error: true
+
+      - name: Provide fix instructions
+        if: steps.mdformat_check.outcome == 'failure' || steps.docs_check.outcome == 'failure'
+        run: |
+          echo "::error::Docs formatting/lint violations found!"
+          echo "To fix locally, run:"
+          echo "  cd \$(git rev-parse --show-toplevel)"
+          printf '  ./scripts/get-pr-files.sh docs-md %q | ./scripts/docs-tooling.sh format --fromstdin -\n' "$BASE_REF"
+          printf '  ./scripts/get-pr-files.sh docs-md %q | ./scripts/docs-tooling.sh lint --fromstdin -\n' "$BASE_REF"
+          printf '  ./scripts/get-pr-files.sh docs-rst %q | ./scripts/docs-tooling.sh lint --fromstdin -\n' "$BASE_REF"
+          exit 1
+
+  build-doc:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    if: github.event.action != 'closed'
+    env:
+      DEBIAN_FRONTEND: noninteractive
+
+    steps:
+      - name: Check out documentation sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen graphviz
+
+      - name: Discover source packages
+        id: packages
+        run: |
+          set -euo pipefail
+          roots=()
+          for root in packages/*; do
+            [[ -d "$root" ]] && roots+=("$GITHUB_WORKSPACE/$root")
+          done
+          printf 'path=%s\n' "$(IFS=:; printf '%s' "${roots[*]}")" >> "$GITHUB_OUTPUT"
+
+      - name: Build Sphinx documentation
+        id: sphinx-build
+        working-directory: doc
+        env:
+          ADOC_DOC_VERSION: ${{ github.ref_name }}
+          DXRT_DOCS_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+          DXRT_DOCS_SOURCE_REF: ${{ github.sha }}
+          DATAX_RT_PACKAGE_PATH: ${{ steps.packages.outputs.path }}
+        run: |
+          set -o pipefail
+          make html SPHINXOPTS="-W --keep-going" 2>&1 | tee build.log
+          touch _build/html/.nojekyll
+
+      - name: Show build logs on failure
+        if: failure() && steps.sphinx-build.outcome == 'failure'
+        run: |
+          echo "::error::Sphinx build failed. See logs below:"
+          cat ./doc/build.log
+          exit 1
+
+      - name: Upload build logs on failure
+        if: failure() && steps.sphinx-build.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sphinx-build-log
+          path: ./doc/build.log
+          retention-days: 7
+
+      - name: Upload documentation artifact
+        if: steps.sphinx-build.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: html
+          path: ./doc/_build/html
+          retention-days: 1
+
+  deploy-doc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    needs:
+      - build-doc
+      - docs-lint
+    if: |
+      github.event_name == 'push' && (
+        github.ref == 'refs/heads/main' ||
+        github.ref == 'refs/heads/dev' ||
+        startsWith(github.ref, 'refs/tags/v')
+      )
+
+    steps:
+      - name: Check out deploy branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.DEPLOY_BRANCH }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine deploy path
+        id: deploy-path
+        env:
+          DEPLOY_REF: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$DEPLOY_REF" =~ ^(main|dev|v[A-Za-z0-9._-]+)$ ]]; then
+            echo '::error::Unsupported documentation deployment path.'
+            exit 1
+          fi
+          printf 'path=%s\n' "$DEPLOY_REF" >> "$GITHUB_OUTPUT"
+          echo "Deploying to: /${DEPLOY_REF}/"
+
+      - name: Download documentation artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: html
+          path: ${{ runner.temp }}/docs-html
+
+      - name: Replace versioned documentation
+        env:
+          DEPLOY_PATH: ${{ steps.deploy-path.outputs.path }}
+        run: |
+          mkdir -p -- "$DEPLOY_PATH"
+          rsync -a --delete -- "$RUNNER_TEMP/docs-html/" "./$DEPLOY_PATH/"
+
+      - name: Generate tags.json
+        run: |
+          # Find all deployed doc versions (directories with objects.inv)
+          # and generate tags.json for the theme version switcher
+          find . -maxdepth 2 -name objects.inv -exec dirname {} \; | \
+            cut -c 3- | sort -rV | \
+            jq -Rn 'reduce inputs as $i ({};
+              .[$i] = if $i == "main" then ["main", "stable"]
+                      elif $i == "dev" then ["dev", "unstable"]
+                      else [$i, ""]
+                      end
+            )' > tags.json
+          echo "Generated tags.json:"
+          cat tags.json
+
+      - name: Create root files
+        run: |
+          # Ensure .nojekyll exists at root
+          touch .nojekyll
+
+          # Create root redirect
+          cat > index.html << 'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=${{ env.DEFAULT_VERSION }}/">
+            <link rel="canonical" href="${{ env.DEFAULT_VERSION }}/">
+            <title>Redirecting...</title>
+          </head>
+          <body>
+            <p>Redirecting to <a href="${{ env.DEFAULT_VERSION }}/">${{ env.DEFAULT_VERSION }}/</a></p>
+          </body>
+          </html>
+          EOF
+
+      - name: Commit and push
+        env:
+          SOURCE_REF: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          authenticated_git() {
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          git add .
+          git diff --staged --quiet || git commit -m "deploy: ${SOURCE_REF} @ ${GITHUB_SHA::7}"
+          for attempt in 1 2 3; do
+            if authenticated_git push origin "$DEPLOY_BRANCH"; then
+              exit 0
+            fi
+            if [[ "$attempt" == 3 ]]; then
+              echo '::error::Documentation push failed after three attempts.'
+              exit 1
+            fi
+            authenticated_git fetch --no-tags origin "$DEPLOY_BRANCH"
+            if ! git rebase "origin/$DEPLOY_BRANCH"; then
+              git rebase --abort
+              echo '::error::Concurrent documentation changes conflict; rerun publication.'
+              exit 1
+            fi
+          done
+
+  deploy-pr-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    needs:
+      - build-doc
+      - docs-lint
+    if: >-
+      github.event_name == 'pull_request' && github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Check out repository for PR preview
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download artifact for preview
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: html
+          path: ./preview-html
+
+      - name: Deploy PR preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: ./preview-html
+          preview-branch: ${{ env.DEPLOY_BRANCH }}
+          umbrella-dir: pr-preview
+          action: deploy
+
+  cleanup-pr-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Check out repository for PR cleanup
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Remove PR preview
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          preview-branch: ${{ env.DEPLOY_BRANCH }}
+          umbrella-dir: pr-preview
+          action: remove

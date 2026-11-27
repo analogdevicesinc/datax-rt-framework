@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: iio-sink
+type: node
+description: >
+  IIO sink node consuming int32_t samples from the signal chain
+  and writing them into a no-OS IIO device buffer.
+
+dataflow:
+  input: [int32_t]
+
+parameters:
+  definitions:
+    - id: tap-buffer-size
+      type: uint
+      default: 1024
+      description: Size of the IIO tap ring buffer in samples.
+
+build:
+  class-name: IIOSinkNode
+  header: modules/iio/iio_sink_node.hpp
+  cmake-module: iio_sink
+  needs-iio-server: true
+  zephyr:
+    kconfig:
+      - CONFIG_NEWLIB_LIBC=y

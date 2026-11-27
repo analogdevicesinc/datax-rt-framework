@@ -1,0 +1,51 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json",
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/logging.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "hp-e8-mic",
+            "displayName": "Alif E8 RTSS-HP: e8-mic",
+            "description": "Build e8_mic for the Alif Ensemble E8 DevKit HP core (Cortex-M55, onboard PDM microphones, IIO server on UART4)",
+            "inherits": [
+                "base",
+                "log-info"
+            ],
+            "cacheVariables": {
+                "DXRT_TARGET": "ensemble_e8_dk/ae822fa0e5597ls0/rtss_hp",
+                "DXRT_PLATFORM": "zephyr",
+                "DXRT_EXAMPLE": "${fileDir}",
+                "DATAX_RT_PACKAGE_PATH": "${fileDir}/../..",
+                "DXRT_REQUIRED_PACKAGE_IDS": "alif",
+                "SNIPPET": "dxrt-alif-pdm"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "hp-e8-mic",
+            "displayName": "Alif E8 RTSS-HP: e8-mic",
+            "configurePreset": "hp-e8-mic",
+            "jobs": 0
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "hp-e8-mic",
+            "displayName": "Alif E8 RTSS-HP: e8-mic",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "hp-e8-mic"
+                },
+                {
+                    "type": "build",
+                    "name": "hp-e8-mic"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+# Compatibility rules for the maxim target family.
+# Components NOT listed here are unrestricted on all boards.
+
+family: maxim
+members:
+  - max32690

@@ -1,0 +1,279 @@
+Copyright (c) 2026 Analog Devices, Inc.
+SPDX-License-Identifier: Apache-2.0
+
+Alif CPI driver (alifsemi/zephyr_alif @ 70e2551a24773cb03c7d55b04efbc695c87a3d9c) on Zephyr 4.5,
+applied by ../modules/modules.cmake to the fetched drivers/video/video_alif.c.
+
+- The 4.5 video API: no endpoint arguments (format, caps and enqueue checks on the buffer type
+  instead), stream start/stop, set_stream() and flush() signatures, VIDEO_DEVICE_DEFINE with the
+  CSI-2 receiver as source instead of forwarding controls, k_work_queue_thread_get().
+- Accept -ENOSYS from clock_control_set_rate(): upstream clock_control_alif has no set_rate op.
+  XVCLK's divider is set at boot instead (alif_camera_init.c).
+
+--- a/drivers/video/video_alif.c
++++ b/drivers/video/video_alif.c
+@@ -1,12 +1,19 @@
+ /*
+  * Copyright (C) 2026 Alif Semiconductor.
+  * SPDX-License-Identifier: Apache-2.0
++ *
++ * Modified 2026 by Analog Devices, Inc.: ported to the Zephyr 4.5 video
++ * API (no endpoints, buffer types, VIDEO_DEVICE_DEFINE instead of forwarding controls,
++ * k_work_queue_thread_get()), and accept -ENOSYS from clock_control_set_rate(), which
++ * upstream Zephyr's Alif clock driver does not implement.
++ * See packages/alif/zephyr/drivers/README.rst.
+  */
+ #define DT_DRV_COMPAT alif_cam
+ 
+ #include <zephyr/devicetree.h>
+ #include <zephyr/drivers/clock_control.h>
+ #include <zephyr/drivers/video.h>
++#include "video_common.h"
+ #include <zephyr/kernel.h>
+ #include <zephyr/sys/device_mmio.h>
+ #include <zephyr/drivers/pinctrl.h>
+@@ -392,7 +399,7 @@
+ 					"Stopping Video Capture. If Re-queued, restart stream.");
+ 			data->curr_vid_buf = 0;
+ 			data->is_streaming = false;
+-			video_stream_stop(config->endpoint_dev);
++			video_stream_stop(config->endpoint_dev, VIDEO_BUF_TYPE_OUTPUT);
+ 			signal_status = VIDEO_BUF_DONE;
+ 			goto done;
+ 		}
+@@ -429,8 +436,7 @@
+ 	alif_cam_work_helper(data->dev);
+ }
+ 
+-static int alif_cam_set_fmt(const struct device *dev, enum video_endpoint_id ep,
+-		       struct video_format *fmt)
++static int alif_cam_set_fmt(const struct device *dev, struct video_format *fmt)
+ {
+ 	const struct video_cam_config *config = dev->config;
+ 	int bits_pp = pix_fmt_bpp(fmt->pixelformat);
+@@ -439,11 +445,10 @@
+ 	int ret;
+ 
+ 	/*
+-	 * Bail out when either the bits per pixel is zero (un-supported format)
+-	 * or endpoint is neither VIDEO_EP_OUT nor VIDEO_EP_ALL.
++	 * Bail out when the bits per pixel is zero (un-supported format).
+ 	 */
+-	if (!bits_pp || !(ep == VIDEO_EP_OUT || ep == VIDEO_EP_ALL)) {
+-		LOG_ERR("Bits-per-pixel - %d, endpoint- %d", bits_pp, ep);
++	if (!bits_pp || fmt->type != VIDEO_BUF_TYPE_OUTPUT) {
++		LOG_ERR("Bits-per-pixel - %d, type - %d", bits_pp, fmt->type);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -456,7 +461,7 @@
+ 			    ((fmt->width & CAM_VIDEO_FCFG_DATA_MASK) << CAM_VIDEO_FCFG_DATA_SHIFT),
+ 		    regs + CAM_VIDEO_FCFG);
+ 
+-	ret = video_set_format(config->endpoint_dev, ep, fmt);
++	ret = video_set_format(config->endpoint_dev, fmt);
+ 	if (ret) {
+ 		LOG_ERR("Failed to set sensor Format.");
+ 		return ret;
+@@ -474,24 +479,23 @@
+ 	return 0;
+ }
+ 
+-static int alif_cam_get_fmt(const struct device *dev, enum video_endpoint_id ep,
+-		       struct video_format *fmt)
++static int alif_cam_get_fmt(const struct device *dev, struct video_format *fmt)
+ {
+ 	const struct video_cam_config *config = dev->config;
+ 	struct video_cam_data *data = dev->data;
+ 	int ret;
+ 
+-	if (!fmt || (ep != VIDEO_EP_OUT && ep != VIDEO_EP_ALL)) {
++	if (!fmt || fmt->type != VIDEO_BUF_TYPE_OUTPUT) {
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = video_get_format(config->endpoint_dev, ep, fmt);
++	ret = video_get_format(config->endpoint_dev, fmt);
+ 	if (ret) {
+ 		LOG_ERR("Failed to get format from Video pipeline!");
+ 		return ret;
+ 	}
+ 
+-	ret = alif_cam_set_fmt(dev, ep, fmt);
++	ret = alif_cam_set_fmt(dev, fmt);
+ 	if (ret) {
+ 		return ret;
+ 	}
+@@ -550,7 +554,7 @@
+ 					   INTR_INFIFO_OVERRUN | INTR_STOP);
+ 
+ 	/* Start the MIPI CSI-2 IP in case the MIPI CSI is available. */
+-	ret = video_stream_start(config->endpoint_dev);
++	ret = video_stream_start(config->endpoint_dev, VIDEO_BUF_TYPE_OUTPUT);
+ 	if (ret) {
+ 		LOG_ERR("Failed to start streaming of Video pipeline!");
+ 		return -EIO;
+@@ -577,7 +581,7 @@
+ 		return 0;
+ 	}
+ 
+-	ret = video_stream_stop(config->endpoint_dev);
++	ret = video_stream_stop(config->endpoint_dev, VIDEO_BUF_TYPE_OUTPUT);
+ 	if (ret) {
+ 		LOG_ERR("Failed to stop streaming in Pipeline!");
+ 		return ret;
+@@ -615,7 +619,7 @@
+ 	return 0;
+ }
+ 
+-static int alif_cam_set_stream(const struct device *dev, bool enable)
++static int alif_cam_set_stream(const struct device *dev, bool enable, enum video_buf_type type)
+ {
+ 	if (enable) {
+ 		return alif_cam_stream_start(dev);
+@@ -624,7 +628,7 @@
+ 	}
+ }
+ 
+-static int alif_cam_flush(const struct device *dev, enum video_endpoint_id ep, bool cancel)
++static int alif_cam_flush(const struct device *dev, bool cancel)
+ {
+ 	struct video_cam_data *data = dev->data;
+ 	uintptr_t regs = DEVICE_MMIO_GET(dev);
+@@ -684,8 +688,7 @@
+ 	return 0;
+ }
+ 
+-static int alif_cam_enqueue(const struct device *dev, enum video_endpoint_id ep,
+-		       struct video_buffer *buf)
++static int alif_cam_enqueue(const struct device *dev, struct video_buffer *buf)
+ {
+ 	const struct video_cam_config *config = dev->config;
+ 	struct video_cam_data *data = dev->data;
+@@ -699,7 +702,7 @@
+ 		}
+ 	}
+ 
+-	if (ep != VIDEO_EP_OUT) {
++	if (buf->type != VIDEO_BUF_TYPE_OUTPUT) {
+ 		return -EINVAL;
+ 	}
+ 
+@@ -724,8 +727,8 @@
+ 	return 0;
+ }
+ 
+-static int alif_cam_dequeue(const struct device *dev, enum video_endpoint_id ep,
+-		       struct video_buffer **buf, k_timeout_t timeout)
++static int alif_cam_dequeue(const struct device *dev, struct video_buffer **buf,
++			    k_timeout_t timeout)
+ {
+ 	const struct video_cam_config *config = dev->config;
+ 	struct video_cam_data *data = dev->data;
+@@ -737,10 +740,6 @@
+ 		}
+ 	}
+ 
+-	if (ep != VIDEO_EP_OUT) {
+-		return -EINVAL;
+-	}
+-
+ 	*buf = k_fifo_get(&data->fifo_out, timeout);
+ 	if (!(*buf)) {
+ 		return -EAGAIN;
+@@ -751,46 +750,24 @@
+ 	return 0;
+ }
+ 
+-static int alif_cam_set_ctrl(const struct device *dev, unsigned int cid, void *value)
+-{
+-	const struct video_cam_config *config = dev->config;
+-	int ret = -ENOTSUP;
+-
+-	ret = video_set_ctrl(config->endpoint_dev, cid, value);
+-	if (ret) {
+-		return -ENOTSUP;
+-	}
+-
+-	return 0;
+-}
+-
+-static int alif_cam_get_ctrl(const struct device *dev, unsigned int cid, void *value)
+-{
+-	const struct video_cam_config *config = dev->config;
+-
+-	return video_get_ctrl(config->endpoint_dev, cid, value);
+-}
+-
+-static int alif_cam_get_caps(const struct device *dev, enum video_endpoint_id ep,
+-			struct video_caps *caps)
++static int alif_cam_get_caps(const struct device *dev, struct video_caps *caps)
+ {
+ 	const struct video_cam_config *config = dev->config;
+ 	int err = -ENODEV;
+ 
+-	if (ep != VIDEO_EP_OUT && ep != VIDEO_EP_ALL) {
+-		LOG_ERR("Invalid end-point, ep = %d", ep);
++	if (caps->type != VIDEO_BUF_TYPE_OUTPUT) {
++		LOG_ERR("Invalid type, type = %d", caps->type);
+ 		return -EINVAL;
+ 	}
+ 
+-	err = video_get_caps(config->endpoint_dev, ep, caps);
++	err = video_get_caps(config->endpoint_dev, caps);
+ 	caps->min_vbuf_count = CPI_MIN_VBUF;
+ 
+ 	return err;
+ }
+ 
+ #ifdef CONFIG_POLL
+-static int alif_cam_set_signal(const struct device *dev, enum video_endpoint_id ep,
+-			  struct k_poll_signal *signal)
++static int alif_cam_set_signal(const struct device *dev, struct k_poll_signal *signal)
+ {
+ 	struct video_cam_data *data = dev->data;
+ 
+@@ -810,8 +787,6 @@
+ 	.flush = alif_cam_flush,
+ 	.enqueue = alif_cam_enqueue,
+ 	.dequeue = alif_cam_dequeue,
+-	.set_ctrl = alif_cam_set_ctrl,
+-	.get_ctrl = alif_cam_get_ctrl,
+ 	.get_caps = alif_cam_get_caps,
+ #ifdef CONFIG_POLL
+ 	.set_signal = alif_cam_set_signal,
+@@ -994,7 +969,7 @@
+ 		/* XVCLK = SYST_ACLK (400 MHz) / 20 = 20 MHz */
+ 		ret = clock_control_set_rate(config->clk_dev, config->pixclk,
+ 					      (clock_control_subsys_rate_t)CPI_PIXEL_CLOCK);
+-		if (ret) {
++		if (ret && ret != -ENOSYS) {
+ 			LOG_ERR("Failed to set XVCLK rate! ret - %d", ret);
+ 			clock_control_off(config->clk_dev, config->pixclk);
+ 			return ret;
+@@ -1037,7 +1012,7 @@
+ 	k_work_queue_start(&data->cb_workq, alif_isr_cb_workq,
+ 			   K_KERNEL_STACK_SIZEOF(alif_isr_cb_workq),
+ 			   K_PRIO_COOP(WORKQ_PRIORITY), NULL);
+-	k_thread_name_set(&data->cb_workq.thread, "alif_cam_work_helper");
++	k_thread_name_set(k_work_queue_thread_get(&data->cb_workq), "alif_cam_work_helper");
+ 
+ 	/* Setup interrupts. */
+ 	config->irq_config_func(dev);
+@@ -1202,7 +1177,7 @@
+ 		/* XVCLK = SYST_ACLK (400 MHz) / 20 = 20 MHz */
+ 		ret = clock_control_set_rate(config->clk_dev, config->pixclk,
+ 					      (clock_control_subsys_rate_t)CPI_PIXEL_CLOCK);
+-		if (ret) {
++		if (ret && ret != -ENOSYS) {
+ 			LOG_ERR("Failed to set XVCLK rate! ret - %d", ret);
+ 			clock_control_off(config->clk_dev, config->pixclk);
+ 			return ret;
+@@ -1315,6 +1290,7 @@
+ 	DEVICE_DT_INST_DEFINE(i, &alif_video_cam_init, PM_DEVICE_DT_INST_GET(i),                   \
+ 			      &data_##i, &config_##i,                                              \
+ 			      POST_KERNEL, CONFIG_VIDEO_ALIF_CAM_INIT_PRIORITY, &cam_driver_api);  \
++	VIDEO_DEVICE_DEFINE(cam_##i, DEVICE_DT_INST_GET(i), DEVICE_DT_GET(REMOTE_DEVICE(i, 0)));  \
+                                                                                                    \
+ 	static void cam_config_func_##i(const struct device *dev)                                  \
+ 	{                                                                                          \

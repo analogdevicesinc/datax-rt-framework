@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: child-blocklist
+type: node
+description: Inherits everything except gain from base.
+build:
+  class-name: ChildBlocklistNode
+  header: child_blocklist_node.hpp
+include:
+  - path: base_node.yaml
+    block_list: [gain]

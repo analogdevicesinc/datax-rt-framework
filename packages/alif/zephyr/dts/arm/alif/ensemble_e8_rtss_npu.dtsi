@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) 2026 Analog Devices, Inc.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/*
+ * The Ethos-U55 of an Ensemble E8 RTSS core, at the same local address on the HE (128 MACs) and
+ * the HP (256 MACs). Not in the upstream devicetree; address and interrupt from Alif's Zephyr
+ * fork. The driver needs no clock or power setup.
+ */
+
+&soc {
+	npu: npu@400e1000 {
+		compatible = "arm,ethos-u";
+		reg = <0x400e1000 0x1000>;
+		interrupts = <55 0>;
+		secure-enable;
+		privilege-enable;
+		status = "okay";
+	};
+};

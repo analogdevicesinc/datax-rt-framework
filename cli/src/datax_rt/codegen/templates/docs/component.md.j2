@@ -1,0 +1,98 @@
+# `{{ comp_id }}`
+
+{% if component.description %}
+{{ component.description.strip() }}
+
+{% endif %}
+This page documents the static contract and integration metadata for the
+`{{ comp_id }}` component.
+{% if descriptor_reference %}
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference]({{ descriptor_reference }}).
+{% endif %}
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `{{ comp_id }}` |
+| Role | `{{ component.role.value }}` |
+| Descriptor type | `{{ component.type }}` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | {% if component.dataflow and component.dataflow.input %}{% for t in component.dataflow.input %}`{{ t }}`{{ ", " if not loop.last }}{% endfor %}{% else %}—{% endif %} |
+| Output | {% if component.dataflow and component.dataflow.output %}{% for t in component.dataflow.output %}`{{ t }}`{{ ", " if not loop.last }}{% endfor %}{% else %}—{% endif %} |
+
+{% if component.parameters and component.parameters.definitions %}
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+{% for param in component.parameters.definitions %}
+| `{{ param.id }}` | `{{ param.type }}` | {{ format_default(param) }} | {{ (param.description or "—").strip().replace("\n", " ") }} | {{ format_constraints(param) }} |
+{% endfor %}
+
+{% endif %}
+{% if component.parameters and component.parameters.groups %}
+## Parameter Groups
+
+| Group | Parameters | Description |
+| ----- | ---------- | ----------- |
+{% for group in component.parameters.groups %}
+| `{{ group.id }}` | {% for param_name in group.params %}`{{ param_name }}`{{ ", " if not loop.last }}{% endfor %} | {{ (group.description or "—").strip().replace("\n", " ") }} |
+{% endfor %}
+
+{% endif %}
+{% if component.parameters and component.parameters.mutual_exclusion %}
+## Mutual Exclusion
+
+| Exclusive Groups |
+| ---------------- |
+{% for entry in component.parameters.mutual_exclusion %}
+| {% for group_id in entry %}`{{ group_id }}`{{ ", " if not loop.last }}{% endfor %} |
+{% endfor %}
+
+{% endif %}
+{% if component.template %}
+## Template Binding
+
+{% if component.template.aliases %}
+| Alias | Argument | Value |
+| ----- | -------- | ----- |
+{% for alias_id, bindings in component.template.aliases.items() %}
+{% for arg in component.template.arguments %}
+| `{{ alias_id }}` | `{{ arg }}` | `{{ bindings[arg] }}` |
+{% endfor %}
+{% endfor %}
+
+{% else %}
+| Argument |
+| -------- |
+{% for arg in component.template.arguments %}
+| `{{ arg }}` |
+{% endfor %}
+
+{% endif %}
+{% endif %}
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `{{ component.build.class_name or "—" }}` |
+| Header | `{{ component.build.header or "—" }}` |
+| CMake module | `{{ component.build.cmake_module or "—" }}` |
+
+{% if component.build.zephyr and (component.build.zephyr.kconfig or component.build.zephyr.conf or component.build.zephyr.overlay) %}
+### Zephyr Integration
+
+| Artifact | Values |
+| -------- | ------ |
+| Kconfig | {% if component.build.zephyr.kconfig %}{% for entry in component.build.zephyr.kconfig %}`{{ entry }}`{{ ", " if not loop.last }}{% endfor %}{% else %}—{% endif %} |
+| Conf | {% if component.build.zephyr.conf %}{% for entry in component.build.zephyr.conf %}`{{ entry }}`{{ ", " if not loop.last }}{% endfor %}{% else %}—{% endif %} |
+| Overlay | {% if component.build.zephyr.overlay %}{% for entry in component.build.zephyr.overlay %}`{{ entry }}`{{ ", " if not loop.last }}{% endfor %}{% else %}—{% endif %} |
+
+{% endif %}

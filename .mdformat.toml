@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# mdformat configuration. See https://mdformat.readthedocs.io/en/stable/users/configuration_file.html
+number = true
+wrap = "keep"
+end_of_line = "lf"

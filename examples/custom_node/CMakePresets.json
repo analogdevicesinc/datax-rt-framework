@@ -1,0 +1,47 @@
+{
+    "version": 10,
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "custom-node",
+            "displayName": "Custom Node Tutorial",
+            "inherits": "base",
+            "cacheVariables": {
+                "DXRT_PLATFORM": "posix",
+                "DXRT_TARGET": "host",
+                "DXRT_EXAMPLE": "custom_node",
+                "DXRT_WERROR": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "custom-node",
+            "configurePreset": "custom-node"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "custom-node",
+            "configurePreset": "custom-node",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "custom-node",
+            "steps": [
+                { "type": "configure", "name": "custom-node" },
+                { "type": "build", "name": "custom-node" },
+                { "type": "test", "name": "custom-node" }
+            ]
+        }
+    ]
+}

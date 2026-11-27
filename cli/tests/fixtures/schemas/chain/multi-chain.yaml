@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: multi-chain-app
+platform: noos
+targets:
+  - id: core0
+    role: parent
+    target: test_board/test_soc/mcu
+  - id: core1
+    role: child
+    target: test_board/test_soc/dsp
+chains:
+  - id: rx-chain
+    target: core0
+    nodes:
+      - id: adc
+      - id: filter
+  - id: tx-chain
+    target: core1
+    nodes:
+      - id: sine
+      - id: dac

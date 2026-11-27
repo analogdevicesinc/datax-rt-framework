@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+- id: mode
+  type: string
+  default: auto
+  validation:
+    one-of: [auto, manual, off]
+- id: label
+  type: string
+  validation:
+    not-empty: true
+- id: name
+  type: string
+  default: node-a
+  validation:
+    regex: "^[a-z][a-z0-9-]*$"
+- id: short-tag
+  type: string
+  validation:
+    min-length: 2
+- id: long-tag
+  type: string
+  validation:
+    max-length: 32
+- id: unique-name
+  type: string
+  validation:
+    ne: reserved

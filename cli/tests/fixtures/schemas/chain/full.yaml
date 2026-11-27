@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: test-dsp-app
+platform: zephyr
+description: "Simple DSP signal chain."
+targets:
+  - id: dsp
+    role: parent
+    target: test_board/test_soc/dsp
+  - id: mcu
+    role: child
+    target: test_board/test_soc/mcu
+chains:
+  - id: main-chain
+    target: dsp
+    parameters:
+      sample-rate: 48000.0
+    nodes:
+      - id: adc-in
+        parameters:
+          channels: 2
+      - id: gain
+        parameters:
+          gain-db: 6.0
+      - id: dac-out
+        target: mcu

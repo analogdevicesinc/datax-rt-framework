@@ -1,0 +1,46 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "configurePresets": [
+        {
+            "name": "log-none",
+            "hidden": true,
+            "description": "Disable all logging (DXRT_LOG_LEVEL=0)",
+            "cacheVariables": {
+                "DXRT_LOG_LEVEL": "0"
+            }
+        },
+        {
+            "name": "log-err",
+            "hidden": true,
+            "description": "Log errors only (DXRT_LOG_LEVEL=1)",
+            "cacheVariables": {
+                "DXRT_LOG_LEVEL": "1"
+            }
+        },
+        {
+            "name": "log-warn",
+            "hidden": true,
+            "description": "Log errors and warnings (DXRT_LOG_LEVEL=2)",
+            "cacheVariables": {
+                "DXRT_LOG_LEVEL": "2"
+            }
+        },
+        {
+            "name": "log-info",
+            "hidden": true,
+            "description": "Log errors, warnings, and info (DXRT_LOG_LEVEL=3, default)",
+            "cacheVariables": {
+                "DXRT_LOG_LEVEL": "3"
+            }
+        },
+        {
+            "name": "log-debug",
+            "hidden": true,
+            "description": "Log all messages including debug (DXRT_LOG_LEVEL=4)",
+            "cacheVariables": {
+                "DXRT_LOG_LEVEL": "4"
+            }
+        }
+    ]
+}

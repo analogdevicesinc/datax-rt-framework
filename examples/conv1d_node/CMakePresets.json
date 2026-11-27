@@ -1,0 +1,107 @@
+{
+    "version": 10,
+    "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
+    "include": [
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/base.json",
+        "$penv{DATAX_RT_FRAMEWORK_ROOT}/cmake/presets/logging.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "host-conv1d-node",
+            "displayName": "Host: conv1d_node",
+            "description": "Build conv1d_node for the host toolchain",
+            "inherits": [
+                "base",
+                "log-debug"
+            ],
+            "cacheVariables": {
+                "DXRT_EXAMPLE": "conv1d_node",
+                "DXRT_TARGET": "host",
+                "DXRT_PLATFORM": "posix"
+            }
+        },
+        {
+            "name": "he-conv1d-node",
+            "displayName": "Alif E8 RTSS-HE: conv1d_node",
+            "description": "Build conv1d_node for the Alif Ensemble E8 DevKit HE core (Cortex-M55)",
+            "inherits": [
+                "base",
+                "log-info"
+            ],
+            "cacheVariables": {
+                "DXRT_EXAMPLE": "conv1d_node",
+                "DXRT_TARGET": "ensemble_e8_dk/ae822fa0e5597ls0/rtss_he",
+                "DXRT_PLATFORM": "zephyr"
+            }
+        },
+        {
+            "name": "an547-conv1d-node",
+            "displayName": "QEMU an547: conv1d_node",
+            "description": "Build conv1d_node for QEMU's Corstone-300 AN547 (Cortex-M55 with Helium), the E8 HE core's stand-in",
+            "inherits": "he-conv1d-node",
+            "cacheVariables": {
+                "BOARD": "mps3/corstone300/an547"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-conv1d-node",
+            "displayName": "Host: conv1d_node",
+            "configurePreset": "host-conv1d-node",
+            "jobs": 0
+        },
+        {
+            "name": "he-conv1d-node",
+            "displayName": "Alif E8 RTSS-HE: conv1d_node",
+            "configurePreset": "he-conv1d-node",
+            "jobs": 0
+        },
+        {
+            "name": "an547-conv1d-node",
+            "displayName": "QEMU an547: conv1d_node",
+            "configurePreset": "an547-conv1d-node",
+            "jobs": 0
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "host-conv1d-node",
+            "displayName": "Host: conv1d_node golden check",
+            "configurePreset": "host-conv1d-node",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "host-conv1d-node",
+            "displayName": "Host: conv1d_node",
+            "steps": [
+                { "type": "configure", "name": "host-conv1d-node" },
+                { "type": "build", "name": "host-conv1d-node" },
+                { "type": "test", "name": "host-conv1d-node" }
+            ]
+        },
+        {
+            "name": "he-conv1d-node",
+            "displayName": "Alif E8 RTSS-HE: conv1d_node",
+            "steps": [
+                { "type": "configure", "name": "he-conv1d-node" },
+                { "type": "build", "name": "he-conv1d-node" }
+            ]
+        },
+        {
+            "name": "an547-conv1d-node",
+            "displayName": "QEMU an547: conv1d_node",
+            "steps": [
+                { "type": "configure", "name": "an547-conv1d-node" },
+                { "type": "build", "name": "an547-conv1d-node" }
+            ]
+        }
+    ]
+}

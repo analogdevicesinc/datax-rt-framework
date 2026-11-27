@@ -1,0 +1,58 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+name: host_posix
+platform: posix
+description: |-
+  In-process multi-host chain switching on a POSIX host. A controller and two
+  workers run as threads sharing an in-process link.
+
+settings:
+  log-level: 3
+
+targets:
+  - id: controller
+    role: parent
+    target: host
+  - id: worker1
+    role: child
+    target: host
+  - id: worker2
+    role: child
+    target: host
+
+links:
+  - between: [controller, worker1]
+    use: in-process
+  - between: [controller, worker2]
+    use: in-process
+
+chains:
+  - id: chain1
+    parameters:
+      scale-linear: 1.1
+    nodes:
+      - id: counter-uint32
+        target: controller
+      - id: gain
+        target: worker1
+        parameters:
+          scale-linear: 2
+      - id: gain
+        target: worker1
+      - id: gain
+        target: controller
+      - id: gain
+        target: worker2
+
+  - id: chain2
+    nodes:
+      - id: counter-uint32
+        target: controller
+      - id: gain
+        target: worker1
+        parameters:
+          scale-linear: 3
+      - id: gain
+        target: worker2

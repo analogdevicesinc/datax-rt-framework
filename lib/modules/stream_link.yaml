@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: stream
+type: link
+description: Framed, credit-based message link over a byte stream.
+link:
+  reach: off-chip
+  ports: [io]
+parameters:
+  definitions:
+    - id: handshake-timeout-ms
+      type: uint
+      default: 60000
+    - id: flow-window
+      type: uint
+      default: 2
+    - id: drain-duration-ms
+      type: uint
+      default: 200
+build:
+  class-name: StreamLink
+  header: modules/stream_link.hpp
+  cmake-module: stream_transport

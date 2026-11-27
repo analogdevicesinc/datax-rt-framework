@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: vad-control
+type: node
+description: >
+  Gates a keyword spotter on micronet-vad's results. A window is speech when the model doesn't
+  hear _silence_ and its peak is above floor-dbfs. After onset-frames speech windows it taps the
+  microphone node into the tap segment's KWS node and lights the DevKit's listening LED; after
+  hangover-frames silent windows it clears the tap. Takes the PipelineManager, the chain and the
+  node to tap in its constructor, so the application registers it with a NodeFactory lambda after
+  creating the manager, as e8_mic_vad_kws does.
+
+parameters:
+  definitions:
+    - id: onset-frames
+      type: uint
+      default: 2
+      description: Consecutive speech windows before tapping KWS in
+    - id: hangover-frames
+      type: uint
+      default: 10
+      description: Consecutive silent windows before clearing the tap
+    - id: floor-dbfs
+      type: int
+      default: -55
+      description: >
+        The peak, in dBFS, a window needs to count as speech. The node logs the peak range every
+        16 windows, for tuning.
+
+dataflow:
+  input: [int8_t]
+
+build:
+  class-name: VadControlNode
+  header: alif/modules/zephyr/vad_control_node.hpp
+  cmake-module: alif::vad_control

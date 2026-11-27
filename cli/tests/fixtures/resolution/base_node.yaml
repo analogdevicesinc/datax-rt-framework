@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Analog Devices, Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
+version: "1.0"
+id: base
+type: node
+description: Base component with sample-rate and gain parameters.
+build:
+  class-name: BaseNode
+  header: base_node.hpp
+parameters:
+  definitions:
+    - id: sample-rate
+      type: float
+      default: 8000.0
+    - id: gain
+      type: float
+      default: 1.0
