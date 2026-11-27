@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Add a SoC target to the framework tree or to a package: write soc.yaml, add board files and a flash hook, and configure a build for it." name="description" />
+
+    <title>Add a Target &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/example-legend.css?v=56b4ee52" />
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Verify a SoC Target" href="verify-a-target.html" />
+    <link rel="prev" title="Targets" href="index.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Add a Target</a><ul>
+<li><a class="reference internal" href="#choose-where-the-target-lives">Choose Where the Target Lives</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#files-this-guide-creates">Files This Guide Creates</a></li>
+<li><a class="reference internal" href="#steps">Steps</a></li>
+<li><a class="reference internal" href="#verify">Verify</a></li>
+<li><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../../reference/workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../../reference/cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../../reference/runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="../../reference/target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="../../reference/package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../../reference/contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Targets</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="add-a-target">
+<span id="package-add-target"></span><span id="framework-add-target"></span><h1>Add a Target<a class="headerlink" href="#add-a-target" title="Link to this heading"></a></h1>
+<p>This guide is for framework contributors who add hardware under
+<code class="file docutils literal notranslate"><span class="pre">lib/target/</span></code>, and for package developers who add hardware to an
+existing <a class="reference internal" href="../../reference/glossary.html#term-package"><span class="xref std std-term">package</span></a>. At the end, <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET=acme_evk/acme100/m0</span></code>
+configures a build. For a package target, the framework selects the package
+for it. Steps that differ between the routes use the tabs “Framework
+target”, “Package target” and “Standalone folder”.</p>
+<p>The steps use the <a class="reference internal" href="../../reference/glossary.html#term-SoC"><span class="xref std std-term">SoC</span></a> <code class="docutils literal notranslate"><span class="pre">acme100</span></code> of the <a class="reference internal" href="../../reference/glossary.html#term-family"><span class="xref std std-term">family</span></a> <code class="docutils literal notranslate"><span class="pre">acme</span></code> on
+the <a class="reference internal" href="../../reference/glossary.html#term-board"><span class="xref std std-term">board</span></a> <code class="docutils literal notranslate"><span class="pre">acme_evk</span></code>, with the <a class="reference internal" href="../../reference/glossary.html#term-subsystem"><span class="xref std std-term">subsystem</span></a> <code class="docutils literal notranslate"><span class="pre">m0</span></code>. A package
+target uses the package <code class="docutils literal notranslate"><span class="pre">acme</span></code>. Steps marked “(Zephyr)” apply only when the
+target builds with Zephyr.</p>
+<p>For the target model and the choice between framework and package targets,
+see <a class="reference internal" href="../../explanation/targets.html#about-targets"><span class="std std-ref">About Targets</span></a>. For descriptor lookup and build selection, see
+<a class="reference internal" href="../../explanation/target-resolution.html#target-resolution"><span class="std std-ref">Target Resolution</span></a>.</p>
+<section id="choose-where-the-target-lives">
+<h2>Choose Where the Target Lives<a class="headerlink" href="#choose-where-the-target-lives" title="Link to this heading"></a></h2>
+<p>The “Package target” tab covers both a package in
+<code class="file docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code> and an external package on
+<span class="target" id="index-0"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a>; the steps that differ say so. Which tool
+reads which variable is in <a class="reference internal" href="../../reference/package-descriptors/package-discovery.html#package-discovery-readers"><span class="std std-ref">Which Tool Reads Which Variable</span></a>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Place</p></th>
+<th class="head"><p>What it needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>In the framework tree</p></td>
+<td><p>Use <code class="file docutils literal notranslate"><span class="pre">lib/target/&lt;vendor&gt;/&lt;soc&gt;/</span></code>, for example
+<code class="file docutils literal notranslate"><span class="pre">lib/target/maxim/max78000/</span></code>. No variable is needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>In a package inside the framework</p></td>
+<td><p>Use <code class="file docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages/&lt;pkg&gt;/targets/&lt;family&gt;/&lt;soc&gt;/</span></code>. A
+package with only <code class="file docutils literal notranslate"><span class="pre">targets/</span></code> is valid and needs no manifest.
+The build selects the package because it provides the target. No
+variable is needed.</p></td>
+</tr>
+<tr class="row-even"><td><p>In an external package</p></td>
+<td><p>Use <code class="file docutils literal notranslate"><span class="pre">&lt;pkg&gt;/targets/...</span></code>. Set
+<span class="target" id="index-1"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a> to the package root, not its parent,
+and <span class="target" id="index-2"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DXRT_EXTRA_TARGETS"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span></code></a> to <code class="file docutils literal notranslate"><span class="pre">&lt;pkg&gt;/targets</span></code> for the
+Codegen CLI.</p></td>
+</tr>
+<tr class="row-odd"><td><p>In a standalone folder</p></td>
+<td><p>Put <code class="file docutils literal notranslate"><span class="pre">&lt;dir&gt;/&lt;family&gt;/&lt;soc&gt;/soc.yaml</span></code> or
+<code class="file docutils literal notranslate"><span class="pre">&lt;dir&gt;/&lt;soc&gt;/soc.yaml</span></code> in a folder, and add
+<code class="file docutils literal notranslate"><span class="pre">&lt;dir&gt;/dxrt-package.yaml</span></code> with a <code class="docutils literal notranslate"><span class="pre">layout</span></code> block that holds
+<code class="docutils literal notranslate"><span class="pre">targets:</span> <span class="pre">.</span></code>. Set <span class="target" id="index-3"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a> and
+<span class="target" id="index-4"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DXRT_EXTRA_TARGETS"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span></code></a> to <code class="file docutils literal notranslate"><span class="pre">&lt;dir&gt;</span></code>. The package id
+defaults to the directory name.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="target" id="index-5"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DXRT_EXTRA_TARGETS"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span></code></a> alone serves only the Codegen CLI: the build
+ignores it and warns <code class="docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span> <span class="pre">(...)</span> <span class="pre">is</span> <span class="pre">no</span> <span class="pre">longer</span> <span class="pre">read</span></code>, and
+configure then fails with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">soc</span> <span class="pre">directory</span> <span class="pre">named</span> <span class="pre">...</span></code>. Also,
+<code class="docutils literal notranslate"><span class="pre">chain</span> <span class="pre">validate</span></code> prints OK when it does not find the target; it only skips
+the check, so it does not prove discovery.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A framework checkout you can build, with <span class="target" id="index-6"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DATAX_RT_FRAMEWORK_ROOT"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_FRAMEWORK_ROOT</span></code></a>
+pointing to it; see <a class="reference internal" href="../framework-development.html#framework-development"><span class="std std-ref">Set Up and Build a Framework Checkout</span></a>.</p></li>
+<li><p>A <a class="reference internal" href="../../reference/glossary.html#term-toolchain-variant"><span class="xref std std-term">toolchain variant</span></a> for the SoC: <code class="docutils literal notranslate"><span class="pre">zephyr</span></code> for a Zephyr board, or a
+variant in <code class="file docutils literal notranslate"><span class="pre">cmake/toolchains/</span></code> that ships a <code class="file docutils literal notranslate"><span class="pre">toolchain.cmake</span></code>
+(framework route); see <a class="reference internal" href="../../reference/target-descriptors/toolchains.html#toolchains-variants"><span class="std std-ref">Toolchain Variants</span></a>. The variant must already
+exist; a package cannot add one.</p></li>
+<li><p>(Package route) An existing package; see <a class="reference internal" href="../packages-and-modules/create-a-package.html#package-create"><span class="std std-ref">Create a Package</span></a> and
+<a class="reference internal" href="../../reference/package-descriptors/package-layout.html#package-layout"><span class="std std-ref">Package Layout</span></a>.</p></li>
+<li><p>(Zephyr) A board that Zephyr already knows, and a Zephyr environment such as
+an activated workspace. The framework adds no Zephyr board root.</p></li>
+<li><p>An application to configure. Its <code class="file docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">find_package(DataxRtFramework</span> <span class="pre">0.4</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> before
+<code class="docutils literal notranslate"><span class="pre">project()</span></code>. A Zephyr application also needs a <code class="file docutils literal notranslate"><span class="pre">prj.conf</span></code>.</p></li>
+</ul>
+</section>
+<section id="files-this-guide-creates">
+<h2>Files This Guide Creates<a class="headerlink" href="#files-this-guide-creates" title="Link to this heading"></a></h2>
+<div class="tab-set docutils"><input checked="checked" id="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-0" name="tab-set-833331039bf68b93ebe241f32c101fcb2d35d6b9" type="radio"></input><label class="tab-label" for="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-0">Framework target</label><div class="tab-content docutils"><div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Files under lib/target/ (optional files marked)</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lib/target/acme/
+├── compatibility.yaml            # optional
+└── acme100/
+    ├── soc.yaml
+    ├── CMakeLists.txt            # optional
+    └── acme_evk/
+        ├── board.yaml
+        ├── CMakeLists.txt        # optional
+        ├── acme_evk_acme100_m0.conf
+        └── acme_evk_acme100_m0.overlay
+</pre></div>
+</div>
+</div>
+</div><input id="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-1" name="tab-set-833331039bf68b93ebe241f32c101fcb2d35d6b9" type="radio"></input><label class="tab-label" for="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-1">Package target</label><div class="tab-content docutils"><div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Files in the package (optional files marked)</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acme/targets/
+└── acme100/
+    ├── soc.yaml
+    ├── compatibility.yaml        # optional
+    ├── CMakeLists.txt            # optional
+    └── acme_evk/
+        ├── board.yaml
+        ├── CMakeLists.txt        # optional
+        ├── acme_evk_acme100_m0.conf
+        └── acme_evk_acme100_m0.overlay
+</pre></div>
+</div>
+</div>
+<p>The tree shows the SoC directly under <code class="file docutils literal notranslate"><span class="pre">targets/</span></code>; step 1 shows
+the other placement.</p>
+</div><input id="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-2" name="tab-set-833331039bf68b93ebe241f32c101fcb2d35d6b9" type="radio"></input><label class="tab-label" for="tab-item-833331039bf68b93ebe241f32c101fcb2d35d6b9-2">Standalone folder</label><div class="tab-content docutils"><div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Files in the folder (optional files marked)</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acme/
+├── dxrt-package.yaml
+├── compatibility.yaml            # optional family rules
+└── acme100/
+    ├── soc.yaml
+    ├── compatibility.yaml        # optional override
+    └── acme_evk/
+        ├── board.yaml
+        ├── acme_evk_acme100_m0.conf
+        └── acme_evk_acme100_m0.overlay
+</pre></div>
+</div>
+</div>
+<p><code class="file docutils literal notranslate"><span class="pre">dxrt-package.yaml</span></code> holds a <code class="docutils literal notranslate"><span class="pre">layout</span></code> block with <code class="docutils literal notranslate"><span class="pre">targets:</span> <span class="pre">.</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">layout</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</pre></div>
+</div>
+</div></div></section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Create the SoC directory. The directory name is the SoC name. The SoC name
+must be unique across the framework and every discovered package, selected
+or not; see <a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html#soc-yaml-soc-directory"><span class="std std-ref">SoC Directory</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>With a duplicate SoC name the build stops with <code class="docutils literal notranslate"><span class="pre">SoC</span> <span class="pre">'acme100'</span> <span class="pre">is</span>
+<span class="pre">provided</span> <span class="pre">by</span> <span class="pre">multiple</span> <span class="pre">directories</span></code>.</p>
+</div>
+<div class="tab-set docutils"><input checked="checked" id="tab-item-872573718f651183543408c5d70c8afbcfed4d60-0" name="tab-set-872573718f651183543408c5d70c8afbcfed4d60" type="radio"></input><label class="tab-label" for="tab-item-872573718f651183543408c5d70c8afbcfed4d60-0">Framework target</label><div class="tab-content docutils"><p>Create <code class="file docutils literal notranslate"><span class="pre">lib/target/acme/acme100/</span></code>. The directory above it,
+<code class="docutils literal notranslate"><span class="pre">acme</span></code>, is the family name.</p>
+</div><input id="tab-item-872573718f651183543408c5d70c8afbcfed4d60-1" name="tab-set-872573718f651183543408c5d70c8afbcfed4d60" type="radio"></input><label class="tab-label" for="tab-item-872573718f651183543408c5d70c8afbcfed4d60-1">Package target</label><div class="tab-content docutils"><p>This tab covers a package in <code class="file docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code> and an
+external package alike. Create the SoC directory under the
+package’s target root, which is <code class="file docutils literal notranslate"><span class="pre">targets/</span></code> by default.</p>
+<ul class="simple">
+<li><p>With a family directory: create <code class="file docutils literal notranslate"><span class="pre">acme/targets/acme/acme100/</span></code>.
+Set the <code class="docutils literal notranslate"><span class="pre">family</span></code> value in <code class="file docutils literal notranslate"><span class="pre">soc.yaml</span></code> to the name of the
+directory above the SoC directory, here <code class="docutils literal notranslate"><span class="pre">acme</span></code>.</p></li>
+<li><p>Directly under <code class="file docutils literal notranslate"><span class="pre">targets/</span></code>: create
+<code class="file docutils literal notranslate"><span class="pre">acme/targets/acme100/</span></code>. No family directory exists, so a
+<code class="file docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> in <code class="file docutils literal notranslate"><span class="pre">targets/</span></code> acts as the family
+file.</p></li>
+</ul>
+<p>A package SoC reads only its own family file; see
+<a class="reference internal" href="../../explanation/compatibility-rules.html#about-targets-compatibility"><span class="std std-ref">Compatibility Rules</span></a>.</p>
+</div><input id="tab-item-872573718f651183543408c5d70c8afbcfed4d60-2" name="tab-set-872573718f651183543408c5d70c8afbcfed4d60" type="radio"></input><label class="tab-label" for="tab-item-872573718f651183543408c5d70c8afbcfed4d60-2">Standalone folder</label><div class="tab-content docutils"><p>Create the SoC directory in the folder, either
+<code class="file docutils literal notranslate"><span class="pre">acme/acme100/</span></code> or <code class="file docutils literal notranslate"><span class="pre">acme/&lt;family&gt;/acme100/</span></code>. When the
+SoC sits directly under the folder, <code class="file docutils literal notranslate"><span class="pre">acme/compatibility.yaml</span></code>
+is the family file. Toolchains must already exist in
+<code class="file docutils literal notranslate"><span class="pre">cmake/toolchains/</span></code>; a folder cannot add one.</p>
+</div></div></li>
+<li><p>Write <code class="file docutils literal notranslate"><span class="pre">soc.yaml</span></code> in the SoC directory. The keys are in
+<a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html#soc-yaml"><span class="std std-ref">SoC YAML Syntax</span></a>. Add <code class="docutils literal notranslate"><span class="pre">links</span></code> only for a target that takes part in
+multi-target chains.</p>
+<p>For Zephyr, use the <code class="docutils literal notranslate"><span class="pre">zephyr</span></code> toolchain entry. <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> does not
+name the board: the build takes <code class="docutils literal notranslate"><span class="pre">BOARD</span></code> from the target, here
+<code class="docutils literal notranslate"><span class="pre">acme_evk/acme100/m0</span></code>; see <a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html#soc-yaml"><span class="std std-ref">SoC YAML Syntax</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">soc.yaml (Zephyr)</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
+<span class="nt">subsystems</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">acme100/m0</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">    </span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">zephyr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyr</span>
+</pre></div>
+</div>
+</div>
+<p>For another platform, name a variant; <code class="docutils literal notranslate"><span class="pre">acme-sdk</span></code> stands for yours.
+For the <code class="docutils literal notranslate"><span class="pre">env</span></code> inputs, see <a class="reference internal" href="../../reference/target-descriptors/toolchains.html#toolchains-inputs"><span class="std std-ref">Toolchain Inputs</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">soc.yaml (other platform)</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
+<span class="nt">subsystems</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">acme100/m0</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">    </span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">bm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-sdk</span>
+</pre></div>
+</div>
+</div>
+<p>If no variant fits, see <a class="reference internal" href="add-a-toolchain-variant.html#add-a-toolchain-variant"><span class="std std-ref">Add a Toolchain Variant</span></a>; for why a variant
+lives in the framework, see <a class="reference internal" href="../../explanation/toolchains.html#about-targets-toolchains"><span class="std std-ref">About Toolchains</span></a>. On the
+package route, pass the toolchain file at configure time, as in
+<a class="reference internal" href="#package-add-target-verify"><span class="std std-ref">Verify</span></a>.</p>
+</li>
+<li><p>Create the board directory <code class="docutils literal notranslate"><span class="pre">acme_evk/</span></code> in the SoC directory. Its name is
+the board segment of the target identifier. Add a <code class="file docutils literal notranslate"><span class="pre">board.yaml</span></code> that
+lists the subsystems of <code class="file docutils literal notranslate"><span class="pre">soc.yaml</span></code> the board supports; see
+<a class="reference internal" href="../../reference/target-descriptors/target-directory.html#target-directory-board-descriptor"><span class="std std-ref">Board Descriptor</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">acme_evk/board.yaml</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">subsystems</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">m0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</div>
+</li>
+<li><p>(Zephyr) Add board files to the board directory. Name them after the
+target with <code class="docutils literal notranslate"><span class="pre">/</span></code> replaced by <code class="docutils literal notranslate"><span class="pre">_</span></code>. Only code generation reads them; the
+CMake build does not. See <a class="reference internal" href="../../reference/target-descriptors/target-directory.html#target-directory-board-files"><span class="std std-ref">Board Files</span></a>. A package
+target that needs Kconfig symbols is covered in
+<a class="reference internal" href="../../reference/target-descriptors/target-directory.html#target-directory-kconfig"><span class="std std-ref">Kconfig</span></a>.</p></li>
+<li><p>Optional: add <code class="file docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> to exclude or restrict modules
+for the SoC or its family; see <a class="reference internal" href="../../reference/target-descriptors/compatibility-yaml.html#compatibility-yaml"><span class="std std-ref">Compatibility YAML Syntax</span></a> and
+<a class="reference internal" href="manage-module-compatibility.html#manage-module-compatibility"><span class="std std-ref">Manage Module Compatibility</span></a>.</p></li>
+<li><p>Optional: define the flash hook <code class="docutils literal notranslate"><span class="pre">dxrt_flash</span></code> in a <code class="file docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>
+in the board directory; the framework adds it after the SoC directory.
+Replace <code class="docutils literal notranslate"><span class="pre">acme-flash</span></code> with your flash tool; the rules are in
+<a class="reference internal" href="../../reference/target-descriptors/target-directory.html#target-directory-cmake"><span class="std std-ref">CMake Contract</span></a> and <a class="reference internal" href="../../reference/target-descriptors/target-directory.html#target-directory-flash-hooks"><span class="std std-ref">Flash Hooks</span></a>.</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">CMakeLists.txt in the board directory (acme100/acme_evk/)</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># zephyr/zephyr.hex is the Zephyr output; other platforms use their</span>
+<span class="c"># own image path.</span>
+<span class="nb">add_custom_target</span><span class="p">(</span><span class="s">flash_acme</span>
+<span class="w">    </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">acme-flash</span><span class="w"> </span><span class="s2">"${CMAKE_BINARY_DIR}/zephyr/zephyr.hex"</span>
+<span class="w">    </span><span class="s">COMMENT</span><span class="w"> </span><span class="s2">"Flashing ${DXRT_TARGET}"</span>
+<span class="w">    </span><span class="s">VERBATIM</span>
+<span class="p">)</span>
+<span class="c"># The posix platform already defines dxrt_flash as a no-op.</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">NOT</span><span class="w"> </span><span class="s">TARGET</span><span class="w"> </span><span class="s">dxrt_flash</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">add_custom_target</span><span class="p">(</span><span class="s">dxrt_flash</span><span class="w"> </span><span class="s">DEPENDS</span><span class="w"> </span><span class="s">flash_acme</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Building <code class="docutils literal notranslate"><span class="pre">dxrt_flash</span></code> or <code class="docutils literal notranslate"><span class="pre">flash_acme</span></code> writes to the connected
+hardware. Build either one only when you intend to flash.</p>
+</div>
+</li>
+<li><p>(Zephyr) Add <code class="file docutils literal notranslate"><span class="pre">test_support.cmake</span></code>:</p>
+<div class="tab-set docutils"><input checked="checked" id="tab-item-a59a93cb6904fa448f9db93fde961e7d93034df4-0" name="tab-set-a59a93cb6904fa448f9db93fde961e7d93034df4" type="radio"></input><label class="tab-label" for="tab-item-a59a93cb6904fa448f9db93fde961e7d93034df4-0">Framework target</label><div class="tab-content docutils"><p>Add <code class="file docutils literal notranslate"><span class="pre">lib/target/acme/acme100/test_support.cmake</span></code> next to
+<code class="file docutils literal notranslate"><span class="pre">soc.yaml</span></code>; see <a class="reference internal" href="../../reference/testing.html#testing-target-support"><span class="std std-ref">Target-Specific Test Support</span></a>.
+A framework pull request needs a test that demonstrates the target.</p>
+</div><input id="tab-item-a59a93cb6904fa448f9db93fde961e7d93034df4-1" name="tab-set-a59a93cb6904fa448f9db93fde961e7d93034df4" type="radio"></input><label class="tab-label" for="tab-item-a59a93cb6904fa448f9db93fde961e7d93034df4-1">Package target</label><div class="tab-content docutils"><p>Optional: add <code class="file docutils literal notranslate"><span class="pre">acme/targets/acme100/test_support.cmake</span></code> to run
+the framework tests on the target; see
+<a class="reference internal" href="../packages-and-modules/test-a-package.html#package-test"><span class="std std-ref">Test a Package</span></a>.</p>
+</div></div></li>
+<li><p>Make the target discoverable:</p>
+<div class="tab-set docutils"><input checked="checked" id="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-0" name="tab-set-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f" type="radio"></input><label class="tab-label" for="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-0">Framework target</label><div class="tab-content docutils"><p>Nothing to add. The build and the Codegen CLI read <code class="file docutils literal notranslate"><span class="pre">lib/target/</span></code>
+directly.</p>
+</div><input id="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-1" name="tab-set-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f" type="radio"></input><label class="tab-label" for="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-1">Package target</label><div class="tab-content docutils"><p>For a package in <code class="file docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code>, nothing is needed.
+For an external package, add its root to
+<span class="target" id="index-7"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a> and its <code class="file docutils literal notranslate"><span class="pre">targets/</span></code> directory
+to <span class="target" id="index-8"></span><a class="reference internal" href="../../reference/environment-variables.html#envvar-DXRT_EXTRA_TARGETS"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span></code></a>; see
+<a class="reference internal" href="../../reference/package-descriptors/package-discovery.html#package-discovery-readers"><span class="std std-ref">Which Tool Reads Which Variable</span></a>:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DATAX_RT_PACKAGE_PATH</span><span class="o">=</span>/path/to/acme
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DXRT_EXTRA_TARGETS</span><span class="o">=</span>/path/to/acme/targets
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></div><input id="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-2" name="tab-set-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f" type="radio"></input><label class="tab-label" for="tab-item-8f4ce05f80bbfeff9ed0cbf5c1bf4c6843a1d53f-2">Standalone folder</label><div class="tab-content docutils"><p>Set both variables, as in the table at the top:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DATAX_RT_PACKAGE_PATH</span><span class="o">=</span>/path/to/acme
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DXRT_EXTRA_TARGETS</span><span class="o">=</span>/path/to/acme
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></div></div></li>
+</ol>
+</section>
+<section id="verify">
+<span id="package-add-target-verify"></span><h2>Verify<a class="headerlink" href="#verify" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Configure the application for the target:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>path/to/app<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-DDXRT_TARGET<span class="o">=</span>acme_evk/acme100/m0<span class="w"> </span>-DDXRT_PLATFORM<span class="o">=</span>zephyr
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>For another platform, set <code class="docutils literal notranslate"><span class="pre">DXRT_PLATFORM</span></code> to its name. On the package
+route with a placeholder variant such as <code class="docutils literal notranslate"><span class="pre">acme-sdk</span></code>, also pass
+<code class="docutils literal notranslate"><span class="pre">-DCMAKE_TOOLCHAIN_FILE=/path/to/acme-sdk.cmake</span></code>.</p>
+<p>The configure ends with <code class="docutils literal notranslate"><span class="pre">Configuring</span> <span class="pre">done</span></code> and <code class="docutils literal notranslate"><span class="pre">Generating</span> <span class="pre">done</span></code>, and
+the log shows <code class="docutils literal notranslate"><span class="pre">[DXRT]</span> <span class="pre">Target:</span>&#160; <span class="pre">acme_evk/acme100/m0</span></code>. For full checks
+and failures, see <a class="reference internal" href="verify-a-target.html#verify-soc-target"><span class="std std-ref">Verify a SoC Target</span></a>.</p>
+</li>
+<li><p>If you added the flash hook, look for your flash target in the list of
+build targets:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>The list contains <code class="docutils literal notranslate"><span class="pre">flash_acme</span></code>. On the <code class="docutils literal notranslate"><span class="pre">posix</span></code> platform the list always
+contains <code class="docutils literal notranslate"><span class="pre">dxrt_flash</span></code>, so look for <code class="docutils literal notranslate"><span class="pre">flash_acme</span></code> there too.</p>
+</li>
+</ol>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="verify-a-target.html#verify-soc-target"><span class="std std-ref">Verify a SoC Target</span></a>: confirm that the target resolves and fix common
+failures.</p></li>
+<li><p><a class="reference internal" href="../../reference/testing.html#testing-target-support"><span class="std std-ref">Target-Specific Test Support</span></a>: the test hooks of a target.</p></li>
+<li><p><a class="reference internal" href="../packages-and-modules/add-an-example-to-a-package.html#package-add-example"><span class="std std-ref">Add an Example to a Package</span></a>: build an example for the target with a
+preset (package target).</p></li>
+<li><p><a class="reference internal" href="../packages-and-modules/test-a-package.html#package-test"><span class="std std-ref">Test a Package</span></a>: tests that run on the target (package target).</p></li>
+<li><p><a class="reference internal" href="../../examples/first-target.html#tutorial-first-target"><span class="std std-ref">Add Your First Target</span></a>: a walkthrough of a target on the host without
+hardware.</p></li>
+<li><p><a class="reference internal" href="../../reference/target-descriptors/index.html#reference-target-descriptors"><span class="std std-ref">Target Descriptors</span></a>: the keys and files of a target.</p></li>
+<li><p><a class="reference internal" href="../../explanation/targets.html#about-targets"><span class="std std-ref">About Targets</span></a>: the target model and the four placements.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Targets</a>
+    <a href="verify-a-target.html" title="Next document (Alt+Shift+RightArrow)" class="next">Verify a SoC Target</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

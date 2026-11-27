@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Run a generated convolution as an external node on the host and compare its output with a stored PyTorch reference." name="description" />
+
+    <title>Conv1D External Node &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="No-OS Acquisition Demo" href="no-os-demo.html" />
+    <link rel="prev" title="Build Your First Custom Node" href="custom-node.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Conv1D External Node</a><ul>
+<li><a class="reference internal" href="#what-you-will-build">What You Will Build</a></li>
+<li><a class="reference internal" href="#before-you-begin">Before You Begin</a></li>
+<li><a class="reference internal" href="#build-and-run-on-the-host">Build and Run on the Host</a></li>
+<li><a class="reference internal" href="#what-you-built">What You Built</a></li>
+<li><a class="reference internal" href="#code-walkthrough">Code Walkthrough</a><ul>
+<li><a class="reference internal" href="#build-configuration-cmakelists-txt">Build Configuration: CMakeLists.txt</a></li>
+<li><a class="reference internal" href="#algorithm-interface-main-cpp">Algorithm Interface: main.cpp</a></li>
+<li><a class="reference internal" href="#pipeline-and-capture-main-cpp">Pipeline and Capture: main.cpp</a></li>
+<li><a class="reference internal" href="#execution-and-result-main-cpp">Execution and Result: main.cpp</a></li>
+<li><a class="reference internal" href="#generated-algorithm-and-reference-files">Generated Algorithm and Reference Files</a></li>
+<li><a class="reference internal" href="#regenerate-the-reference">Regenerate the Reference</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../reference/workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../reference/cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../reference/runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="../reference/target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="../reference/package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../reference/contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Examples and Demos</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="conv1d-external-node">
+<h1>Conv1D External Node<a class="headerlink" href="#conv1d-external-node" title="Link to this heading"></a></h1>
+<section id="what-you-will-build">
+<h2>What You Will Build<a class="headerlink" href="#what-you-will-build" title="Link to this heading"></a></h2>
+<p>This example wraps a generated one-dimensional convolution in an
+<code class="docutils literal notranslate"><span class="pre">ExternalNode&lt;float&gt;</span></code>. A counter supplies a ramp, the generated C algorithm
+produces eight output channels, and a capture node checks one channel against
+a stored PyTorch reference. On the host everything runs in one Linux process.
+The Zephyr presets build it for one Cortex-M55 core: the Alif E8 HE core, or
+QEMU’s AN547, which runs it. Follow the host path first; a successful run
+prints <code class="docutils literal notranslate"><span class="pre">PASS</span></code> after comparing 256 samples in channel 7.</p>
+<pre  class="mermaid">
+        flowchart LR
+    ramp(&quot;Counter: ramp&quot;) --&gt; conv(&quot;ExternalNode: Conv1D&quot;)
+    conv --&gt; capture(&quot;Capture channel 7&quot;)
+    capture --&gt; check(&quot;Compare with reference&quot;)
+    classDef local fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px
+    class ramp,conv,capture,check local
+    linkStyle default stroke:#64748b,stroke-width:2px
+    </pre><div class="table-wrapper colwidths-given host-color-legend docutils container" id="id1">
+<table class="host-color-legend docutils align-center" id="id1" style="width: 50%">
+<caption><span class="caption-text">Legend</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 75.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Color</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux host</p></td>
+<td><p><span class="host-color-swatch controller-color">■</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="before-you-begin">
+<h2>Before You Begin<a class="headerlink" href="#before-you-begin" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>An activated workspace, as described in <a class="reference external" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a>,
+configured with the Code in Motion target integration.</p></li>
+<li><p>For the Zephyr presets, the Zephyr workspace and SDK of the same integration.</p></li>
+</ul>
+</section>
+<section id="build-and-run-on-the-host">
+<h2>Build and Run on the Host<a class="headerlink" href="#build-and-run-on-the-host" title="Link to this heading"></a></h2>
+<p>Follow the numbered sequence to run the host build and check its numerical
+result:</p>
+<ol class="arabic">
+<li><p><strong>Build and run on the host.</strong></p>
+<p>From any directory in the activated workspace, run:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_WORKSPACE</span><span class="s2">"</span><span class="w"> </span>conv1d_node
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To list all available targets for this example, run:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_WORKSPACE</span><span class="s2">"</span><span class="w"> </span>conv1d_node-help
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></div>
+<p>The application runs the same reference check as CTest and CI’s
+<code class="docutils literal notranslate"><span class="pre">host-conv1d-node</span></code> workflow preset. It fails when the output does not
+match <code class="docutils literal notranslate"><span class="pre">golden.h</span></code>.</p>
+</li>
+<li><p><strong>Check the reference comparison.</strong></p>
+<p>You see:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[INF][ExternalNode] ExternalNode: Descriptor set: CONV1D (id=1, inputs=1, outputs=8, elem_size=4, params=0)
+[INF][chain_seg] create: [C0/LOCAL/S0] LOADED with 3 nodes
+[INF][chain_seg] set_state_logged: [C0/LOCAL/S0] IDLE
+[INF][chain_seg] set_state_logged: [C0/LOCAL/S0] PAUSED
+[INF][chain_seg] set_state_logged: [C0/LOCAL/S0] RUNNING
+PASS: channel 7, 256 samples, worst 1.00 ulps
+</pre></div>
+</div>
+</li>
+</ol>
+<div><div class="collapsible docutils">
+<input class="collapsible_input" id="db41c42e09e68815a08e6a0e58770879b06ca620" name="db41c42e09e68815a08e6a0e58770879b06ca620" type="checkbox"></input><label for="db41c42e09e68815a08e6a0e58770879b06ca620"><p>Advanced: Build and run with CMake directly</p>
+<div class="icon"></div></label><div class="collapsible_content docutils">
+<p>From the example directory:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_ROOT</span><span class="s2">/examples/conv1d_node"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/$DATAX_RT_FRAMEWORK_ROOT/examples/conv1d_node$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/$DATAX_RT_FRAMEWORK_ROOT/examples/conv1d_node$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/$DATAX_RT_FRAMEWORK_ROOT/examples/conv1d_node$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/app
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>The same numerical check is available through <code class="docutils literal notranslate"><span class="pre">ctest</span></code>:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure<span class="w"> </span>--no-tests<span class="o">=</span>error
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>Success requires all 256 samples to be captured and the worst normalized
+error to be at most <code class="docutils literal notranslate"><span class="pre">4.0</span></code>. The application exits with status zero on
+success or prints <code class="docutils literal notranslate"><span class="pre">FAIL</span></code> and exits with status one on failure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The comparison covers only channel 7, not all eight output channels. The
+printed <code class="docutils literal notranslate"><span class="pre">ulps</span></code> value uses the normalization described in the Code
+Walkthrough below; it is not a bit-distance measurement between
+floating-point representations.</p>
+</div>
+</div>
+</div>
+</div></section>
+<section id="what-you-built">
+<h2>What You Built<a class="headerlink" href="#what-you-built" title="Link to this heading"></a></h2>
+<p>You ran a generated convolution as an <code class="docutils literal notranslate"><span class="pre">ExternalNode</span></code> in a host pipeline and
+checked 256 samples of channel 7 against a PyTorch reference. The tutorial is
+complete when the application prints <code class="docutils literal notranslate"><span class="pre">PASS</span></code> and exits with status zero.</p>
+</section>
+<section id="code-walkthrough">
+<h2>Code Walkthrough<a class="headerlink" href="#code-walkthrough" title="Link to this heading"></a></h2>
+<p>This optional walkthrough explains the build, the algorithm interface, and the
+generated files behind the result.</p>
+<section id="build-configuration-cmakelists-txt">
+<h3>Build Configuration: CMakeLists.txt<a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/CMakeLists.txt" target="_blank">CMakeLists.txt</a> provides native defaults before loading the framework:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="p">(</span><span class="s">DXRT_PLATFORM</span><span class="w"> </span><span class="s2">"posix"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Framework platform layer"</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">DXRT_TARGET</span><span class="w"> </span><span class="s2">"host"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Target board/SoC/subsystem"</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">DXRT_LOG_LEVEL</span><span class="w"> </span><span class="s2">"3"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Optional log level (0-4); defaults to 3 (informational)"</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="s">DataxRtFramework</span><span class="w"> </span><span class="s">0.4.0</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">project</span><span class="p">(</span><span class="s">conv1d_node</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="w"> </span><span class="s">C</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The project enables C for the emitted algorithm and C++ for the pipeline.
+The application-owned generated module is registered separately:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">register_module</span><span class="p">(</span>
+<span class="w">    </span><span class="s">NAME</span><span class="w"> </span><span class="s">mosaic_conv1d</span>
+<span class="w">    </span><span class="s">SOURCES</span>
+<span class="w">        </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/mosaic/rtss_he/rtss_he.c</span>
+<span class="w">    </span><span class="s">HEADERS</span>
+<span class="w">        </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/mosaic/rtss_he/rtss_he.h</span>
+<span class="w">    </span><span class="s">MODULE_DEPENDENCIES</span>
+<span class="w">        </span><span class="s">external_node</span>
+<span class="p">)</span>
+
+<span class="c"># Zephyr creates the app target itself</span>
+<span class="nb">if</span><span class="p">(</span><span class="s">DXRT_PLATFORM</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">"zephyr"</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">target_sources</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+<span class="nb">else</span><span class="p">()</span>
+<span class="w">    </span><span class="nb">add_executable</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">enable_testing</span><span class="p">()</span>
+<span class="w">    </span><span class="nb">add_test</span><span class="p">(</span><span class="s">NAME</span><span class="w"> </span><span class="s">conv1d_golden</span><span class="w"> </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">app</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/mosaic/rtss_he</span><span class="p">)</span>
+
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span>
+<span class="w">    </span><span class="s">dxrt::counter</span>
+<span class="w">    </span><span class="s">dxrt::external_node</span>
+<span class="w">    </span><span class="s">dxrt::mosaic_conv1d</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Registration compiles the generated C code as a framework module. The private
+include path lets the application use its generated header. The POSIX build needs no
+Kconfig file; the Zephyr builds use <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code> and <code class="docutils literal notranslate"><span class="pre">boards/</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Configure with <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span> <span class="pre">-DDXRT_LOG_LEVEL=4</span></code> for debug messages.
+The default is <code class="docutils literal notranslate"><span class="pre">3</span></code>. See the <a class="reference external" href="../user-guide/configure-logging.html">logging guide</a> for the available levels.</p>
+</div>
+</section>
+<section id="algorithm-interface-main-cpp">
+<h3>Algorithm Interface: main.cpp<a class="headerlink" href="#algorithm-interface-main-cpp" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/main.cpp" target="_blank">main.cpp</a> defines one local host and three node IDs: <code class="docutils literal notranslate"><span class="pre">NodeRamp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NodeConv</span></code>, and <code class="docutils literal notranslate"><span class="pre">NodeCapture</span></code>. The algorithm descriptor connects the
+generated functions and buffers to <code class="docutils literal notranslate"><span class="pre">ExternalNode</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">AlgorithmDescriptor</span><span class="w"> </span><span class="n">conv_desc</span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">initialize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtss_he_initialize</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtss_he_step</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">terminate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtss_he_terminate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ext_inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conv1d_in</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ext_outputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conv1d_out</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">num_inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONV1D_NUM_INPUTS</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">num_outputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONV1D_NUM_OUTPUTS</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">element_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONV1D_IN_ELEMENT_SIZE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">in_block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONV1D_IN_BLOCK</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">out_block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONV1D_OUT_BLOCK</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">num_params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The generated header supplies the dimensions: one input channel, eight output
+channels, and 256 elements per channel. When adapting this example, keep the
+descriptor consistent with the generated interface, not with guessed sizes.</p>
+</section>
+<section id="pipeline-and-capture-main-cpp">
+<h3>Pipeline and Capture: main.cpp<a class="headerlink" href="#pipeline-and-capture-main-cpp" title="Link to this heading"></a></h3>
+<p>The chain orders the ramp, convolution, and capture nodes on <code class="docutils literal notranslate"><span class="pre">HostLocal</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeRamp</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HostLocal</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">{.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"min_value"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0"</span><span class="p">},</span>
+<span class="w">        </span><span class="p">{.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"max_value"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GOLDEN_RAMP_MAX</span><span class="p">},</span>
+<span class="w">        </span><span class="p">{.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"num_samples"</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XSTR</span><span class="p">(</span><span class="n">CONV1D_IN_BLOCK</span><span class="p">)},</span>
+<span class="w">    </span><span class="p">}},</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeConv</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HostLocal</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}},</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeCapture</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HostLocal</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}},</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>The counter emits 256 floating-point samples from zero to 1024. The <code class="docutils literal notranslate"><span class="pre">XSTR</span></code>
+macro converts the generated block-size constant into a parameter string.
+<code class="docutils literal notranslate"><span class="pre">CaptureNode::configure()</span></code> retains its input buffer; <code class="docutils literal notranslate"><span class="pre">poll()</span></code> checks that
+data and the selected channel exist before copying:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_input</span><span class="o">-&gt;</span><span class="n">elements_per_channel</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">GOLDEN_L_OUT</span>
+<span class="w">    </span><span class="o">?</span><span class="w"> </span><span class="n">m_input</span><span class="o">-&gt;</span><span class="n">elements_per_channel</span><span class="p">()</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">GOLDEN_L_OUT</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_input</span><span class="o">-&gt;</span><span class="n">channel_begin</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">GOLDEN_CHANNEL</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">g_captured</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="n">g_captured_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="n">m_input</span><span class="o">-&gt;</span><span class="n">mark_empty</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>The copy is bounded by the reference length. Marking the buffer empty allows
+upstream nodes to produce another block.</p>
+</section>
+<section id="execution-and-result-main-cpp">
+<h3>Execution and Result: main.cpp<a class="headerlink" href="#execution-and-result-main-cpp" title="Link to this heading"></a></h3>
+<p>The factory binds each ID to its implementation. The manager runs cooperatively,
+without worker threads or a message link:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeFactory</span><span class="p">()</span>
+<span class="w">                   </span><span class="p">.</span><span class="n">add</span><span class="o">&lt;</span><span class="n">CounterNode</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">NodeRamp</span><span class="p">,</span><span class="w"> </span><span class="s">"RAMP"</span><span class="p">)</span>
+<span class="w">                   </span><span class="p">.</span><span class="n">add</span><span class="o">&lt;</span><span class="n">ExternalNode</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">NodeConv</span><span class="p">,</span><span class="w"> </span><span class="s">"CONV1D"</span><span class="p">,</span><span class="w"> </span><span class="n">conv_desc</span><span class="p">)</span>
+<span class="w">                   </span><span class="p">.</span><span class="n">add</span><span class="o">&lt;</span><span class="n">CaptureNode</span><span class="o">&gt;</span><span class="p">(</span><span class="n">NodeCapture</span><span class="p">,</span><span class="w"> </span><span class="s">"CAPTURE"</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">pm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create_pipeline_manager</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span><span class="w"> </span><span class="n">atl</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">factory</span><span class="p">));</span>
+<span class="n">pm</span><span class="o">-&gt;</span><span class="n">set_state</span><span class="p">(</span><span class="n">ChainState</span><span class="o">::</span><span class="n">RUNNING</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pm</span><span class="o">-&gt;</span><span class="n">poll</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Compile-time assertions require the reference length and channel to fit the
+generated output. The comparison normalizes each absolute error by
+<code class="docutils literal notranslate"><span class="pre">max(abs(expected),</span> <span class="pre">1)</span> <span class="pre">*</span> <span class="pre">FLT_EPSILON</span></code> and retains the worst value:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_captured_n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">GOLDEN_L_OUT</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">worst</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">4.0f</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"%s: channel %d, %d samples, worst %.2f ulps</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">pass</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"PASS"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"FAIL"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">GOLDEN_CHANNEL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">GOLDEN_L_OUT</span><span class="p">,</span>
+<span class="w">    </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">worst</span><span class="p">)</span>
+<span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>There is no background run loop to stop; the process exits after this check.</p>
+</section>
+<section id="generated-algorithm-and-reference-files">
+<h3>Generated Algorithm and Reference Files<a class="headerlink" href="#generated-algorithm-and-reference-files" title="Link to this heading"></a></h3>
+<ul>
+<li><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/mosaic/rtss_he/rtss_he.c" target="_blank">Generated C implementation</a>: convolution code, fixed weights and bias,
+input/output storage, and initialize/step/terminate entry points. It was
+emitted with <code class="docutils literal notranslate"><span class="pre">mosaic-opt</span> <span class="pre">--arch=e8</span> <span class="pre">--default</span> <span class="pre">--emit=c</span> <span class="pre">-o</span> <span class="pre">mosaic</span></code> from
+the MLIR of a one-layer PyTorch Conv1D model whose weights are seeded
+like those in <code class="docutils literal notranslate"><span class="pre">gen_golden.py</span></code>.</p></li>
+<li><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/mosaic/rtss_he/rtss_he.h" target="_blank">Generated header</a>: declares that interface and its shape constants. The
+<code class="docutils literal notranslate"><span class="pre">rtss_he</span></code> names are the E8 core the C is generated for, RTSS-HE; this
+example compiles the C implementation for the Linux host and for the M55.</p></li>
+<li><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/mosaic/rtss_he/rtss_he.yaml" target="_blank">Generated YAML</a>: describes the same external-node interface for code
+generation. This hand-written application uses the descriptor above instead;
+its build does not consume the YAML.</p></li>
+<li><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/golden.h" target="_blank">golden.h</a> stores <code class="docutils literal notranslate"><span class="pre">GOLDEN_CHANNEL=7</span></code>, <code class="docutils literal notranslate"><span class="pre">GOLDEN_L_OUT=256</span></code>, the ramp
+maximum, and the expected samples. Do not edit the generated values by hand.</p></li>
+<li><p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/conv1d_node/gen_golden.py" target="_blank">gen_golden.py</a> regenerates that header using PyTorch. Its model setup is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">C_IN</span><span class="p">,</span> <span class="n">C_OUT</span><span class="p">,</span> <span class="n">L_IN</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">PAD</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span>
+<span class="n">GOLDEN_CH</span> <span class="o">=</span> <span class="n">C_OUT</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">RAMP_MAX</span> <span class="o">=</span> <span class="mi">1024</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv1d</span><span class="p">(</span><span class="n">C_IN</span><span class="p">,</span> <span class="n">C_OUT</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">PAD</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The script reproduces the counter’s ramp arithmetic, evaluates channel 7
+without gradients, and writes the result beside itself.</p>
+</li>
+</ul>
+</section>
+<section id="regenerate-the-reference">
+<h3>Regenerate the Reference<a class="headerlink" href="#regenerate-the-reference" title="Link to this heading"></a></h3>
+<p>Regenerating the reference requires an existing Python environment with
+PyTorch. From the example directory, run:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>gen_golden.py
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Regenerate the algorithm and reference from matching model parameters,
+weights, and input arithmetic. Regenerating only the reference for a changed
+model does not update the checked-in C implementation.</p>
+</div>
+<div><div class="collapsible docutils">
+<input class="collapsible_input" id="fb65aedf854c5f06cf0141c7c9d27e6b771b3cb8" name="fb65aedf854c5f06cf0141c7c9d27e6b771b3cb8" type="checkbox"></input><label for="fb65aedf854c5f06cf0141c7c9d27e6b771b3cb8"><p>Advanced: Run on a Cortex-M55</p>
+<div class="icon"></div></label><div class="collapsible_content docutils">
+<p>This path is separate from the host tutorial. <code class="docutils literal notranslate"><span class="pre">he-conv1d-node</span></code> builds for
+the Alif E8 DevKit HE core. <code class="docutils literal notranslate"><span class="pre">an547-conv1d-node</span></code> builds for QEMU’s
+Corstone-300 AN547, one M55 with Helium, and runs there:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_ROOT</span><span class="s2">/examples/conv1d_node"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/$DATAX_RT_FRAMEWORK_ROOT/examples/conv1d_node$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--workflow<span class="w"> </span>--preset<span class="w"> </span>an547-conv1d-node
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/$DATAX_RT_FRAMEWORK_ROOT/examples/conv1d_node$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_ROOT</span><span class="s2">/build/an547-conv1d-node"</span><span class="w"> </span>--target<span class="w"> </span>run
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>QEMU prints the same <code class="docutils literal notranslate"><span class="pre">PASS</span></code> line as the host build and keeps running; quit
+with <code class="docutils literal notranslate"><span class="pre">Ctrl+A</span></code> then <code class="docutils literal notranslate"><span class="pre">X</span></code>. The AN547 preset keeps the E8 HE target and
+overrides only <code class="docutils literal notranslate"><span class="pre">BOARD</span></code>, so DataX warns that the board differs.</p>
+<p>The E8 image logs through SEGGER RTT. It has been built, not run on a board.
+<code class="docutils literal notranslate"><span class="pre">prj.conf</span></code> holds what both boards share; <code class="docutils literal notranslate"><span class="pre">boards/</span></code> holds the E8’s RTT
+console and ITCM load address.</p>
+</div>
+</div>
+</div></section>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="external-package.html">Build Your First External Package</a> is the next tutorial: build and run a
+starter package with CMake.</p></li>
+<li><p><a class="reference external" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a> shows how to wrap your own generated or
+hand-written algorithm.</p></li>
+<li><p><a class="reference external" href="../reference/external-node.html">External Node</a> lists the algorithm contract and its YAML parameters.</p></li>
+<li><p><a class="reference external" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a> explains how the node participates in a chain.</p></li>
+<li><p>Other ways to build: <a class="reference external" href="../reference/workspace/commands.html">Workspace Commands</a> covers the workspace <code class="docutils literal notranslate"><span class="pre">make</span></code>
+commands and how this example’s <code class="docutils literal notranslate"><span class="pre">cim.mk</span></code> joins them; <a class="reference external" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example
+Outside the Framework</a> covers building a copy.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="custom-node.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Build Your First Custom Node</a>
+    <a href="no-os-demo.html" title="Next document (Alt+Shift+RightArrow)" class="next">No-OS Acquisition Demo</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

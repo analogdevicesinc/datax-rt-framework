@@ -1,0 +1,40 @@
+# `bpf`
+
+Band-pass filter node.
+
+This page documents the static contract and integration metadata for the
+`bpf` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `bpf` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `int32_t` |
+| Output | `int32_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `bpf-lower-freq` | `float` | `200.0` | Lower cutoff frequency of the band-pass filter | >= 0.0 |
+| `bpf-upper-freq` | `float` | `4000.0` | Upper cutoff frequency of the band-pass filter | >= 0.0 |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `BPFNode` |
+| Header | `modules/bpf_node.hpp` |
+| CMake module | `bpf` |
+

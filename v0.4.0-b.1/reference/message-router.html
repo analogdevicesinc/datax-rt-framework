@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The routes, reachability, message forwarding, and pipeline-runner integration of ``MessageRouter``." name="description" />
+
+    <title>Message Router &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Threading Model Rules" href="threading-model.html" />
+    <link rel="prev" title="Pipeline Runtime" href="pipeline-runtime.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Message Router</a><ul>
+<li><a class="reference internal" href="#routing-model">Routing Model</a><ul>
+<li><a class="reference internal" href="#network-topology">Network Topology</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#outbound-messages">Outbound Messages</a></li>
+<li><a class="reference internal" href="#inbound-messages">Inbound Messages</a></li>
+<li><a class="reference internal" href="#pipeline-integration">Pipeline Integration</a></li>
+<li><a class="reference internal" href="#implementation">Implementation</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15" checked=""/><div class="collapse"><a class="reference internal" href="runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="runtime.html">Runtime and Pipeline</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="message-router">
+<span id="id1"></span><h1>Message Router<a class="headerlink" href="#message-router" title="Link to this heading"></a></h1>
+<p>This page specifies the routes, topology-derived reachability, message
+forwarding, and pipeline-runner integration for <code class="docutils literal notranslate"><span class="pre">MessageRouter</span></code>, for
+integrators and contributors. For why a
+<a class="reference internal" href="glossary.html#term-host"><span class="xref std std-term">host</span></a> combines links behind a router, see
+<a class="reference internal" href="../explanation/composite.html"><span class="doc">Routing Across Multiple Links</span></a>.</p>
+<section id="routing-model">
+<h2>Routing Model<a class="headerlink" href="#routing-model" title="Link to this heading"></a></h2>
+<p>The router is constructed with the local <code class="docutils literal notranslate"><span class="pre">HostId</span></code> and a set of routes. Each
+<code class="docutils literal notranslate"><span class="pre">LinkRoute</span></code> pairs a child <code class="docutils literal notranslate"><span class="pre">MessageLink</span></code> with the hosts directly
+reachable through it (<code class="docutils literal notranslate"><span class="pre">LinkRoute::peers</span></code>). The router builds a map
+from <code class="docutils literal notranslate"><span class="pre">HostId</span></code> to child link. If a host is registered on more than one route,
+the first route wins.</p>
+<p>A route may have an empty <code class="docutils literal notranslate"><span class="pre">peers</span></code> list. Such a link is a derive link: when
+network topology is supplied, the router discovers reachable hosts not
+explicitly listed on routes.</p>
+<section id="network-topology">
+<h3>Network Topology<a class="headerlink" href="#network-topology" title="Link to this heading"></a></h3>
+<p>Each <code class="docutils literal notranslate"><span class="pre">TopologyEdge</span></code> represents a bidirectional physical connection between
+two hosts:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">TopologyEdge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atl</span><span class="o">::</span><span class="n">Pair</span><span class="o">&lt;</span><span class="n">HostId</span><span class="p">,</span><span class="w"> </span><span class="n">HostId</span><span class="o">&gt;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Given a topology graph, the router uses breadth-first search to derive routes
+for hosts not listed in a route’s <code class="docutils literal notranslate"><span class="pre">peers</span></code>. Leaf hosts can configure a single
+link with no explicit peers; hub hosts can route to non-adjacent hosts through
+the appropriate child link.</p>
+</section>
+</section>
+<section id="outbound-messages">
+<h2>Outbound Messages<a class="headerlink" href="#outbound-messages" title="Link to this heading"></a></h2>
+<p>Every <code class="docutils literal notranslate"><span class="pre">send()</span></code> overload selects a child link using <code class="docutils literal notranslate"><span class="pre">dest_host</span></code>:</p>
+<ul class="simple">
+<li><p>Unicast <code class="docutils literal notranslate"><span class="pre">DataMessage</span></code>, <code class="docutils literal notranslate"><span class="pre">SetParamMessage</span></code>, <code class="docutils literal notranslate"><span class="pre">TapMessage</span></code>, and addressed
+<code class="docutils literal notranslate"><span class="pre">ControlMessage</span></code> instances are delegated to the matching child link.
+Unknown destinations return <code class="docutils literal notranslate"><span class="pre">false</span></code> and log an error.</p></li>
+<li><p>A broadcast control message (<code class="docutils literal notranslate"><span class="pre">dest_host</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>) is delivered locally
+and sent as unicast copies to each direct peer. Relay hosts propagate it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NodeInfoMessage</span></code> has no destination. If a <code class="docutils literal notranslate"><span class="pre">PipelineMessageHandler</span></code> is
+registered locally, the message is delivered to it. Otherwise the router
+forwards it towards the manager host (<code class="docutils literal notranslate"><span class="pre">Pipeline::manager_host</span></code>); without a
+route to the manager, it logs a warning and returns <code class="docutils literal notranslate"><span class="pre">false</span></code>. Worker and
+relay hosts rely on this route for node discovery.</p></li>
+</ul>
+</section>
+<section id="inbound-messages">
+<h2>Inbound Messages<a class="headerlink" href="#inbound-messages" title="Link to this heading"></a></h2>
+<p>The router registers as listener on each child link. <code class="docutils literal notranslate"><span class="pre">poll()</span></code> polls each
+child link in turn and processes each received message:</p>
+<ul class="simple">
+<li><p>A message addressed to the local host is delivered to its
+<code class="docutils literal notranslate"><span class="pre">HostMessageHandler</span></code>.</p></li>
+<li><p>Node info follows the same rule as outbound node info: it goes to the local
+<code class="docutils literal notranslate"><span class="pre">PipelineMessageHandler</span></code> if one is registered, and is otherwise forwarded
+towards the manager host.</p></li>
+<li><p>A message addressed elsewhere is forwarded through the route map to the
+child link that reaches the destination. If there is no route, it is logged
+and dropped.</p></li>
+<li><p>A broadcast control message is delivered locally and forwarded to every
+direct peer except the link on which it arrived, preventing an echo to the
+sender.</p></li>
+</ul>
+</section>
+<section id="pipeline-integration">
+<span id="composite-pipeline-integration"></span><h2>Pipeline Integration<a class="headerlink" href="#pipeline-integration" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> carries topology as a <code class="docutils literal notranslate"><span class="pre">Vector&lt;TopologyEdge&gt;</span></code> alongside its
+chains. The multi-link overloads of <code class="docutils literal notranslate"><span class="pre">create_pipeline_manager</span></code> and
+<code class="docutils literal notranslate"><span class="pre">run_host</span></code> in <code class="docutils literal notranslate"><span class="pre">pipeline_runner.hpp</span></code> take a span of <code class="docutils literal notranslate"><span class="pre">LinkRoute</span></code> and
+construct the router internally. They pass <code class="docutils literal notranslate"><span class="pre">pipeline.topology</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pipeline.manager_host</span></code>, and derive the peer set from pipeline host
+assignments. <code class="docutils literal notranslate"><span class="pre">create_pipeline_manager</span></code> also
+calls <code class="docutils literal notranslate"><span class="pre">connect()</span></code> and returns <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> if it fails.</p>
+<p>The overloads can be used without constructing <code class="docutils literal notranslate"><span class="pre">MessageRouter</span></code> directly:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">run_host</span><span class="p">(</span><span class="n">PIPELINE</span><span class="p">,</span><span class="w"> </span><span class="n">factory</span><span class="p">,</span><span class="w"> </span><span class="n">atl</span><span class="o">::</span><span class="n">make_rc</span><span class="o">&lt;</span><span class="n">AcmeLink</span><span class="o">&gt;</span><span class="p">(</span><span class="n">HostA53</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>For hosts with multiple directly-connected peers, provide route pairs:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">LinkRoute</span><span class="w"> </span><span class="n">routes</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a53_link</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">peers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">HostA53</span><span class="p">}},</span>
+<span class="w">    </span><span class="p">{.</span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">linux_link</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">peers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">HostLinux</span><span class="p">}},</span>
+<span class="p">};</span>
+<span class="n">run_host</span><span class="p">(</span><span class="n">PIPELINE</span><span class="p">,</span><span class="w"> </span><span class="n">factory</span><span class="p">,</span><span class="w"> </span><span class="n">routes</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">AcmeLink</span></code> above represents a package-provided link implementation. The
+framework provides <code class="docutils literal notranslate"><span class="pre">LocalLink</span></code>, <code class="docutils literal notranslate"><span class="pre">InProcessLink</span></code>, <code class="docutils literal notranslate"><span class="pre">StreamLink</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">ShmLink</span></code>; see <a class="reference internal" href="pipeline-runtime.html#pipeline-runtime-links"><span class="std std-ref">Message Links</span></a>.</p>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MessageRouter</span></code> is implemented in <code class="docutils literal notranslate"><span class="pre">lib/core/message_router.hpp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">lib/core/message_router.cpp</span></code>. Router-building overloads are in
+<code class="docutils literal notranslate"><span class="pre">pipeline_runner.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">pipeline_runner.cpp</span></code>. See the generated
+<a class="reference internal" href="../api/index.html"><span class="doc">API reference</span></a> for class declarations.</p>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../explanation/composite.html"><span class="doc">Routing Across Multiple Links</span></a>: why a host combines links behind a
+router.</p></li>
+<li><p><a class="reference internal" href="pipeline-runtime.html"><span class="doc">Pipeline Runtime</span></a>: the message-link implementations.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="pipeline-runtime.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Pipeline Runtime</a>
+    <a href="threading-model.html" title="Next document (Alt+Shift+RightArrow)" class="next">Threading Model Rules</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

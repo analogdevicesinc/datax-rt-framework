@@ -1,0 +1,13 @@
+:orphan:
+
+Packages
+========
+
+Documentation owned by the packages under the framework's ``packages/``
+directory and those listed in ``DATAX_RT_PACKAGE_PATH`` when these docs were
+built.
+
+.. toctree::
+   :maxdepth: 2
+
+   alif/index

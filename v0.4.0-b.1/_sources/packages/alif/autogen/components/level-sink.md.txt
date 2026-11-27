@@ -1,0 +1,30 @@
+# `level-sink`
+
+Consumes float blocks and, about once a second, logs per channel the RMS, the RMS without DC, the peak (all in dBFS, full scale = 1.0), the mean and the clipped sample count, plus the sample rate measured from the blocks' arrival. Reports the first 8 channels.
+
+This page documents the static contract and integration metadata for the
+`level-sink` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `level-sink` |
+| Role | `sink` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `float` |
+| Output | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `LevelSinkNode` |
+| Header | `alif/modules/zephyr/level_sink_node.hpp` |
+| CMake module | `alif::level_sink` |
+

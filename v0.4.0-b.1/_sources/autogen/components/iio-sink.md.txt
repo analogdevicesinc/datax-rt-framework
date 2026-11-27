@@ -1,0 +1,47 @@
+# `iio-sink`
+
+IIO sink node consuming int32_t samples from the signal chain and writing them into a no-OS IIO device buffer.
+
+This page documents the static contract and integration metadata for the
+`iio-sink` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `iio-sink` |
+| Role | `sink` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `int32_t` |
+| Output | — |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `tap-buffer-size` | `uint` | `1024` | Size of the IIO tap ring buffer in samples. | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `IIOSinkNode` |
+| Header | `modules/iio/iio_sink_node.hpp` |
+| CMake module | `iio_sink` |
+
+### Zephyr Integration
+
+| Artifact | Values |
+| -------- | ------ |
+| Kconfig | `CONFIG_NEWLIB_LIBC=y` |
+| Conf | — |
+| Overlay | — |
+

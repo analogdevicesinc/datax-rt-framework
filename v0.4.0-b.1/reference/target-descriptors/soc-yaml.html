@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Keys of soc.yaml, the descriptor that defines a SoC and its subsystems: toolchain, Zephyr board, link profiles, family checks, and the errors." name="description" />
+
+    <title>SoC YAML Syntax &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/example-legend.css?v=56b4ee52" />
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Target Directory Layout" href="target-directory.html" />
+    <link rel="prev" title="Target Descriptors" href="index.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">SoC YAML Syntax</a><ul>
+<li><a class="reference internal" href="#soc-directory">SoC Directory</a></li>
+<li><a class="reference internal" href="#target-identifier">Target Identifier</a></li>
+<li><a class="reference internal" href="#file-format">File Format</a></li>
+<li><a class="reference internal" href="#top-level-keys">Top-Level Keys</a></li>
+<li><a class="reference internal" href="#subsystem-keys">Subsystem Keys</a></li>
+<li><a class="reference internal" href="#toolchain">Toolchain</a></li>
+<li><a class="reference internal" href="#zephyr-board">Zephyr Board</a></li>
+<li><a class="reference internal" href="#link-profiles">Link Profiles</a></li>
+<li><a class="reference internal" href="#excluded-modules">Excluded Modules</a></li>
+<li><a class="reference internal" href="#complete-example">Complete Example</a></li>
+<li><a class="reference internal" href="#validation-errors">Validation Errors</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="../package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Target Descriptors</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="soc-yaml-syntax">
+<span id="soc-yaml"></span><h1>SoC YAML Syntax<a class="headerlink" href="#soc-yaml-syntax" title="Link to this heading"></a></h1>
+<p>This page lists the keys of <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code>, the descriptor that defines a SoC
+and its subsystems, for integrators who add or change a target in the
+framework or in a package. The rules that remove modules from a target are in
+<a class="reference external" href="compatibility-yaml.html">Compatibility YAML Syntax</a>.</p>
+<p>To add a target, see <a class="reference external" href="../../developer-guide/targets/add-a-target.html">Add a Framework Target</a> or <a class="reference external" href="../../developer-guide/targets/add-a-target.html">Add a Package Target</a>.
+<a class="reference external" href="../../explanation/targets.html">About Targets</a> explains the reasoning, <a class="reference external" href="../glossary.html">Glossary</a> defines the terms, and
+<a class="reference external" href="target-resolution.html">Target Resolution</a> describes how <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> resolves to a SoC and its
+package.</p>
+<section id="soc-directory">
+<span id="soc-yaml-soc-directory"></span><h2>SoC Directory<a class="headerlink" href="#soc-directory" title="Link to this heading"></a></h2>
+<p>A SoC directory holds one <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code>. Its directory name is the SoC
+name, the middle segment of <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET=&lt;board&gt;/&lt;soc&gt;/&lt;subsystem&gt;</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>Layout</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Framework</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lib/target/&lt;family&gt;/&lt;soc&gt;/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Package</p></td>
+<td><p>Any depth under the package target root (<code class="docutils literal notranslate"><span class="pre">targets/</span></code> by
+default, see <a class="reference external" href="../package-descriptors/package-layout.html">Package Layout</a>), such as <code class="docutils literal notranslate"><span class="pre">targets/&lt;soc&gt;/</span></code> or
+<code class="docutils literal notranslate"><span class="pre">targets/&lt;family&gt;/&lt;soc&gt;/</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The resolver searches <code class="docutils literal notranslate"><span class="pre">lib/target</span></code> and the target root of every
+discovered package for a <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> whose parent directory is named
+<code class="docutils literal notranslate"><span class="pre">&lt;soc&gt;</span></code>:</p>
+<ul class="simple">
+<li><p>No match stops the build with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">soc</span> <span class="pre">directory</span> <span class="pre">named</span> <span class="pre">'&lt;soc&gt;'</span> <span class="pre">found</span>
+<span class="pre">under:</span> <span class="pre">...</span></code>.</p></li>
+<li><p>More than one match stops the build with <code class="docutils literal notranslate"><span class="pre">SoC</span> <span class="pre">'&lt;soc&gt;'</span> <span class="pre">is</span> <span class="pre">provided</span> <span class="pre">by</span>
+<span class="pre">multiple</span> <span class="pre">directories:</span> <span class="pre">...</span></code>. SoC names are therefore unique across the
+framework and all discovered packages, selected or not.</p></li>
+<li><p>A SoC found in a package selects that package for the build.</p></li>
+<li><p>A package SoC may sit in a family directory that has the same name as a
+framework family. Only the SoC names must be unique; family directory names
+are not compared across the framework and the packages.</p></li>
+</ul>
+<p>The files of a SoC directory and of a board directory, the family directory,
+and which files are required, are described in <a class="reference external" href="target-directory.html">Target Directory Layout</a>.</p>
+</section>
+<section id="target-identifier">
+<span id="soc-yaml-target-identifier"></span><h2>Target Identifier<a class="headerlink" href="#target-identifier" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> selects one subsystem of one SoC:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Form</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;/&lt;soc&gt;/&lt;subsystem&gt;</span></code></p></td>
+<td><p>Subsystem <code class="docutils literal notranslate"><span class="pre">&lt;subsystem&gt;</span></code> of the SoC directory <code class="docutils literal notranslate"><span class="pre">&lt;soc&gt;</span></code> on board
+<code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code>. With more than three segments, the last three are used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">host/&lt;arch&gt;</span></code></p></td>
+<td><p>The host SoC <code class="docutils literal notranslate"><span class="pre">&lt;arch&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">lib/target/host/&lt;arch&gt;/</span></code>), subsystem
+<code class="docutils literal notranslate"><span class="pre">&lt;arch&gt;</span></code>. <code class="docutils literal notranslate"><span class="pre">amd64</span></code> and <code class="docutils literal notranslate"><span class="pre">x64</span></code> mean <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>; <code class="docutils literal notranslate"><span class="pre">arm64</span></code> means
+<code class="docutils literal notranslate"><span class="pre">aarch64</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">host</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host/&lt;arch&gt;</span></code> for the architecture of the build machine.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Any other form is rejected with <code class="docutils literal notranslate"><span class="pre">DXRT</span> <span class="pre">target</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">'host',</span>
+<span class="pre">'host/&lt;arch&gt;'</span> <span class="pre">or</span> <span class="pre">'board/soc/subsystem',</span> <span class="pre">got:</span> <span class="pre">'...'</span></code>.</p>
+</section>
+<section id="file-format">
+<h2>File Format<a class="headerlink" href="#file-format" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> is read at CMake configure time by a minimal YAML reader. It
+accepts block mappings, block sequences, flow sequences (<code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code>), and
+plain or quoted scalars. It does not support flow mappings (<code class="docutils literal notranslate"><span class="pre">{a:</span> <span class="pre">1}</span></code>),
+anchors and aliases, tags, block scalars (<code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>), or multiple
+documents; a key that uses one of them is dropped with a warning.</p>
+<p>The build validates the descriptor strictly, but only the <code class="docutils literal notranslate"><span class="pre">subsystems</span></code>
+entry that matches the selected target; other entries are not checked. A
+problem stops configure with a message that contains the <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code>
+path. Messages are listed in <a class="reference internal" href="#validation-errors">Validation Errors</a>.</p>
+</section>
+<section id="top-level-keys">
+<h2>Top-Level Keys<a class="headerlink" href="#top-level-keys" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 18.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">family</span></code></p></td>
+<td><p>Non-empty string</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>Family name, exposed as <code class="docutils literal notranslate"><span class="pre">DXRT_COMPAT_FAMILY</span></code> and shown when a
+module is skipped. On the <code class="docutils literal notranslate"><span class="pre">noos</span></code> platform it is passed to no-OS as
+<code class="docutils literal notranslate"><span class="pre">PLATFORM</span></code>. Use the name of the family directory, the parent of the
+SoC directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subsystems</span></code></p></td>
+<td><p>Non-empty mapping</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>One entry per subsystem; see <a class="reference internal" href="#subsystem-keys">Subsystem Keys</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The document root must be a mapping. Other top-level keys are ignored by the
+build.</p>
+</section>
+<section id="subsystem-keys">
+<h2>Subsystem Keys<a class="headerlink" href="#subsystem-keys" title="Link to this heading"></a></h2>
+<p>Each key of <code class="docutils literal notranslate"><span class="pre">subsystems</span></code> names a subsystem as <code class="docutils literal notranslate"><span class="pre">&lt;soc&gt;/&lt;subsystem&gt;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;subsystem&gt;</span></code>. The part after the last <code class="docutils literal notranslate"><span class="pre">/</span></code> is matched against the
+subsystem segment of <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code>; the part before it is not checked. The
+first matching entry is used. Each entry is a mapping:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 20.0%" />
+<col style="width: 18.0%" />
+<col style="width: 10.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arch</span></code></p></td>
+<td><p>Non-empty string</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>CPU architecture, such as <code class="docutils literal notranslate"><span class="pre">arm</span></code>, <code class="docutils literal notranslate"><span class="pre">aarch64</span></code>, <code class="docutils literal notranslate"><span class="pre">x86_64</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">xtensa</span></code>. Exposed as <code class="docutils literal notranslate"><span class="pre">DXRT_ARCH</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">toolchain</span></code></p></td>
+<td><p>Mapping or list</p></td>
+<td><p>For each supported platform</p></td>
+<td><p>None</p></td>
+<td><p>Toolchain per platform; see <a class="reference internal" href="#toolchain">Toolchain</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p>None</p></td>
+<td><p>Zephyr board qualifiers; see <a class="reference internal" href="#zephyr-board">Zephyr Board</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
+<td><p>List of mappings</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Link profiles for multi-target signal chains; see <a class="reference internal" href="#link-profiles">Link Profiles</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">excluded</span></code></p></td>
+<td><p>List of strings</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Modules removed from this subsystem; see <a class="reference internal" href="#excluded-modules">Excluded Modules</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p>None</p></td>
+<td><p>Accepted by the validator; nothing reads it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">arch</span></code> is compared with each <code class="docutils literal notranslate"><span class="pre">register_module(COMPATIBILITY_ARCH</span> <span class="pre">...)</span></code>
+list, which skips modules built for other architectures. When <code class="docutils literal notranslate"><span class="pre">arch</span></code>
+differs from the build machine architecture, the target is cross-compiled.</p>
+</section>
+<section id="toolchain">
+<h2>Toolchain<a class="headerlink" href="#toolchain" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">toolchain</span></code> declares, for each platform the subsystem supports, the
+toolchain variant and its inputs. The platform is <code class="docutils literal notranslate"><span class="pre">DXRT_PLATFORM</span></code>: one of
+<code class="docutils literal notranslate"><span class="pre">zephyr</span></code>, <code class="docutils literal notranslate"><span class="pre">bm</span></code>, <code class="docutils literal notranslate"><span class="pre">posix</span></code>, or <code class="docutils literal notranslate"><span class="pre">noos</span></code>. A platform with no entry, or an
+entry with an empty variant, is unsupported: configure stops with <code class="docutils literal notranslate"><span class="pre">Target</span>
+<span class="pre">'...'</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">support</span> <span class="pre">platform</span> <span class="pre">'...'</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">toolchain</span></code> takes one of three forms.</p>
+<p>Platform to variant string:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">zephyr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyr</span>
+<span class="w">  </span><span class="nt">posix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcc</span>
+</pre></div>
+</div>
+<p>Platform to mapping:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">bm</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-sdk</span>
+<span class="w">    </span><span class="nt">env</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ACME_SDK_ROOT</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">posix</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcc</span>
+<span class="w">    </span><span class="nt">triplet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aarch64-linux-gnu</span>
+</pre></div>
+</div>
+<p>List, whose first item is the variant for every platform; the remaining
+items are ignored:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gcc</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>Entries that are empty (<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code>) are dropped.</p>
+<p>A platform mapping has these keys:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variant</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Toolchain variant; exposed as <code class="docutils literal notranslate"><span class="pre">DXRT_TOOLCHAIN_VARIANT</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">env</span></code></p></td>
+<td><p>List of strings</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Names of inputs the toolchain requires, such as an SDK path;
+exposed as <code class="docutils literal notranslate"><span class="pre">DXRT_TOOLCHAIN_ENV_REQUIRED</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">triplet</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>GNU triplet of the default cross compiler. When <code class="docutils literal notranslate"><span class="pre">arch</span></code> differs
+from the build machine, <code class="docutils literal notranslate"><span class="pre">DXRT_TOOLCHAIN_PREFIX</span></code> is
+<code class="docutils literal notranslate"><span class="pre">&lt;triplet&gt;-</span></code>; otherwise it is empty.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other keys in a platform mapping are ignored. <code class="docutils literal notranslate"><span class="pre">DXRT_TOOLCHAIN_VARIANT</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DXRT_TOOLCHAIN_ENV_REQUIRED</span></code> are defaults: a CMake variable or cache entry
+set before the framework is loaded overrides them. How the framework selects
+the toolchain from the variant, and when it checks the <code class="docutils literal notranslate"><span class="pre">env</span></code> inputs, is
+described in <a class="reference external" href="toolchains.html#toolchains-selection">Toolchains</a>.</p>
+</section>
+<section id="zephyr-board">
+<h2>Zephyr Board<a class="headerlink" href="#zephyr-board" title="Link to this heading"></a></h2>
+<p>The Zephyr board of a subsystem with a <code class="docutils literal notranslate"><span class="pre">zephyr</span></code> toolchain is the board
+segment of <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> with the qualifiers <code class="docutils literal notranslate"><span class="pre">&lt;soc&gt;/&lt;subsystem&gt;</span></code>, so
+<code class="docutils literal notranslate"><span class="pre">BOARD</span></code> equals <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code>. <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> does not name the board: each
+board declares the subsystems it supports in its <code class="docutils literal notranslate"><span class="pre">board.yaml</span></code>; see <a class="reference external" href="target-directory.html">Target
+Directory Layout</a>. The board target is exposed as
+<code class="docutils literal notranslate"><span class="pre">DXRT_ZEPHYR_BOARD_TARGET</span></code> (with <code class="docutils literal notranslate"><span class="pre">DXRT_ZEPHYR_BOARD</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DXRT_ZEPHYR_BOARD_QUALIFIERS</span></code>) and becomes <code class="docutils literal notranslate"><span class="pre">BOARD</span></code> unless the
+application sets <code class="docutils literal notranslate"><span class="pre">BOARD</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code> overrides the qualifiers, for a SoC whose Zephyr boards use other
+ones, such as a single-core SoC that Zephyr names without a subsystem. Leave
+it out when the qualifiers are <code class="docutils literal notranslate"><span class="pre">[&lt;soc&gt;,</span> <span class="pre">&lt;subsystem&gt;]</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 22.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qualifiers</span></code></p></td>
+<td><p>List of strings without <code class="docutils literal notranslate"><span class="pre">/</span></code> or spaces</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>Board qualifiers, such as <code class="docutils literal notranslate"><span class="pre">[&lt;soc&gt;]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other keys are rejected, <code class="docutils literal notranslate"><span class="pre">board</span></code> included. Code generation looks up the
+board files by the target name, so it only finds them for the default
+qualifiers; see <a class="reference external" href="target-directory.html">Target Directory Layout</a>.</p>
+</section>
+<section id="link-profiles">
+<h2>Link Profiles<a class="headerlink" href="#link-profiles" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">links</span></code> lists the link profiles that a subsystem offers for connecting to
+the other targets of a multi-target signal chain. <code class="docutils literal notranslate"><span class="pre">datax-rt</span> <span class="pre">chain</span> <span class="pre">generate</span></code>
+reads the list of every target of the chain, and a chain uses a profile as
+described in <a class="reference external" href="../signal-chain-yaml-syntax.html#link-profile-auto-selection">Link Profile Auto-Selection</a>. A single-target chain needs no
+profile.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 16.0%" />
+<col style="width: 12.0%" />
+<col style="width: 10.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>String</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>Profile name. Two targets can be linked by profiles with the same
+<code class="docutils literal notranslate"><span class="pre">id</span></code>, and a chain pins one with <code class="docutils literal notranslate"><span class="pre">use</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code></p></td>
+<td><p>String</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>Id of a link descriptor, the component YAML with <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">link</span></code>;
+see <a class="reference external" href="../component-yaml-syntax.html#link">Link Descriptor Syntax</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ports</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Port slot name to port slot profile. The slots are the ones the link
+descriptor declares.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Link settings of this profile, which override the descriptor defaults.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Keys of a port slot profile:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 14.0%" />
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>String</p></td>
+<td><p>One of <code class="docutils literal notranslate"><span class="pre">transport</span></code> or <code class="docutils literal notranslate"><span class="pre">port</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Transport the slot uses, such as <code class="docutils literal notranslate"><span class="pre">uart</span></code> or <code class="docutils literal notranslate"><span class="pre">tcp</span></code>. The unique port
+descriptor that supports it on the platform of the target is used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">port</span></code></p></td>
+<td><p>String</p></td>
+<td><p>One of <code class="docutils literal notranslate"><span class="pre">transport</span></code> or <code class="docutils literal notranslate"><span class="pre">port</span></code></p></td>
+<td><p>None</p></td>
+<td><p>Id of the port descriptor to use. It takes precedence over
+<code class="docutils literal notranslate"><span class="pre">transport</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">settings</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Port settings of this slot.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other keys in a profile or in a port slot profile are rejected. Link
+descriptors come from the framework and from every discovered package. If two
+descriptors have the same id, the first one found is kept and a warning is
+logged.</p>
+<p>The generator looks a profile list up by the full key of the entry in
+<code class="docutils literal notranslate"><span class="pre">subsystems</span></code>: <code class="docutils literal notranslate"><span class="pre">&lt;soc&gt;/&lt;subsystem&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&lt;subsystem&gt;</span></code> for a host target.
+The matching on the part after the last <code class="docutils literal notranslate"><span class="pre">/</span></code> that <a class="reference internal" href="#subsystem-keys">Subsystem Keys</a>
+describes does not apply. The layering of <code class="docutils literal notranslate"><span class="pre">settings</span></code> and the selection of a
+profile are in <a class="reference external" href="../signal-chain-yaml-syntax.html#link-profile-auto-selection">Link Profile Auto-Selection</a>.</p>
+</section>
+<section id="excluded-modules">
+<h2>Excluded Modules<a class="headerlink" href="#excluded-modules" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">excluded</span></code> lists modules that are not built for this subsystem. Entries are
+module ids; the format is in <a class="reference external" href="compatibility-yaml.html#module-ids">Module Ids</a>. The list is added to the
+exclusions from <code class="docutils literal notranslate"><span class="pre">compatibility.yaml</span></code>; see <a class="reference external" href="compatibility-yaml.html">Compatibility YAML Syntax</a>.</p>
+</section>
+<section id="complete-example">
+<h2>Complete Example<a class="headerlink" href="#complete-example" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">targets/acme100/soc.yaml</span></code> in a package <code class="docutils literal notranslate"><span class="pre">acme</span></code> defines the SoC
+<code class="docutils literal notranslate"><span class="pre">acme100</span></code> with a Zephyr subsystem on the board <code class="docutils literal notranslate"><span class="pre">acme_evk</span></code>
+(<code class="docutils literal notranslate"><span class="pre">DXRT_TARGET=acme_evk/acme100/m0</span></code>) and a Linux subsystem
+(<code class="docutils literal notranslate"><span class="pre">DXRT_TARGET=acme_evk/acme100/a53</span></code>). The board directory <code class="docutils literal notranslate"><span class="pre">acme_evk/</span></code>
+holds a <code class="docutils literal notranslate"><span class="pre">board.yaml</span></code> with <code class="docutils literal notranslate"><span class="pre">subsystems:</span> <span class="pre">[m0,</span> <span class="pre">a53]</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Top-Level Keys</span>
+<span class="nt">family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
+
+<span class="nt">subsystems</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">acme100/m0</span><span class="p">:</span>
+<span class="w">    </span><span class="c1"># Subsystem Keys</span>
+<span class="w">    </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arm</span>
+<span class="w">    </span><span class="c1"># Toolchain</span>
+<span class="w">    </span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">zephyr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyr</span>
+<span class="w">      </span><span class="nt">bm</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-sdk</span>
+<span class="w">        </span><span class="nt">env</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ACME_SDK_ROOT</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="c1"># Link Profiles</span>
+<span class="w">    </span><span class="nt">links</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uart</span>
+<span class="w">        </span><span class="nt">link</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stream</span>
+<span class="w">        </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">io</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">transport</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uart</span>
+<span class="w">            </span><span class="nt">settings</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">baud</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">115200</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">921600</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="c1"># Excluded Modules</span>
+<span class="w">    </span><span class="nt">excluded</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">biquad</span>
+<span class="w">  </span><span class="nt">acme100/a53</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aarch64</span>
+<span class="w">    </span><span class="nt">toolchain</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">posix</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcc</span>
+<span class="w">        </span><span class="nt">triplet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aarch64-linux-gnu</span>
+</pre></div>
+</div>
+<p>The framework enforces <code class="docutils literal notranslate"><span class="pre">env</span></code> only for a toolchain file of its own; see
+<a class="reference external" href="toolchains.html#toolchains-selection">Toolchains</a>. The framework has no <code class="docutils literal notranslate"><span class="pre">acme-sdk</span></code> toolchain file, so a <code class="docutils literal notranslate"><span class="pre">bm</span></code>
+build of <code class="docutils literal notranslate"><span class="pre">acme100/m0</span></code> needs <code class="docutils literal notranslate"><span class="pre">CMAKE_TOOLCHAIN_FILE</span></code>.</p>
+</section>
+<section id="validation-errors">
+<span id="soc-yaml-validation-errors"></span><h2>Validation Errors<a class="headerlink" href="#validation-errors" title="Link to this heading"></a></h2>
+<p>Each message starts with the <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> path, which the table omits,
+except the one that starts with <code class="docutils literal notranslate"><span class="pre">Target</span></code>. A message from a cmake
+configure comes after the prefix <code class="docutils literal notranslate"><span class="pre">[DXRT]</span> <span class="pre">Build</span> <span class="pre">configuration</span> <span class="pre">resolution</span>
+<span class="pre">failed</span> <span class="pre">for</span> <span class="pre">'&lt;target&gt;'</span> <span class="pre">/</span> <span class="pre">'&lt;platform&gt;'</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">document</span> <span class="pre">root</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">mapping</span></code></p></td>
+<td><p>The file is not a YAML mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'family'</span> <span class="pre">is</span> <span class="pre">required</span> <span class="pre">and</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">non-empty</span> <span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">family</span></code> is missing, empty, or not a string.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'subsystems'</span> <span class="pre">is</span> <span class="pre">required</span> <span class="pre">and</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">non-empty</span> <span class="pre">mapping</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subsystems</span></code> is missing, empty, or not a mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">subsystem</span> <span class="pre">matching</span> <span class="pre">'&lt;sub&gt;'</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">'subsystems'</span></code></p></td>
+<td><p>No key matches the subsystem segment of <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subsystem</span> <span class="pre">'&lt;key&gt;'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">mapping</span></code></p></td>
+<td><p>The subsystem entry is not a mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subsystem</span> <span class="pre">'&lt;key&gt;'</span> <span class="pre">is</span> <span class="pre">missing</span> <span class="pre">a</span> <span class="pre">non-empty</span> <span class="pre">string</span> <span class="pre">'arch'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arch</span></code> is missing, empty, or not a string.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'toolchain'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">mapping</span> <span class="pre">of</span> <span class="pre">platform</span> <span class="pre">to</span> <span class="pre">toolchain</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">toolchain</span></code> has another shape.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'toolchain'</span> <span class="pre">list</span> <span class="pre">must</span> <span class="pre">hold</span> <span class="pre">strings</span></code></p></td>
+<td><p>The list form holds a non-string item.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">toolchain</span> <span class="pre">for</span> <span class="pre">'&lt;platform&gt;'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">string</span> <span class="pre">or</span> <span class="pre">a</span> <span class="pre">mapping</span></code></p></td>
+<td><p>A platform entry has another shape.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'variant'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">'env'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">strings</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'triplet'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">string</span></code></p></td>
+<td><p>A platform mapping key has the wrong type.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'boards'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported;</span> <span class="pre">declare</span> <span class="pre">each</span> <span class="pre">board</span> <span class="pre">in</span> <span class="pre">its</span> <span class="pre">own</span>
+<span class="pre">'&lt;soc_dir&gt;/&lt;board&gt;/board.yaml'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> has a <code class="docutils literal notranslate"><span class="pre">boards</span></code> section; see <a class="reference external" href="target-directory.html">Target Directory Layout</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'zephyr.board'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported;</span> <span class="pre">the</span> <span class="pre">Zephyr</span> <span class="pre">board</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">target's</span>
+<span class="pre">board</span> <span class="pre">segment.</span> <span class="pre">...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code> names a board. Declare the board in its <code class="docutils literal notranslate"><span class="pre">board.yaml</span></code> and
+delete <code class="docutils literal notranslate"><span class="pre">zephyr.board</span></code>, or the whole <code class="docutils literal notranslate"><span class="pre">zephyr</span></code> mapping when the
+qualifiers are <code class="docutils literal notranslate"><span class="pre">[&lt;soc&gt;,</span> <span class="pre">&lt;subsystem&gt;]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'zephyr'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">mapping</span> <span class="pre">with</span> <span class="pre">'qualifiers'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code> is not a mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">'zephyr'</span> <span class="pre">key</span> <span class="pre">'&lt;key&gt;';</span> <span class="pre">expected</span> <span class="pre">'qualifiers'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code> has another key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'zephyr.qualifiers'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">list</span> <span class="pre">of</span> <span class="pre">names</span> <span class="pre">without</span> <span class="pre">'/'</span> <span class="pre">or</span>
+<span class="pre">spaces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qualifiers</span></code> is missing or not a list of names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'zephyr'</span> <span class="pre">is</span> <span class="pre">set</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">subsystem</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">'zephyr'</span> <span class="pre">toolchain</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zephyr</span></code> is set on a subsystem that does not build for Zephyr.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">'&lt;target&gt;'</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">support</span> <span class="pre">platform</span> <span class="pre">'&lt;platform&gt;'.</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">toolchain</span></code> has no entry, or an entry with an empty variant, for the
+platform; see <a class="reference internal" href="#toolchain">Toolchain</a>. CMake reports it before <code class="docutils literal notranslate"><span class="pre">project()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'link'</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">mapping</span> <span class="pre">with</span> <span class="pre">string</span> <span class="pre">'class-name'</span> <span class="pre">and</span> <span class="pre">'header'</span></code></p></td>
+<td><p>The unused <code class="docutils literal notranslate"><span class="pre">link</span></code> key is not such a mapping.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">datax-rt</span> <span class="pre">chain</span> <span class="pre">generate</span></code> reads the <code class="docutils literal notranslate"><span class="pre">links</span></code> of every <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> under
+the framework and package target roots, selected or not. A problem in a
+<code class="docutils literal notranslate"><span class="pre">links</span></code> list is reported with these messages:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;path&gt;:</span> <span class="pre">...</span></code> with <code class="docutils literal notranslate"><span class="pre">Field</span> <span class="pre">required</span></code> for
+<code class="docutils literal notranslate"><span class="pre">subsystems.&lt;key&gt;.links.&lt;n&gt;.id</span></code> or <code class="docutils literal notranslate"><span class="pre">.link</span></code></p></td>
+<td><p>A profile has no <code class="docutils literal notranslate"><span class="pre">id</span></code> or no <code class="docutils literal notranslate"><span class="pre">link</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;path&gt;:</span> <span class="pre">...</span></code> with <code class="docutils literal notranslate"><span class="pre">Extra</span> <span class="pre">inputs</span> <span class="pre">are</span> <span class="pre">not</span> <span class="pre">permitted</span></code> for
+<code class="docutils literal notranslate"><span class="pre">subsystems.&lt;key&gt;.links.&lt;n&gt;.&lt;key&gt;</span></code></p></td>
+<td><p>A profile or a port slot profile has an unknown key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SoC</span> <span class="pre">profile</span> <span class="pre">'&lt;id&gt;'</span> <span class="pre">for</span> <span class="pre">target</span> <span class="pre">'&lt;target&gt;'</span> <span class="pre">references</span> <span class="pre">unknown</span> <span class="pre">link</span>
+<span class="pre">descriptor</span> <span class="pre">'&lt;link&gt;'</span></code></p></td>
+<td><p>No link descriptor with that id is registered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SoC</span> <span class="pre">profile</span> <span class="pre">'&lt;id&gt;'</span> <span class="pre">for</span> <span class="pre">target</span> <span class="pre">'&lt;target&gt;'</span> <span class="pre">references</span> <span class="pre">unknown</span> <span class="pre">slot(s)</span>
+<span class="pre">[...]</span> <span class="pre">(link</span> <span class="pre">'&lt;link&gt;'</span> <span class="pre">declares:</span> <span class="pre">[...])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ports</span></code> names a slot that the link descriptor does not declare.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Slot</span> <span class="pre">'&lt;slot&gt;'</span> <span class="pre">in</span> <span class="pre">profile</span> <span class="pre">'&lt;id&gt;'</span> <span class="pre">for</span> <span class="pre">target</span> <span class="pre">'&lt;target&gt;'</span> <span class="pre">has</span> <span class="pre">no</span>
+<span class="pre">transport</span> <span class="pre">or</span> <span class="pre">pinned</span> <span class="pre">port</span></code></p></td>
+<td><p>A slot of the link descriptor has no <code class="docutils literal notranslate"><span class="pre">transport</span></code> or <code class="docutils literal notranslate"><span class="pre">port</span></code> in the
+profile.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last three messages cover the targets of the chain only. The messages for
+the selection of a profile are in <a class="reference external" href="../signal-chain-yaml-syntax.html#link-profile-auto-selection">Link Profile Auto-Selection</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">datax-rt</span> <span class="pre">chain</span> <span class="pre">validate</span></code> reports a SoC that two directories provide as
+<code class="docutils literal notranslate"><span class="pre">[target</span> <span class="pre">&lt;id&gt;]</span> <span class="pre">&lt;message&gt;</span></code>. It skips, without a message, a target whose SoC
+it cannot find or read, so the build is the check for the descriptors above.
+The CLI scans <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages/*/targets</span></code>; package SoCs outside
+<code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code> need <code class="docutils literal notranslate"><span class="pre">DXRT_EXTRA_TARGETS</span></code>. See
+<a class="reference internal" href="../package-descriptors/package-discovery.html#package-discovery-cli"><span class="std std-ref">CLI Discovery</span></a>.</p>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="target-directory.html">Target Directory Layout</a>: the files of a SoC directory and a board
+directory.</p></li>
+<li><p><a class="reference external" href="compatibility-yaml.html">Compatibility YAML Syntax</a>: the rules that remove modules from a target.</p></li>
+<li><p><a class="reference external" href="target-resolution.html">Target Resolution</a>: how <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> resolves to a SoC.</p></li>
+<li><p><a class="reference external" href="../../explanation/targets.html">About Targets</a>: the reasoning behind the target model.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Target Descriptors</a>
+    <a href="target-directory.html" title="Next document (Alt+Shift+RightArrow)" class="next">Target Directory Layout</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

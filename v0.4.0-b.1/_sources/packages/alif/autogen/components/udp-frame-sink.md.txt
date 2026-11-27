@@ -1,0 +1,40 @@
+# `udp-frame-sink`
+
+Sends blocks over UDP from local-port to peer-port of CONFIG_NET_CONFIG_PEER_IPV4_ADDR. frame mode: 8-bit frames (one channel per row, deinterleaved), whole rows per datagram, each led by four little-endian uint16_t: frame number, first row, width, height. A grey frame goes as it is, an RGB frame (Rgb8) as three planes, R, G, B, with three times the height in the header. The e8_camera example's scripts/view_camera.py reassembles them (--rgb for RGB). block mode: one datagram per block, a little-endian uint16_t block number, then the buffer's bytes (at most 1470). Blocks that arrive before the network interface is up are dropped, but numbered. Needs CONFIG_NETWORKING, CONFIG_NET_SOCKETS and CONFIG_NET_CONFIG_SETTINGS (for the peer address). With forward, passes each block on.
+
+This page documents the static contract and integration metadata for the
+`udp-frame-sink` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `udp-frame-sink` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `uint8_t`, `uint16_t`, `Rgb8` |
+| Output | `uint8_t`, `uint16_t`, `Rgb8` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `mode` | `string` | `frame` | frame (grey frames by rows) or block (any buffer, one datagram) | — |
+| `local-port` | `uint` | `5000` | UDP port the board sends from | — |
+| `peer-port` | `uint` | `5014` | UDP port of the peer the board sends to | — |
+| `scale` | `uint` | `1` | Frame mode: send every Nth pixel of every Nth row, a frame 1/N the width and height | — |
+| `forward` | `bool` | `False` | Pass each block on to the next node after sending it | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `UdpFrameSinkNode` |
+| Header | `alif/modules/zephyr/udp_frame_sink_node.hpp` |
+| CMake module | `alif::udp_frame_sink` |
+

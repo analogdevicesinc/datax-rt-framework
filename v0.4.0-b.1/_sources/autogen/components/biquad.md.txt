@@ -1,0 +1,45 @@
+# `biquad`
+
+Multi-section cascaded biquad filter supporting lowpass, highpass, bandpass, notch, peaking EQ, shelving, and allpass types.
+
+This page documents the static contract and integration metadata for the
+`biquad` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `biquad` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `float` |
+| Output | `float` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `filter-type` | `string` | `lowpass` | Biquad filter type | one of: lowpass, highpass, bandpass_peak, bandpass_0db, notch, allpass, peaking_eq, low_shelf, high_shelf |
+| `sample-rate` | `float` | `8000.0` | Sample rate in Hz | — |
+| `frequency` | `float` | `0.0` | Filter center/cutoff frequency in Hz (0 = not set) | [0.0, 96000.0] |
+| `q` | `float` | `0.7071067811865476` | Quality factor (Q) of the filter | [0.0001, 100.0] |
+| `gain-db` | `float` | `0.0` | Gain in dB (used for peaking/shelf filters) | [-80.0, 80.0] |
+| `num-sections` | `uint` | `1` | Number of cascaded biquad sections for steeper rolloff | [1, 32] |
+| `sos-coefficients` | `string` | `` | Manual SOS coefficients: 'b0,b1,b2,a1,a2[;b0,b1,b2,a1,a2;...]' | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `BiquadNode` |
+| Header | `modules/biquad_node.hpp` |
+| CMake module | `biquad` |
+

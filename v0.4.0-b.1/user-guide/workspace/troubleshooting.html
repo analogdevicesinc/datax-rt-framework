@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Find the symptom of a failed workspace setup or activation, diagnose the affected component, and apply the repair." name="description" />
+
+    <title>Troubleshoot the Workspace &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/example-legend.css?v=56b4ee52" />
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Build and Run Applications" href="../build-and-run.html" />
+    <link rel="prev" title="Use an External Package in a Workspace" href="use-external-package.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Troubleshoot the Workspace</a><ul>
+<li><a class="reference internal" href="#cim-command-not-found"><code class="docutils literal notranslate"><span class="pre">cim:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></a></li>
+<li><a class="reference internal" href="#cloning-fails-with-an-authentication-error">Cloning Fails with an Authentication Error</a></li>
+<li><a class="reference internal" href="#cim-init-takes-very-long-or-seems-to-hang"><code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> Takes Very Long or Seems to Hang</a></li>
+<li><a class="reference internal" href="#an-install-step-fails">An Install Step Fails</a></li>
+<li><a class="reference internal" href="#make-reports-the-workspace-is-not-activated">Make Reports the Workspace Is Not Activated</a></li>
+<li><a class="reference internal" href="#variables-are-empty-after-activation">Variables Are Empty After Activation</a></li>
+<li><a class="reference internal" href="#activation-prints-a-usage-message">Activation Prints a Usage Message</a></li>
+<li><a class="reference internal" href="#set-workspace-dir-before-sourcing-under-this-shell"><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">WORKSPACE=&lt;dir&gt;</span> <span class="pre">before</span> <span class="pre">sourcing</span> <span class="pre">under</span> <span class="pre">this</span> <span class="pre">shell</span></code></a></li>
+<li><a class="reference internal" href="#warning-framework-not-found-at-datax-rt-framework-root"><code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">framework</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">at</span> <span class="pre">DATAX_RT_FRAMEWORK_ROOT</span></code></a></li>
+<li><a class="reference internal" href="#reclaim-download-cache-space">Reclaim Download Cache Space</a></li>
+<li><a class="reference internal" href="#the-python-environment-is-shared-between-workspaces">The Python Environment Is Shared Between Workspaces</a></li>
+<li><a class="reference internal" href="#recreate-the-workspace">Recreate the Workspace</a></li>
+<li><a class="reference internal" href="#get-help">Get Help</a></li>
+<li><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../../reference/workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../../reference/cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../../reference/runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="../../reference/target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="../../reference/package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../../reference/contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Development Workspace</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="troubleshoot-the-workspace">
+<span id="cim-troubleshooting"></span><h1>Troubleshoot the Workspace<a class="headerlink" href="#troubleshoot-the-workspace" title="Link to this heading"></a></h1>
+<p>Find the symptom that matches a setup or activation failure, diagnose the
+affected component, and apply its repair. The commands use the default
+workspace, <code class="docutils literal notranslate"><span class="pre">~/dsdk-datax-rt-framework</span></code>; substitute your workspace path if
+it differs.</p>
+<nav class="contents local" id="find-a-symptom-or-recovery-task">
+<p class="topic-title">Find a Symptom or Recovery Task</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#cim-command-not-found" id="id2"><code class="docutils literal notranslate"><span class="pre">cim:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></a></p></li>
+<li><p><a class="reference internal" href="#cloning-fails-with-an-authentication-error" id="id3">Cloning Fails with an Authentication Error</a></p></li>
+<li><p><a class="reference internal" href="#cim-init-takes-very-long-or-seems-to-hang" id="id4"><code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> Takes Very Long or Seems to Hang</a></p></li>
+<li><p><a class="reference internal" href="#an-install-step-fails" id="id5">An Install Step Fails</a></p></li>
+<li><p><a class="reference internal" href="#make-reports-the-workspace-is-not-activated" id="id6">Make Reports the Workspace Is Not Activated</a></p></li>
+<li><p><a class="reference internal" href="#variables-are-empty-after-activation" id="id7">Variables Are Empty After Activation</a></p></li>
+<li><p><a class="reference internal" href="#activation-prints-a-usage-message" id="id8">Activation Prints a Usage Message</a></p></li>
+<li><p><a class="reference internal" href="#set-workspace-dir-before-sourcing-under-this-shell" id="id9"><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">WORKSPACE=&lt;dir&gt;</span> <span class="pre">before</span> <span class="pre">sourcing</span> <span class="pre">under</span> <span class="pre">this</span> <span class="pre">shell</span></code></a></p></li>
+<li><p><a class="reference internal" href="#warning-framework-not-found-at-datax-rt-framework-root" id="id10"><code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">framework</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">at</span> <span class="pre">DATAX_RT_FRAMEWORK_ROOT</span></code></a></p></li>
+<li><p><a class="reference internal" href="#reclaim-download-cache-space" id="id11">Reclaim Download Cache Space</a></p></li>
+<li><p><a class="reference internal" href="#the-python-environment-is-shared-between-workspaces" id="id12">The Python Environment Is Shared Between Workspaces</a></p></li>
+<li><p><a class="reference internal" href="#recreate-the-workspace" id="id13">Recreate the Workspace</a></p></li>
+<li><p><a class="reference internal" href="#get-help" id="id14">Get Help</a></p></li>
+<li><p><a class="reference internal" href="#next-steps" id="id15">Next Steps</a></p></li>
+</ul>
+</nav>
+<p>Before changing or recreating a workspace, save local work in its framework,
+packages, and <code class="docutils literal notranslate"><span class="pre">apps/</span></code> directories. Commit changes or copy them outside the
+workspace, including untracked files. Prefer repairing the failed component
+over replacing the whole workspace.</p>
+<section id="cim-command-not-found">
+<span id="cim-troubleshooting-cim-not-found"></span><h2><a class="toc-backref" href="#id2" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">cim:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></a><a class="headerlink" href="#cim-command-not-found" title="Link to this heading"></a></h2>
+<p><strong>Cause:</strong> CIM is not installed, or its install directory is not on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p><strong>Fix:</strong> Follow <a class="reference external" href="install-cim.html">Install CIM</a>, including the step that adds <code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code>
+to <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, then check with <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">--version</span></code>.</p>
+</section>
+<section id="cloning-fails-with-an-authentication-error">
+<span id="cim-troubleshooting-authentication"></span><h2><a class="toc-backref" href="#id3" role="doc-backlink">Cloning Fails with an Authentication Error</a><a class="headerlink" href="#cloning-fails-with-an-authentication-error" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> or setup stops with an error such as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fatal: could not read Username for 'github.com': No such file or directory
+</pre></div>
+</div>
+<p><strong>Cause:</strong> Git has no credentials for a repository that CIM or west clones.</p>
+<p><strong>Fix:</strong> Configure Git credentials for that host, for example with SSH keys or
+a credential helper, and rerun the command. Do not put credentials in
+<code class="docutils literal notranslate"><span class="pre">sdk.yml</span></code>. CIM documents its own options in
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/cim#authentication-for-private-repositories" target="_blank">Authentication for private repositories</a>.</p>
+</section>
+<section id="cim-init-takes-very-long-or-seems-to-hang">
+<span id="cim-troubleshooting-slow-init"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> Takes Very Long or Seems to Hang</a><a class="headerlink" href="#cim-init-takes-very-long-or-seems-to-hang" title="Link to this heading"></a></h2>
+<p><strong>Cause:</strong> The first setup downloads the toolchains, the Zephyr SDK, and the
+Zephyr projects, several gigabytes in total. A slow network, a proxy, or a full
+disk makes it stall.</p>
+<p><strong>Diagnosis:</strong> In another terminal, check that downloads are progressing and
+that disk space remains:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"wget|curl|cim|west"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>du<span class="w"> </span>-sh<span class="w"> </span>~/dsdk-datax-rt-framework
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>df<span class="w"> </span>-h<span class="w"> </span>~
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p><strong>Fix:</strong></p>
+<ul class="simple">
+<li><p>Check network connectivity and any proxy or firewall in between.</p></li>
+<li><p>Free disk space; see <a class="reference internal" href="#reclaim-download-cache-space">Reclaim Download Cache Space</a>.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">--mirror</span> <span class="pre">~/.cache/cim</span></code> to <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> so later workspaces reuse the
+downloads.</p></li>
+</ul>
+</section>
+<section id="an-install-step-fails">
+<span id="cim-troubleshooting-install-step"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">An Install Step Fails</a><a class="headerlink" href="#an-install-step-fails" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span> <span class="pre">--full</span></code> or <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sdk-envsetup</span></code> stops with an error
+naming an install step.</p>
+<p><strong>Fix:</strong></p>
+<ol class="arabic">
+<li><p>Rerun setup to see the full error. Setup is a graph of install steps, so it
+repeats only what is missing:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/dsdk-datax-rt-framework
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/dsdk-datax-rt-framework$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>sdk-envsetup
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></li>
+<li><p>For a transient network error, rerunning is enough.</p></li>
+<li><p>For a path or copy error, check the <code class="docutils literal notranslate"><span class="pre">variables:</span></code> and install steps of
+<code class="docutils literal notranslate"><span class="pre">sdk.yml</span></code> in the target directory.</p></li>
+<li><p>If the targeted repair still fails, collect diagnostics as described in
+<a class="reference internal" href="#get-help">Get Help</a>. Use <a class="reference internal" href="#recreate-the-workspace">Recreate the Workspace</a> only as a last resort.</p></li>
+</ol>
+</section>
+<section id="make-reports-the-workspace-is-not-activated">
+<span id="cim-troubleshooting-make-activation"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">Make Reports the Workspace Is Not Activated</a><a class="headerlink" href="#make-reports-the-workspace-is-not-activated" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> A workspace Make command stops before building with <code class="docutils literal notranslate"><span class="pre">Workspace</span>
+<span class="pre">...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">activated</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">shell</span></code>.</p>
+<p><strong>Cause:</strong> The shell is not activated for this workspace. See <a class="reference external" href="activate-workspace.html">Activate the
+Workspace</a> for the activation procedure.</p>
+<p><strong>Fix:</strong> Activate the shell for this workspace, then rerun the command:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-setup.sh
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>sdk-build<span class="w"> </span><span class="nv">DXRT_EXAMPLE</span><span class="o">=</span>host_posix
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>If activation itself fails, see <a class="reference internal" href="#variables-are-empty-after-activation">Variables Are Empty After Activation</a>. Setup
+and help commands, such as <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sdk-help</span></code>, run without activation; see
+<a class="reference external" href="../../reference/workspace/commands.html">Workspace Commands</a>.</p>
+</section>
+<section id="variables-are-empty-after-activation">
+<span id="cim-troubleshooting-not-activated"></span><h2><a class="toc-backref" href="#id7" role="doc-backlink">Variables Are Empty After Activation</a><a class="headerlink" href="#variables-are-empty-after-activation" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$DATAX_RT_FRAMEWORK_ROOT&quot;</span></code> prints an empty line after
+<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/dsdk-datax-rt-framework/dxrt-setup.sh</span></code>.</p>
+<p><strong>Diagnosis:</strong></p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-setup.sh<span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-env.sh
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-setup.sh<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Exit code: </span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>-n<span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-env.sh
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p><strong>Fix:</strong></p>
+<ul class="simple">
+<li><p>If the workspace directory does not exist, create it with the <a class="reference external" href="../../examples/quick-start.html">Quick Start</a>.</p></li>
+<li><p>If activation printed <code class="docutils literal notranslate"><span class="pre">[dxrt-setup]</span> <span class="pre">ERROR:</span> <span class="pre">dxrt-env.sh</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">in</span>
+<span class="pre">&lt;workspace&gt;.</span></code>, setup did not finish. Regenerate the file with <code class="docutils literal notranslate"><span class="pre">make</span>
+<span class="pre">install-env-vars</span></code>, or run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sdk-envsetup</span></code> from the workspace root.</p></li>
+<li><p>If activation reported <code class="docutils literal notranslate"><span class="pre">[dxrt-setup]</span> <span class="pre">ERROR:</span> <span class="pre">missing</span> <span class="pre">environment</span> <span class="pre">layer</span>
+<span class="pre">&lt;file&gt;</span></code>, a <code class="docutils literal notranslate"><span class="pre">dxrt-env.d</span></code> layer recorded by the last generation is missing.
+Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install-env-vars</span></code> from the workspace root to generate every layer
+again.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">dxrt-env.sh</span></code> has a syntax error, it was edited by hand. Regenerate it
+with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install-env-vars</span></code>; put personal settings in a customization file
+instead, as described in <a class="reference external" href="activate-workspace.html">Activate the Workspace</a>.</p></li>
+</ul>
+</section>
+<section id="activation-prints-a-usage-message">
+<span id="cim-troubleshooting-executed"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">Activation Prints a Usage Message</a><a class="headerlink" href="#activation-prints-a-usage-message" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> Running the script prints <code class="docutils literal notranslate"><span class="pre">Usage:</span> <span class="pre">source</span> <span class="pre">dxrt-setup.sh</span> <span class="pre">[--cleanup</span>
+<span class="pre">[workspace]]</span></code> and exits.</p>
+<p><strong>Cause:</strong> The script was executed, for example with <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">dxrt-setup.sh</span></code>. A
+child process cannot change the calling shell’s environment, so the script
+refuses to run.</p>
+<p><strong>Fix:</strong> Source it:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/dsdk-datax-rt-framework/dxrt-setup.sh
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></section>
+<section id="set-workspace-dir-before-sourcing-under-this-shell">
+<span id="cim-troubleshooting-self-locate"></span><h2><a class="toc-backref" href="#id9" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">WORKSPACE=&lt;dir&gt;</span> <span class="pre">before</span> <span class="pre">sourcing</span> <span class="pre">under</span> <span class="pre">this</span> <span class="pre">shell</span></code></a><a class="headerlink" href="#set-workspace-dir-before-sourcing-under-this-shell" title="Link to this heading"></a></h2>
+<p><strong>Cause:</strong> The script was sourced from a shell other than Bash or Zsh, which
+gives it no way to find its own path.</p>
+<p><strong>Fix:</strong> Set <code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code> explicitly:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nv">WORKSPACE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/dsdk-datax-rt-framework"</span><span class="w"> </span>.<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/dsdk-datax-rt-framework/dxrt-setup.sh"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div></section>
+<section id="warning-framework-not-found-at-datax-rt-framework-root">
+<span id="cim-troubleshooting-framework-missing"></span><h2><a class="toc-backref" href="#id10" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">framework</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">at</span> <span class="pre">DATAX_RT_FRAMEWORK_ROOT</span></code></a><a class="headerlink" href="#warning-framework-not-found-at-datax-rt-framework-root" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> Activation prints this warning, and workspace Make commands such
+as <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sdk-help</span></code> stop with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">rule</span> <span class="pre">to</span> <span class="pre">make</span> <span class="pre">target</span>
+<span class="pre">'datax-rt-framework-help'</span></code>.</p>
+<p><strong>Cause:</strong> The workspace has no framework checkout at
+<code class="docutils literal notranslate"><span class="pre">~/dsdk-datax-rt-framework/datax-rt-framework</span></code>. <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code> clones it from
+the manifest’s <code class="docutils literal notranslate"><span class="pre">gits:</span></code>; a workspace created with <code class="docutils literal notranslate"><span class="pre">--exclude-group</span> <span class="pre">datax-rt</span></code>
+skips that clone and expects you to link your own checkout. Without it, the
+generated <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> cannot include <code class="docutils literal notranslate"><span class="pre">datax-rt-framework.mk</span></code>.</p>
+<p><strong>Fix:</strong> Link your own checkout into the workspace:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span>-s<span class="w"> </span>/path/to/datax-rt-framework<span class="w"> </span><span class="se">\</span>
+<span class="w"> </span>~/dsdk-datax-rt-framework/datax-rt-framework
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>Or recreate the workspace, which clones the checkout again; see <a class="reference internal" href="#recreate-the-workspace">Recreate the
+Workspace</a>.</p>
+</section>
+<section id="reclaim-download-cache-space">
+<span id="cim-troubleshooting-disk-space"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Reclaim Download Cache Space</a><a class="headerlink" href="#reclaim-download-cache-space" title="Link to this heading"></a></h2>
+<p>The CIM mirror holds downloads shared between workspaces. Check its size
+before deciding whether to remove cached downloads:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>du<span class="w"> </span>-sh<span class="w"> </span>~/.cache/cim
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>Remove only confirmed cache contents when no setup is using them. Cache
+removal means future setup must download them again; it is not a substitute
+for repairing installed workspace dependencies.</p>
+</section>
+<section id="the-python-environment-is-shared-between-workspaces">
+<span id="cim-troubleshooting-shared-python"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">The Python Environment Is Shared Between Workspaces</a><a class="headerlink" href="#the-python-environment-is-shared-between-workspaces" title="Link to this heading"></a></h2>
+<p><strong>Symptom:</strong> <code class="docutils literal notranslate"><span class="pre">.venv</span></code> is a symlink, and Python package changes in another
+workspace affect this workspace.</p>
+<p><strong>Diagnosis:</strong> Inspect the link from the workspace root:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-ld<span class="w"> </span>.venv
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p><strong>Fix:</strong> After confirming that <code class="docutils literal notranslate"><span class="pre">.venv</span></code> is a symlink, remove only the link,
+not the directory it points to:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">test</span><span class="w"> </span>-L<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>unlink<span class="w"> </span>.venv
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>sdk-envsetup
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>dxrt-setup.sh
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>If <code class="docutils literal notranslate"><span class="pre">.venv</span></code> is a regular directory, this procedure does not apply.</p>
+</section>
+<section id="recreate-the-workspace">
+<span id="cim-troubleshooting-recreate"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink">Recreate the Workspace</a><a class="headerlink" href="#recreate-the-workspace" title="Link to this heading"></a></h2>
+<p>Recreation is a last resort after the relevant repair steps above fail.
+First preserve local source changes, untracked files, generated applications,
+and any workspace-specific configuration outside the workspace. Check each
+repository separately; the framework’s Git status does not cover every
+nested checkout or ignored file.</p>
+<p>Create a replacement in a different directory using the <a class="reference external" href="../../examples/quick-start.html">Quick Start</a>,
+adding <code class="docutils literal notranslate"><span class="pre">--workspace</span> <span class="pre">&lt;new-directory&gt;</span></code> to <code class="docutils literal notranslate"><span class="pre">cim</span> <span class="pre">init</span></code>. Activate the
+replacement and verify its example before retiring the old workspace.
+Use the replacement directory instead of <code class="docutils literal notranslate"><span class="pre">~/dsdk-datax-rt-framework</span></code> in
+the tutorial’s activation and build steps.</p>
+<p>Keep the old workspace until all needed work has been recovered. Recreating
+the default workspace in place removes its installed tools and may destroy
+local work; it is not required for testing a replacement.</p>
+</section>
+<section id="get-help">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Get Help</a><a class="headerlink" href="#get-help" title="Link to this heading"></a></h2>
+<p>When you report a problem, include the output of:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"DATAX_RT|DXRT|ZEPHYR"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cim<span class="w"> </span>--version
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--version
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>Include the failing command and its error output. Review environment values
+and logs before sharing them; remove credentials and private information.</p>
+</section>
+<section id="next-steps">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Next Steps</a><a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="../../examples/quick-start.html">Quick Start</a>: create a replacement workspace and verify it.</p></li>
+<li><p><a class="reference external" href="activate-workspace.html">Activate the Workspace</a>: refresh or customize the environment.</p></li>
+<li><p><a class="reference external" href="../../reference/workspace/commands.html">Workspace Commands</a>: look up the setup and repair commands.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="use-external-package.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Use an External Package in a Workspace</a>
+    <a href="../build-and-run.html" title="Next document (Alt+Shift+RightArrow)" class="next">Build and Run Applications</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

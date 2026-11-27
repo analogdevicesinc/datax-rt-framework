@@ -1,0 +1,56 @@
+# `i2c`
+
+I2C bus node for read/write operations via the Zephyr I2C driver API. Supports controller and target roles with read and write operation modes, optional register addressing, 10-bit addressing, and automatic bus recovery.
+
+This page documents the static contract and integration metadata for the
+`i2c` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `i2c` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `uint8_t` |
+| Output | `uint8_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `i2c-bus` | `string` | `i2c0` | I2C controller to use. Must match a node label in the SoC devicetree. | one of: i2c0, i2c1; required |
+| `target-addr` | `int` | — | 7-bit I2C device address (or 10-bit if addr-10bit is set). In controller mode, this is the remote target's address. In target mode, this is the address this node responds at. | required |
+| `bus-speed` | `string` | `fast` | I2C bus speed mode. | one of: standard, fast, fast-plus |
+| `role` | `string` | `controller` | I2C role. Controller initiates bus transactions. Target responds to transactions from a remote controller. Target mode requires CONFIG_I2C_TARGET=y. | one of: controller, target |
+| `operation` | `string` | `read` | I2C operation mode. | one of: read, write |
+| `addr-10bit` | `bool` | — | Use 10-bit I2C addressing mode instead of 7-bit. | — |
+| `reg-addr` | `int` | — | Register address on the I2C target. If omitted, raw read/write without register addressing is used. | — |
+| `reg-addr-size` | `int` | `1` | Register address size in bytes (1 or 2). | — |
+| `transfer-size` | `int` | `1` | Number of bytes to read or write per poll cycle. For read mode, this defines the output buffer size. For write mode, this defines the TX staging buffer size. | — |
+| `num-channels` | `int` | `1` | Number of logical data channels in the output buffer. | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `I2CNode` |
+| Header | `modules/zephyr/i2c_node.hpp` |
+| CMake module | `i2c` |
+
+### Zephyr Integration
+
+| Artifact | Values |
+| -------- | ------ |
+| Kconfig | `CONFIG_I2C=y` |
+| Conf | — |
+| Overlay | — |
+

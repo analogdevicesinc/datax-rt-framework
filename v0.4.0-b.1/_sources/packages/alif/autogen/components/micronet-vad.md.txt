@@ -1,0 +1,39 @@
+# `micronet-vad`
+
+Speech gate built on a MicroNet keyword spotter (Arm ML-Zoo). Takes 16 kHz float audio; each block that completes an MFCC frame classifies the last second on the Ethos-U55. Outputs two int8s, the top class and the window's peak in dBFS, for VadControlNode. Same setup as ethos-inference.
+
+This page documents the static contract and integration metadata for the
+`micronet-vad` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `micronet-vad` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `float` |
+| Output | `int8_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `model` | `string` | — | The MicroNet model's .tflite file name without the extension, one of those alif_ethos_models() built into the image | required |
+| `input-scale` | `float` | `1.0` | The model's input tensor scale | — |
+| `input-zp` | `int` | `0` | The model's input tensor zero point | — |
+| `output-scale` | `float` | `1.0` | The model's output tensor scale | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `MicroNetVadNode` |
+| Header | `alif/modules/zephyr/micronet/micronet_vad_node.hpp` |
+| CMake module | `alif::micronet` |
+

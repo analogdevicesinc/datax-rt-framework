@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Generated API of the component nodes for Zephyr." name="description" />
+
+    <title>Zephyr Specific &#8212; DataX-RT Framework v0.4.0-b.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/example-legend.css?v=56b4ee52" />
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Framework Component Catalog" href="../../autogen/components/index.html" />
+    <link rel="prev" title="NoOS Specific" href="bm.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="v0.4.0-b.1">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Zephyr Specific</a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrtE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationModeE"><code class="docutils literal notranslate"><span class="pre">I2COperationMode</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationMode4READE"><code class="docutils literal notranslate"><span class="pre">READ</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationMode5WRITEE"><code class="docutils literal notranslate"><span class="pre">WRITE</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRoleE"><code class="docutils literal notranslate"><span class="pre">I2CRole</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRole10CONTROLLERE"><code class="docutils literal notranslate"><span class="pre">CONTROLLER</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRole6TARGETE"><code class="docutils literal notranslate"><span class="pre">TARGET</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16SPIOperationModeE"><code class="docutils literal notranslate"><span class="pre">SPIOperationMode</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16SPIOperationMode5WRITEE"><code class="docutils literal notranslate"><span class="pre">WRITE</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16SPIOperationMode4READE"><code class="docutils literal notranslate"><span class="pre">READ</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt16SPIOperationMode10TRANSCEIVEE"><code class="docutils literal notranslate"><span class="pre">TRANSCEIVE</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt21kDefaultSpiBufferSizeE"><code class="docutils literal notranslate"><span class="pre">kDefaultSpiBufferSize</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt20kDefaultSpiFrequencyE"><code class="docutils literal notranslate"><span class="pre">kDefaultSpiFrequency</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfigE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::I2CNodeConfig</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig11target_addrE"><code class="docutils literal notranslate"><span class="pre">target_addr</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig9bus_speedE"><code class="docutils literal notranslate"><span class="pre">bus_speed</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig8reg_addrE"><code class="docutils literal notranslate"><span class="pre">reg_addr</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig13reg_addr_sizeE"><code class="docutils literal notranslate"><span class="pre">reg_addr_size</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig13transfer_sizeE"><code class="docutils literal notranslate"><span class="pre">transfer_size</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig12num_channelsE"><code class="docutils literal notranslate"><span class="pre">num_channels</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig12has_reg_addrE"><code class="docutils literal notranslate"><span class="pre">has_reg_addr</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig10addr_10bitE"><code class="docutils literal notranslate"><span class="pre">addr_10bit</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig7op_modeE"><code class="docutils literal notranslate"><span class="pre">op_mode</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig4roleE"><code class="docutils literal notranslate"><span class="pre">role</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNodeE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::I2CNode</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode7I2CNodeE6NodeIdN3atl6StringE"><code class="docutils literal notranslate"><span class="pre">I2CNode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNodeD0Ev"><code class="docutils literal notranslate"><span class="pre">~I2CNode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7I2CNode10get_paramsEv"><code class="docutils literal notranslate"><span class="pre">get_params()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7I2CNode9get_paramEN3atl10StringViewE12ChannelIndex"><code class="docutils literal notranslate"><span class="pre">get_param()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"><code class="docutils literal notranslate"><span class="pre">set_param()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode5startEv"><code class="docutils literal notranslate"><span class="pre">start()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode5pauseEv"><code class="docutils literal notranslate"><span class="pre">pause()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode6resumeEv"><code class="docutils literal notranslate"><span class="pre">resume()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode4pollEv"><code class="docutils literal notranslate"><span class="pre">poll()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode17PARAM_TARGET_ADDRE"><code class="docutils literal notranslate"><span class="pre">PARAM_TARGET_ADDR</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode15PARAM_BUS_SPEEDE"><code class="docutils literal notranslate"><span class="pre">PARAM_BUS_SPEED</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode14PARAM_REG_ADDRE"><code class="docutils literal notranslate"><span class="pre">PARAM_REG_ADDR</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode19PARAM_REG_ADDR_SIZEE"><code class="docutils literal notranslate"><span class="pre">PARAM_REG_ADDR_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode19PARAM_TRANSFER_SIZEE"><code class="docutils literal notranslate"><span class="pre">PARAM_TRANSFER_SIZE</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode18PARAM_NUM_CHANNELSE"><code class="docutils literal notranslate"><span class="pre">PARAM_NUM_CHANNELS</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode15PARAM_OPERATIONE"><code class="docutils literal notranslate"><span class="pre">PARAM_OPERATION</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode10PARAM_ROLEE"><code class="docutils literal notranslate"><span class="pre">PARAM_ROLE</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CNode17PARAM_LAST_STATUSE"><code class="docutils literal notranslate"><span class="pre">PARAM_LAST_STATUS</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutorE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::KWorkExecutor</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorEv"><code class="docutils literal notranslate"><span class="pre">KWorkExecutor()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorE6Config"><code class="docutils literal notranslate"><span class="pre">KWorkExecutor()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutorD0Ev"><code class="docutils literal notranslate"><span class="pre">~KWorkExecutor()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6submitEN3atl8FunctionIFvvEEE"><code class="docutils literal notranslate"><span class="pre">submit()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor4stopE6TaskId"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6ConfigE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::KWorkExecutor::Config</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6Config5queueE"><code class="docutils literal notranslate"><span class="pre">queue</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6Config16poll_interval_usE"><code class="docutils literal notranslate"><span class="pre">poll_interval_us</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::PipelineShell</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK15PipelineManagerRK8Pipeline"><code class="docutils literal notranslate"><span class="pre">PipelineShell()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellD0Ev"><code class="docutils literal notranslate"><span class="pre">~PipelineShell()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell"><code class="docutils literal notranslate"><span class="pre">PipelineShell()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell"><code class="docutils literal notranslate"><span class="pre">PipelineShell()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellaSERK13PipelineShell"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellaSERR13PipelineShell"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLinkE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::ShmLink</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink7ShmLinkE6HostId6HostId9uintptr_t9uintptr_t6size_t"><code class="docutils literal notranslate"><span class="pre">ShmLink()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink11get_host_idEv"><code class="docutils literal notranslate"><span class="pre">get_host_id()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink7connectEN3atl4SpanIK6HostIdEE"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink17set_write_timeoutE8uint32_t"><code class="docutils literal notranslate"><span class="pre">set_write_timeout()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink19set_connect_timeoutE8uint32_t"><code class="docutils literal notranslate"><span class="pre">set_connect_timeout()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK14ControlMessage"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK11DataMessage"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK15NodeInfoMessage"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK15SetParamMessage"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK10TapMessage"><code class="docutils literal notranslate"><span class="pre">send()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink12set_listenerEP18HostMessageHandlerP22PipelineMessageHandler"><code class="docutils literal notranslate"><span class="pre">set_listener()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7ShmLink4pollEv"><code class="docutils literal notranslate"><span class="pre">poll()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink24DEFAULT_WRITE_TIMEOUT_MSE"><code class="docutils literal notranslate"><span class="pre">DEFAULT_WRITE_TIMEOUT_MS</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7ShmLink12WAIT_FOREVERE"><code class="docutils literal notranslate"><span class="pre">WAIT_FOREVER</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfigE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::SPINodeConfig</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfig11buffer_sizeE"><code class="docutils literal notranslate"><span class="pre">buffer_size</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfig7op_modeE"><code class="docutils literal notranslate"><span class="pre">op_mode</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfig16loopback_enabledE"><code class="docutils literal notranslate"><span class="pre">loopback_enabled</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfig8is_slaveE"><code class="docutils literal notranslate"><span class="pre">is_slave</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt13SPINodeConfig7spi_cfgE"><code class="docutils literal notranslate"><span class="pre">spi_cfg</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINodeE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::SPINode</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode7SPINodeE6NodeIdN3atl6StringE"><code class="docutils literal notranslate"><span class="pre">SPINode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINodeD0Ev"><code class="docutils literal notranslate"><span class="pre">~SPINode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7SPINode10get_paramsEv"><code class="docutils literal notranslate"><span class="pre">get_params()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3ADI4dxrt7SPINode9get_paramEN3atl10StringViewE12ChannelIndex"><code class="docutils literal notranslate"><span class="pre">get_param()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"><code class="docutils literal notranslate"><span class="pre">set_param()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode5startEv"><code class="docutils literal notranslate"><span class="pre">start()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode4pollEv"><code class="docutils literal notranslate"><span class="pre">poll()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode15PARAM_FREQUENCYE"><code class="docutils literal notranslate"><span class="pre">PARAM_FREQUENCY</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode10PARAM_MODEE"><code class="docutils literal notranslate"><span class="pre">PARAM_MODE</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode15PARAM_OPERATIONE"><code class="docutils literal notranslate"><span class="pre">PARAM_OPERATION</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode14PARAM_LOOPBACKE"><code class="docutils literal notranslate"><span class="pre">PARAM_LOOPBACK</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt7SPINode10PARAM_ROLEE"><code class="docutils literal notranslate"><span class="pre">PARAM_ROLE</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNodeE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::UARTNode</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode8UARTNodeE6NodeIdN3atl6StringE"><code class="docutils literal notranslate"><span class="pre">UARTNode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNodeD0Ev"><code class="docutils literal notranslate"><span class="pre">~UARTNode()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode5startEv"><code class="docutils literal notranslate"><span class="pre">start()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode4stopEv"><code class="docutils literal notranslate"><span class="pre">stop()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode5pauseEv"><code class="docutils literal notranslate"><span class="pre">pause()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode6resumeEv"><code class="docutils literal notranslate"><span class="pre">resume()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode4pollEv"><code class="docutils literal notranslate"><span class="pre">poll()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt8UARTNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"><code class="docutils literal notranslate"><span class="pre">configure()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortE"><code class="docutils literal notranslate"><span class="pre">ADI::dxrt::ZephyrUartPort</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortEPK6device8uint32_t"><code class="docutils literal notranslate"><span class="pre">ZephyrUartPort()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortD0Ev"><code class="docutils literal notranslate"><span class="pre">~ZephyrUartPort()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort"><code class="docutils literal notranslate"><span class="pre">ZephyrUartPort()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortaSERK14ZephyrUartPort"><code class="docutils literal notranslate"><span class="pre">operator=()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort5writeEN3atl4SpanIK7uint8_tEE"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort9read_someEN3atl4SpanI7uint8_tEE"><code class="docutils literal notranslate"><span class="pre">read_some()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11" checked=""/><div class="collapse"><a class="reference internal" href="../index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generic.html">Generic Nodes</a></li>
+<li class="toctree-l3 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1" checked=""/><div class="collapse"><a class="reference internal" href="platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="bm.html">NoOS Specific</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../../reference/workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../../reference/cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../../reference/runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="../../reference/target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="../../reference/package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../../reference/contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference/glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="../index.html">API</a></li><li><a href="index.html">Component API</a></li><li><a href="platform-nodes.html">Platform Nodes</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="zephyr-specific">
+<h1>Zephyr Specific<a class="headerlink" href="#zephyr-specific" title="Link to this heading"></a></h1>
+<p>Platform-specific component nodes for Zephyr.</p>
+<p>Source: <code class="docutils literal notranslate"><span class="pre">lib/modules/zephyr/</span></code></p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrtE">
+<span id="_CPPv3N3ADI4dxrtE"></span><span id="_CPPv2N3ADI4dxrtE"></span><span id="ADI::dxrt"></span><span class="target" id="namespaceADI_1_1dxrt"></span><span class="k"><span class="pre">namespace</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dxrt</span></span></span><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16I2COperationModeE">
+<span id="_CPPv3N3ADI4dxrt16I2COperationModeE"></span><span id="_CPPv2N3ADI4dxrt16I2COperationModeE"></span><span class="target" id="namespaceADI_1_1dxrt_1aea4c1a393a178580a8819787b0c9704a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">I2COperationMode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16I2COperationModeE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16I2COperationMode4READE">
+<span id="_CPPv3N3ADI4dxrt16I2COperationMode4READE"></span><span id="_CPPv2N3ADI4dxrt16I2COperationMode4READE"></span><span class="target" id="namespaceADI_1_1dxrt_1aea4c1a393a178580a8819787b0c9704aa3466fab4975481651940ed328aa990e4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">READ</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16I2COperationMode4READE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16I2COperationMode5WRITEE">
+<span id="_CPPv3N3ADI4dxrt16I2COperationMode5WRITEE"></span><span id="_CPPv2N3ADI4dxrt16I2COperationMode5WRITEE"></span><span class="target" id="namespaceADI_1_1dxrt_1aea4c1a393a178580a8819787b0c9704aad4b9e47f65b6e79b010582f15785867e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WRITE</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16I2COperationMode5WRITEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CRoleE">
+<span id="_CPPv3N3ADI4dxrt7I2CRoleE"></span><span id="_CPPv2N3ADI4dxrt7I2CRoleE"></span><span class="target" id="namespaceADI_1_1dxrt_1a06042bb880948218bb5ed96d24773ef8"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">I2CRole</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CRoleE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CRole10CONTROLLERE">
+<span id="_CPPv3N3ADI4dxrt7I2CRole10CONTROLLERE"></span><span id="_CPPv2N3ADI4dxrt7I2CRole10CONTROLLERE"></span><span class="target" id="namespaceADI_1_1dxrt_1a06042bb880948218bb5ed96d24773ef8a42e074e8564dad9034ef033c6a6cf8b6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">CONTROLLER</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CRole10CONTROLLERE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CRole6TARGETE">
+<span id="_CPPv3N3ADI4dxrt7I2CRole6TARGETE"></span><span id="_CPPv2N3ADI4dxrt7I2CRole6TARGETE"></span><span class="target" id="namespaceADI_1_1dxrt_1a06042bb880948218bb5ed96d24773ef8a730950ad798a77ad508aa9e2564d013f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TARGET</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CRole6TARGETE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16SPIOperationModeE">
+<span id="_CPPv3N3ADI4dxrt16SPIOperationModeE"></span><span id="_CPPv2N3ADI4dxrt16SPIOperationModeE"></span><span class="target" id="namespaceADI_1_1dxrt_1a3e429f6232731fb41997d37fb15a1601"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SPIOperationMode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16SPIOperationModeE" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16SPIOperationMode5WRITEE">
+<span id="_CPPv3N3ADI4dxrt16SPIOperationMode5WRITEE"></span><span id="_CPPv2N3ADI4dxrt16SPIOperationMode5WRITEE"></span><span class="target" id="namespaceADI_1_1dxrt_1a3e429f6232731fb41997d37fb15a1601ad4b9e47f65b6e79b010582f15785867e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WRITE</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16SPIOperationMode5WRITEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16SPIOperationMode4READE">
+<span id="_CPPv3N3ADI4dxrt16SPIOperationMode4READE"></span><span id="_CPPv2N3ADI4dxrt16SPIOperationMode4READE"></span><span class="target" id="namespaceADI_1_1dxrt_1a3e429f6232731fb41997d37fb15a1601a3466fab4975481651940ed328aa990e4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">READ</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16SPIOperationMode4READE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt16SPIOperationMode10TRANSCEIVEE">
+<span id="_CPPv3N3ADI4dxrt16SPIOperationMode10TRANSCEIVEE"></span><span id="_CPPv2N3ADI4dxrt16SPIOperationMode10TRANSCEIVEE"></span><span class="target" id="namespaceADI_1_1dxrt_1a3e429f6232731fb41997d37fb15a1601a775cca6869bbf39d24b365efc5e7995f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TRANSCEIVE</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt16SPIOperationMode10TRANSCEIVEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-variables">Variables</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt21kDefaultSpiBufferSizeE">
+<span id="_CPPv3N3ADI4dxrt21kDefaultSpiBufferSizeE"></span><span id="_CPPv2N3ADI4dxrt21kDefaultSpiBufferSizeE"></span><span id="ADI::dxrt::kDefaultSpiBufferSize__uint32_t"></span><span class="target" id="namespaceADI_1_1dxrt_1aa4a8a0efdd93b77eb8cdf5e464258c4c"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultSpiBufferSize</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1024</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt21kDefaultSpiBufferSizeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt20kDefaultSpiFrequencyE">
+<span id="_CPPv3N3ADI4dxrt20kDefaultSpiFrequencyE"></span><span id="_CPPv2N3ADI4dxrt20kDefaultSpiFrequencyE"></span><span id="ADI::dxrt::kDefaultSpiFrequency__uint32_t"></span><span class="target" id="namespaceADI_1_1dxrt_1a152de63fdf4be361364bfac56e53de56"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kDefaultSpiFrequency</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1000000</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt20kDefaultSpiFrequencyE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfigE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfigE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfigE"></span><span id="ADI::dxrt::I2CNodeConfig"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">I2CNodeConfig</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfigE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;i2c_node.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig11target_addrE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig11target_addrE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig11target_addrE"></span><span id="ADI::dxrt::I2CNodeConfig::target_addr__uint16_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a263b33c9fec9bd3fe1cea5c76f9d2176"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">target_addr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0x00</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig11target_addrE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig9bus_speedE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig9bus_speedE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig9bus_speedE"></span><span id="ADI::dxrt::I2CNodeConfig::bus_speed__uint32_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a2321df06029399d7722eb9231f7799d1"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_speed</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="n"><span class="pre">I2C_SPEED_FAST</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig9bus_speedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig8reg_addrE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig8reg_addrE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig8reg_addrE"></span><span id="ADI::dxrt::I2CNodeConfig::reg_addr__uint16_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a0ab12b7457d753ceb6cdc35a23d2cef1"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reg_addr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0x00</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig8reg_addrE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig13reg_addr_sizeE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig13reg_addr_sizeE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig13reg_addr_sizeE"></span><span id="ADI::dxrt::I2CNodeConfig::reg_addr_size__uint8_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a8572202008ab6bf5be507f1ee5615956"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reg_addr_size</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig13reg_addr_sizeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig13transfer_sizeE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig13transfer_sizeE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig13transfer_sizeE"></span><span id="ADI::dxrt::I2CNodeConfig::transfer_size__uint16_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a3710c65137ffdf2c6d5f4a7b73eeaaa6"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transfer_size</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig13transfer_sizeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig12num_channelsE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig12num_channelsE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig12num_channelsE"></span><span id="ADI::dxrt::I2CNodeConfig::num_channels__uint8_t"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1aac848e4417d4ab60089e5ea6195a3c3c"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">num_channels</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig12num_channelsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig12has_reg_addrE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig12has_reg_addrE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig12has_reg_addrE"></span><span id="ADI::dxrt::I2CNodeConfig::has_reg_addr__b"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a02ab380edaac99cda6684f132e584cec"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_reg_addr</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig12has_reg_addrE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig10addr_10bitE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig10addr_10bitE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig10addr_10bitE"></span><span id="ADI::dxrt::I2CNodeConfig::addr_10bit__b"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1af0fd79277b51339184ce83990913326c"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">addr_10bit</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="k"><span class="pre">false</span></span><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig10addr_10bitE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig7op_modeE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig7op_modeE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig7op_modeE"></span><span id="ADI::dxrt::I2CNodeConfig::op_mode__I2COperationMode"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1ac89d4e3b5e3a361ec823fd17ee50afa2"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationModeE" title="ADI::dxrt::I2COperationMode"><span class="n"><span class="pre">I2COperationMode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">op_mode</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationModeE" title="ADI::dxrt::I2COperationMode"><span class="n"><span class="pre">I2COperationMode</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt16I2COperationMode4READE" title="ADI::dxrt::I2COperationMode::READ"><span class="n"><span class="pre">READ</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig7op_modeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13I2CNodeConfig4roleE">
+<span id="_CPPv3N3ADI4dxrt13I2CNodeConfig4roleE"></span><span id="_CPPv2N3ADI4dxrt13I2CNodeConfig4roleE"></span><span id="ADI::dxrt::I2CNodeConfig::role__I2CRole"></span><span class="target" id="structADI_1_1dxrt_1_1I2CNodeConfig_1a530190cd4b0b6425f3bb086fd70c5ac9"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRoleE" title="ADI::dxrt::I2CRole"><span class="n"><span class="pre">I2CRole</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">role</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRoleE" title="ADI::dxrt::I2CRole"><span class="n"><span class="pre">I2CRole</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt7I2CRole10CONTROLLERE" title="ADI::dxrt::I2CRole::CONTROLLER"><span class="n"><span class="pre">CONTROLLER</span></span></a><span class="p"><span class="pre">}</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13I2CNodeConfig4roleE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNodeE">
+<span id="_CPPv3N3ADI4dxrt7I2CNodeE"></span><span id="_CPPv2N3ADI4dxrt7I2CNodeE"></span><span id="ADI::dxrt::I2CNode"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">I2CNode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt4NodeE" title="ADI::dxrt::Node"><span class="n"><span class="pre">Node</span></span></a><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNodeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;i2c_node.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode7I2CNodeE6NodeIdN3atl6StringE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode7I2CNodeE6NodeIdN3atl6StringE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode7I2CNodeE6NodeIdN3atl6StringE"></span><span id="ADI::dxrt::I2CNode::I2CNode__NodeId.atl::String"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1aefb73dd5f1510892fa09ecbec2bb4997"></span><span class="sig-name descname"><span class="n"><span class="pre">I2CNode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6NodeIdE" title="ADI::dxrt::NodeId"><span class="n"><span class="pre">NodeId</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">id</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode7I2CNodeE6NodeIdN3atl6StringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNodeD0Ev">
+<span id="_CPPv3N3ADI4dxrt7I2CNodeD0Ev"></span><span id="_CPPv2N3ADI4dxrt7I2CNodeD0Ev"></span><span id="ADI::dxrt::I2CNode::~I2CNode"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a76091305a520d0729edd4d4b749e67ec"></span><span class="sig-name descname"><span class="n"><span class="pre">~I2CNode</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNodeD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7I2CNode10get_paramsEv">
+<span id="_CPPv3NK3ADI4dxrt7I2CNode10get_paramsEv"></span><span id="_CPPv2NK3ADI4dxrt7I2CNode10get_paramsEv"></span><span id="ADI::dxrt::I2CNode::get_paramsC"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1aaf150e4fa3cc4c82cc393ad32e5ebe3e"></span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt16DynamicParameterE" title="ADI::dxrt::DynamicParameter"><span class="n"><span class="pre">DynamicParameter</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_params</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7I2CNode10get_paramsEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7I2CNode9get_paramEN3atl10StringViewE12ChannelIndex">
+<span id="_CPPv3NK3ADI4dxrt7I2CNode9get_paramEN3atl10StringViewE12ChannelIndex"></span><span id="_CPPv2NK3ADI4dxrt7I2CNode9get_paramEN3atl10StringViewE12ChannelIndex"></span><span id="ADI::dxrt::I2CNode::get_param__atl::StringView.ChannelIndexC"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a936ee218b08d13b4550aad3be1d5b5b9"></span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_param</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt12ChannelIndexE" title="ADI::dxrt::ChannelIndex"><span class="n"><span class="pre">ChannelIndex</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">ch_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7I2CNode9get_paramEN3atl10StringViewE12ChannelIndex" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"></span><span id="ADI::dxrt::I2CNode::set_param__atl::StringView.atl::StringView.atl::Option:ChannelIndex:"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a24b8db586908720adefe888d50b00127"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_param</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Option</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt12ChannelIndexE" title="ADI::dxrt::ChannelIndex"><span class="n"><span class="pre">ChannelIndex</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ch_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="ADI::dxrt::I2CNode::configure__RcBuffer.atl::Span:ParameterValueC:"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1ab4042b754cec628507117b1e91b6d0b9"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt8RcBufferE" title="ADI::dxrt::RcBuffer"><span class="n"><span class="pre">RcBuffer</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt14ParameterValueE" title="ADI::dxrt::ParameterValue"><span class="n"><span class="pre">ParameterValue</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode5startEv">
+<span id="_CPPv3N3ADI4dxrt7I2CNode5startEv"></span><span id="_CPPv2N3ADI4dxrt7I2CNode5startEv"></span><span id="ADI::dxrt::I2CNode::start"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a65736410f01f28cbfd2c4fa183fd4753"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode5startEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode4stopEv">
+<span id="_CPPv3N3ADI4dxrt7I2CNode4stopEv"></span><span id="_CPPv2N3ADI4dxrt7I2CNode4stopEv"></span><span id="ADI::dxrt::I2CNode::stop"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1ad09ddc1ad10dca918326c3935c9cac5e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode4stopEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode5pauseEv">
+<span id="_CPPv3N3ADI4dxrt7I2CNode5pauseEv"></span><span id="_CPPv2N3ADI4dxrt7I2CNode5pauseEv"></span><span id="ADI::dxrt::I2CNode::pause"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a096a2a33c53868e8b3225304e3573f71"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pause</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode5pauseEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode6resumeEv">
+<span id="_CPPv3N3ADI4dxrt7I2CNode6resumeEv"></span><span id="_CPPv2N3ADI4dxrt7I2CNode6resumeEv"></span><span id="ADI::dxrt::I2CNode::resume"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a8b45e6813cbc7246debae5b1f22ececd"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode6resumeEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode4pollEv">
+<span id="_CPPv3N3ADI4dxrt7I2CNode4pollEv"></span><span id="_CPPv2N3ADI4dxrt7I2CNode4pollEv"></span><span id="ADI::dxrt::I2CNode::poll"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1ab6fa76be3b1afdf1c32f3b81d4eac436"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode4pollEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode17PARAM_TARGET_ADDRE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode17PARAM_TARGET_ADDRE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode17PARAM_TARGET_ADDRE"></span><span id="ADI::dxrt::I2CNode::PARAM_TARGET_ADDR__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a4dd28d758b023814b13a5ad49516d1a1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_TARGET_ADDR</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;target_addr&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode17PARAM_TARGET_ADDRE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode15PARAM_BUS_SPEEDE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode15PARAM_BUS_SPEEDE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode15PARAM_BUS_SPEEDE"></span><span id="ADI::dxrt::I2CNode::PARAM_BUS_SPEED__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1aa1ba45062cdea544d3f637b462d0342b"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_BUS_SPEED</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;bus_speed&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode15PARAM_BUS_SPEEDE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode14PARAM_REG_ADDRE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode14PARAM_REG_ADDRE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode14PARAM_REG_ADDRE"></span><span id="ADI::dxrt::I2CNode::PARAM_REG_ADDR__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a6e55465b40d892a04ff5767109ca2081"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_REG_ADDR</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;reg_addr&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode14PARAM_REG_ADDRE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode19PARAM_REG_ADDR_SIZEE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode19PARAM_REG_ADDR_SIZEE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode19PARAM_REG_ADDR_SIZEE"></span><span id="ADI::dxrt::I2CNode::PARAM_REG_ADDR_SIZE__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a7dd6853fabce118e6728dae2b33ddeee"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_REG_ADDR_SIZE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;reg_addr_size&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode19PARAM_REG_ADDR_SIZEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode19PARAM_TRANSFER_SIZEE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode19PARAM_TRANSFER_SIZEE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode19PARAM_TRANSFER_SIZEE"></span><span id="ADI::dxrt::I2CNode::PARAM_TRANSFER_SIZE__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1adbdd1589cd9fece44c765e5c7749294f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_TRANSFER_SIZE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;transfer_size&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode19PARAM_TRANSFER_SIZEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode18PARAM_NUM_CHANNELSE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode18PARAM_NUM_CHANNELSE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode18PARAM_NUM_CHANNELSE"></span><span id="ADI::dxrt::I2CNode::PARAM_NUM_CHANNELS__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a81b4def6f7889ae23f302f674cc7ca2e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_NUM_CHANNELS</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;num_channels&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode18PARAM_NUM_CHANNELSE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode15PARAM_OPERATIONE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode15PARAM_OPERATIONE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode15PARAM_OPERATIONE"></span><span id="ADI::dxrt::I2CNode::PARAM_OPERATION__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a63945cc3418acb25672162448ceb183e"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_OPERATION</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;operation&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode15PARAM_OPERATIONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode10PARAM_ROLEE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode10PARAM_ROLEE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode10PARAM_ROLEE"></span><span id="ADI::dxrt::I2CNode::PARAM_ROLE__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1a438cad5037658a17e232db72fe318c8f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_ROLE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;role&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode10PARAM_ROLEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7I2CNode17PARAM_LAST_STATUSE">
+<span id="_CPPv3N3ADI4dxrt7I2CNode17PARAM_LAST_STATUSE"></span><span id="_CPPv2N3ADI4dxrt7I2CNode17PARAM_LAST_STATUSE"></span><span id="ADI::dxrt::I2CNode::PARAM_LAST_STATUS__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1I2CNode_1ab38100fab7c0cc34188a0f9ea7ee549f"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_LAST_STATUS</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;last_status&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7I2CNode17PARAM_LAST_STATUSE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutorE">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutorE"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutorE"></span><span id="ADI::dxrt::KWorkExecutor"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KWorkExecutor</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt12TaskExecutorE" title="ADI::dxrt::TaskExecutor"><span class="n"><span class="pre">TaskExecutor</span></span></a><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutorE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;kwork_executor.hpp&gt;</em></div>
+<p>Executor running each task as a delayable work item on a workqueue. </p>
+<p>A task is polled when notified, or at the latest poll_interval_us after its last poll. All tasks share the workqueue’s thread, so no per-task stacks; a poll that blocks holds up every other item on that queue, so prefer a dedicated queue over the system one. Zephyr only. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorEv">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor13KWorkExecutorEv"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor13KWorkExecutorEv"></span><span id="ADI::dxrt::KWorkExecutor::KWorkExecutor"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor_1a8abf90456f4f6fcfb9f520280d289655"></span><span class="sig-name descname"><span class="n"><span class="pre">KWorkExecutor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">default</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorE6Config">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor13KWorkExecutorE6Config"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor13KWorkExecutorE6Config"></span><span id="ADI::dxrt::KWorkExecutor::KWorkExecutor__Config"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor_1a821134e3775423a7189b0fcc30ca9f27"></span><span class="k"><span class="pre">inline</span></span><span class="w"> </span><span class="k"><span class="pre">explicit</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">KWorkExecutor</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6ConfigE" title="ADI::dxrt::KWorkExecutor::Config"><span class="n"><span class="pre">Config</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">config</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor13KWorkExecutorE6Config" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutorD0Ev">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutorD0Ev"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutorD0Ev"></span><span id="ADI::dxrt::KWorkExecutor::~KWorkExecutor"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor_1a4d48790f0c6bc6a0f0dc13fec2b2be4f"></span><span class="sig-name descname"><span class="n"><span class="pre">~KWorkExecutor</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutorD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor6submitEN3atl8FunctionIFvvEEE">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor6submitEN3atl8FunctionIFvvEEE"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor6submitEN3atl8FunctionIFvvEEE"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor_1a0e47c92bebacdb4060aa06ab52cd2e08"></span><span class="n"><span class="pre">Task</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">submit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Function</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">poll_fn</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6submitEN3atl8FunctionIFvvEEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor4stopE6TaskId">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor4stopE6TaskId"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor4stopE6TaskId"></span><span id="ADI::dxrt::KWorkExecutor::stop__TaskId"></span><span class="target" id="classADI_1_1dxrt_1_1KWorkExecutor_1a7c3f0494be7878d00e249182a85a93af"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">TaskId</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">task_id</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor4stopE6TaskId" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor6ConfigE">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor6ConfigE"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor6ConfigE"></span><span id="ADI::dxrt::KWorkExecutor::Config"></span><span class="target" id="structADI_1_1dxrt_1_1KWorkExecutor_1_1Config"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Config</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6ConfigE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;kwork_executor.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor6Config5queueE">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor6Config5queueE"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor6Config5queueE"></span><span id="ADI::dxrt::KWorkExecutor::Config::queue__k_work_qP"></span><span class="target" id="structADI_1_1dxrt_1_1KWorkExecutor_1_1Config_1a63f04571b2718ba426f9947d30a2f5d2"></span><span class="n"><span class="pre">k_work_q</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">queue</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">nullptr</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6Config5queueE" title="Link to this definition"></a><br /></dt>
+<dd><p>Workqueue the tasks run on, started by the caller (nullptr = system workqueue). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13KWorkExecutor6Config16poll_interval_usE">
+<span id="_CPPv3N3ADI4dxrt13KWorkExecutor6Config16poll_interval_usE"></span><span id="_CPPv2N3ADI4dxrt13KWorkExecutor6Config16poll_interval_usE"></span><span id="ADI::dxrt::KWorkExecutor::Config::poll_interval_us__uint32_t"></span><span class="target" id="structADI_1_1dxrt_1_1KWorkExecutor_1_1Config_1a7a9d16a5880955b0705b25517a58828f"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll_interval_us</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1000</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13KWorkExecutor6Config16poll_interval_usE" title="Link to this definition"></a><br /></dt>
+<dd><p>Longest wait between two polls of a task (microseconds, rounded up to a tick). </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShellE">
+<span id="_CPPv3N3ADI4dxrt13PipelineShellE"></span><span id="_CPPv2N3ADI4dxrt13PipelineShellE"></span><span id="ADI::dxrt::PipelineShell"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PipelineShell</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShellE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;pipeline_shell.hpp&gt;</em></div>
+<p>Zephyr shell (<code class="docutils literal notranslate"><a class="reference internal" href="../../reference/profiling.html#namespaceADI_1_1dxrt"><span class="std std-ref"><span class="pre">dxrt</span></span></a> <span class="pre">...</span></code> commands) controlling a PipelineManager. </p>
+<p>Setup:<ul class="simple">
+<li><p>link <code class="docutils literal notranslate"><span class="pre">dxrt::pipeline_shell</span></code> and enable the shell in Kconfig (prj.conf / board .conf): <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CONFIG_SHELL</span><span class="o">=</span><span class="n">y</span>
+<span class="n">CONFIG_SHELL_BACKEND_SERIAL</span><span class="o">=</span><span class="n">y</span>
+<span class="n">CONFIG_SHELL_BACKEND_SERIAL_API_INTERRUPT_DRIVEN</span><span class="o">=</span><span class="n">y</span>
+</pre></div>
+</div>
+</p></li>
+<li><p>pick the UART in the devicetree overlay with <code class="docutils literal notranslate"><span class="pre">chosen</span> <span class="pre">{</span> <span class="pre">zephyr,shell-uart</span> <span class="pre">=</span> <span class="pre">&amp;uart0;</span> <span class="pre">};</span></code>. Any other Zephyr shell backend (CONFIG_SHELL_BACKEND_RTT, _TELNET, …) works too: the commands are backend-agnostic</p></li>
+</ul>
+</p>
+<p>See <a class="icon link reference external" href="https://docs.zephyrproject.org/latest/services/shell/index.html" target="_blank">https://docs.zephyrproject.org/latest/services/shell/index.html</a> for the backends and their Kconfig options.</p>
+<p>Commands run on the shell thread and call the PipelineManager directly; its owning thread only has to keep calling poll(). At most one instance may exist, and it must outlive any command still running: <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PipelineShell</span> <span class="n">shell</span><span class="p">(</span><span class="o">*</span><span class="n">pm</span><span class="p">,</span> <span class="n">PIPELINE</span><span class="p">);</span>
+<span class="k">while</span> <span class="p">(</span><span class="n">true</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">pm</span><span class="o">-&gt;</span><span class="n">poll</span><span class="p">();</span>
+    <span class="n">Thread</span><span class="p">::</span><span class="n">sleep_us</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK15PipelineManagerRK8Pipeline">
+<span id="_CPPv3N3ADI4dxrt13PipelineShell13PipelineShellERK15PipelineManagerRK8Pipeline"></span><span id="_CPPv2N3ADI4dxrt13PipelineShell13PipelineShellERK15PipelineManagerRK8Pipeline"></span><span id="ADI::dxrt::PipelineShell::PipelineShell__PipelineManagerCR.PipelineCR"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1aa4d777ca1cf1239dee4e2539b594ad4e"></span><span class="sig-name descname"><span class="n"><span class="pre">PipelineShell</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt15PipelineManagerE" title="ADI::dxrt::PipelineManager"><span class="n"><span class="pre">PipelineManager</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pm</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt8PipelineE" title="ADI::dxrt::Pipeline"><span class="n"><span class="pre">Pipeline</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">pipeline</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK15PipelineManagerRK8Pipeline" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShellD0Ev">
+<span id="_CPPv3N3ADI4dxrt13PipelineShellD0Ev"></span><span id="_CPPv2N3ADI4dxrt13PipelineShellD0Ev"></span><span id="ADI::dxrt::PipelineShell::~PipelineShell"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1a1768b8d1839536f9d34b428ca322eea8"></span><span class="sig-name descname"><span class="n"><span class="pre">~PipelineShell</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShellD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell">
+<span id="_CPPv3N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell"></span><span id="_CPPv2N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell"></span><span id="ADI::dxrt::PipelineShell::PipelineShell__PipelineShellCR"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1ae6ec02000597b6ca31c44039e2f038be"></span><span class="sig-name descname"><span class="n"><span class="pre">PipelineShell</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell" title="ADI::dxrt::PipelineShell::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERK13PipelineShell" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell">
+<span id="_CPPv3N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell"></span><span id="_CPPv2N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell"></span><span id="ADI::dxrt::PipelineShell::PipelineShell__PipelineShellRR"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1ae130198e2b789f3692e62336bae3dd90"></span><span class="sig-name descname"><span class="n"><span class="pre">PipelineShell</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell" title="ADI::dxrt::PipelineShell::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShell13PipelineShellERR13PipelineShell" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShellaSERK13PipelineShell">
+<span id="_CPPv3N3ADI4dxrt13PipelineShellaSERK13PipelineShell"></span><span id="_CPPv2N3ADI4dxrt13PipelineShellaSERK13PipelineShell"></span><span id="ADI::dxrt::PipelineShell::assign-operator__PipelineShellCR"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1ada8504188974a9783bf4af711ba887d6"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellE" title="ADI::dxrt::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellE" title="ADI::dxrt::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShellaSERK13PipelineShell" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13PipelineShellaSERR13PipelineShell">
+<span id="_CPPv3N3ADI4dxrt13PipelineShellaSERR13PipelineShell"></span><span id="_CPPv2N3ADI4dxrt13PipelineShellaSERR13PipelineShell"></span><span id="ADI::dxrt::PipelineShell::assign-operator__PipelineShellRR"></span><span class="target" id="classADI_1_1dxrt_1_1PipelineShell_1a8e6fca646a852658d1a5e73a271116f4"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellE" title="ADI::dxrt::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N3ADI4dxrt13PipelineShellE" title="ADI::dxrt::PipelineShell"><span class="n"><span class="pre">PipelineShell</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13PipelineShellaSERR13PipelineShell" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLinkE">
+<span id="_CPPv3N3ADI4dxrt7ShmLinkE"></span><span id="_CPPv2N3ADI4dxrt7ShmLinkE"></span><span id="ADI::dxrt::ShmLink"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ShmLink</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt11MessageLinkE" title="ADI::dxrt::MessageLink"><span class="n"><span class="pre">MessageLink</span></span></a><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLinkE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;shm_link.hpp&gt;</em></div>
+<p>MessageLink to one peer core over shared memory: a Zephyr spsc_pbuf per direction, one packet per message: the message_codec type, 3 reserved bytes (so a Data block stays 4-byte aligned), then the message_codec payload.</p>
+<p>Each core initialises the ring it writes in <a class="reference internal" href="#classADI_1_1dxrt_1_1ShmLink_1a48b275d8376ad72513c596b6984b9a46"><span class="std std-ref">connect()</span></a> and, unless told otherwise (<a class="reference internal" href="#classADI_1_1dxrt_1_1ShmLink_1ab841eb601ea7b5f49a7e654edea88bb1"><span class="std std-ref">set_connect_timeout()</span></a>), waits there until its peer has initialised the other. Both cores start on rings zeroed in memory (not only in a core’s cache). A packet larger than half the ring’s data area less 8 bytes is refused. A send waits while the ring is full, draining the other ring meanwhile, and fails, dropping the whole message, if it still doesn’t fit after the write timeout.</p>
+<p>Requires CONFIG_SPSC_PBUF=y. Rings in cacheable memory also need CONFIG_CACHE_MANAGEMENT=y and spsc_pbuf’s cache handling (not CONFIG_SPSC_PBUF_CACHE_NEVER). </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink7ShmLinkE6HostId6HostId9uintptr_t9uintptr_t6size_t">
+<span id="_CPPv3N3ADI4dxrt7ShmLink7ShmLinkE6HostId6HostId9uintptr_t9uintptr_t6size_t"></span><span id="_CPPv2N3ADI4dxrt7ShmLink7ShmLinkE6HostId6HostId9uintptr_t9uintptr_t6size_t"></span><span id="ADI::dxrt::ShmLink::ShmLink__HostId.HostId.uintptr_t.uintptr_t.s"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a90e0a7af644d79f3a7770340c8df49ba"></span><span class="sig-name descname"><span class="n"><span class="pre">ShmLink</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6HostIdE" title="ADI::dxrt::HostId"><span class="n"><span class="pre">HostId</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">host_id</span></span>, <a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6HostIdE" title="ADI::dxrt::HostId"><span class="n"><span class="pre">HostId</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">manager_host</span></span>, <span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tx_address</span></span>, <span class="n"><span class="pre">uintptr_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rx_address</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bytes</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink7ShmLinkE6HostId6HostId9uintptr_t9uintptr_t6size_t" title="Link to this definition"></a><br /></dt>
+<dd><p>The ring this core writes and the one it reads, <code class="docutils literal notranslate"><span class="pre">bytes</span></code> each: 256 B to 64 KiB, a multiple of the spsc_pbuf cache line and aligned to it. The peer passes them swapped. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink11get_host_idEv">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink11get_host_idEv"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink11get_host_idEv"></span><span id="ADI::dxrt::ShmLink::get_host_idC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a61c8882f1f05104063b800d1e26cc71c"></span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6HostIdE" title="ADI::dxrt::HostId"><span class="n"><span class="pre">HostId</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_host_id</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink11get_host_idEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink7connectEN3atl4SpanIK6HostIdEE">
+<span id="_CPPv3N3ADI4dxrt7ShmLink7connectEN3atl4SpanIK6HostIdEE"></span><span id="_CPPv2N3ADI4dxrt7ShmLink7connectEN3atl4SpanIK6HostIdEE"></span><span id="ADI::dxrt::ShmLink::connect__atl::Span:HostIdC:"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a48b275d8376ad72513c596b6984b9a46"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">connect</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6HostIdE" title="ADI::dxrt::HostId"><span class="n"><span class="pre">HostId</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">hosts_to_connect</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink7connectEN3atl4SpanIK6HostIdEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink17set_write_timeoutE8uint32_t">
+<span id="_CPPv3N3ADI4dxrt7ShmLink17set_write_timeoutE8uint32_t"></span><span id="_CPPv2N3ADI4dxrt7ShmLink17set_write_timeoutE8uint32_t"></span><span id="ADI::dxrt::ShmLink::set_write_timeout__uint32_t"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1ae0f188f787a13a26262468af2236b713"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_write_timeout</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeout_ms</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink17set_write_timeoutE8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd><p>How long a send waits for room in a full ring before dropping the message. Set before <a class="reference internal" href="#classADI_1_1dxrt_1_1ShmLink_1a48b275d8376ad72513c596b6984b9a46"><span class="std std-ref">connect()</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink19set_connect_timeoutE8uint32_t">
+<span id="_CPPv3N3ADI4dxrt7ShmLink19set_connect_timeoutE8uint32_t"></span><span id="_CPPv2N3ADI4dxrt7ShmLink19set_connect_timeoutE8uint32_t"></span><span id="ADI::dxrt::ShmLink::set_connect_timeout__uint32_t"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1ab841eb601ea7b5f49a7e654edea88bb1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_connect_timeout</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">timeout_ms</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink19set_connect_timeoutE8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd><p>How long <a class="reference internal" href="#classADI_1_1dxrt_1_1ShmLink_1a48b275d8376ad72513c596b6984b9a46"><span class="std std-ref">connect()</span></a> waits for the peer to initialise its ring, failing if it hasn’t by then: WAIT_FOREVER (the default) or a timeout; 0 doesn’t wait. Set before <a class="reference internal" href="#classADI_1_1dxrt_1_1ShmLink_1a48b275d8376ad72513c596b6984b9a46"><span class="std std-ref">connect()</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4sendERK14ControlMessage">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4sendERK14ControlMessage"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4sendERK14ControlMessage"></span><span id="ADI::dxrt::ShmLink::send__ControlMessageCRC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a5e559e10ab3f578dbc4015811e6ea071"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt14ControlMessageE" title="ADI::dxrt::ControlMessage"><span class="n"><span class="pre">ControlMessage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK14ControlMessage" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4sendERK11DataMessage">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4sendERK11DataMessage"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4sendERK11DataMessage"></span><span id="ADI::dxrt::ShmLink::send__DataMessageCRC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1ab5fe9f60846e352ee2e5a4bf9a12f272"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt11DataMessageE" title="ADI::dxrt::DataMessage"><span class="n"><span class="pre">DataMessage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK11DataMessage" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4sendERK15NodeInfoMessage">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4sendERK15NodeInfoMessage"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4sendERK15NodeInfoMessage"></span><span id="ADI::dxrt::ShmLink::send__NodeInfoMessageCRC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a3b9e511127b8fd737db8265a48c3ee82"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt15NodeInfoMessageE" title="ADI::dxrt::NodeInfoMessage"><span class="n"><span class="pre">NodeInfoMessage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK15NodeInfoMessage" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4sendERK15SetParamMessage">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4sendERK15SetParamMessage"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4sendERK15SetParamMessage"></span><span id="ADI::dxrt::ShmLink::send__SetParamMessageCRC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a7349eccae8de8405b83f728abad618f3"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt15SetParamMessageE" title="ADI::dxrt::SetParamMessage"><span class="n"><span class="pre">SetParamMessage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK15SetParamMessage" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4sendERK10TapMessage">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4sendERK10TapMessage"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4sendERK10TapMessage"></span><span id="ADI::dxrt::ShmLink::send__TapMessageCRC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1ac04e0f0ef5d13d44e5537cd1d49b061b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt10TapMessageE" title="ADI::dxrt::TapMessage"><span class="n"><span class="pre">TapMessage</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">msg</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4sendERK10TapMessage" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink12set_listenerEP18HostMessageHandlerP22PipelineMessageHandler">
+<span id="_CPPv3N3ADI4dxrt7ShmLink12set_listenerEP18HostMessageHandlerP22PipelineMessageHandler"></span><span id="_CPPv2N3ADI4dxrt7ShmLink12set_listenerEP18HostMessageHandlerP22PipelineMessageHandler"></span><span id="ADI::dxrt::ShmLink::set_listener__HostMessageHandlerP.PipelineMessageHandlerP"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a6363c44d84e2809d51f0444243e005ce"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_listener</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt18HostMessageHandlerE" title="ADI::dxrt::HostMessageHandler"><span class="n"><span class="pre">HostMessageHandler</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">host</span></span>, <a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt22PipelineMessageHandlerE" title="ADI::dxrt::PipelineMessageHandler"><span class="n"><span class="pre">PipelineMessageHandler</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pipeline</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink12set_listenerEP18HostMessageHandlerP22PipelineMessageHandler" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7ShmLink4pollEv">
+<span id="_CPPv3NK3ADI4dxrt7ShmLink4pollEv"></span><span id="_CPPv2NK3ADI4dxrt7ShmLink4pollEv"></span><span id="ADI::dxrt::ShmLink::pollC"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1af8c04b825cece8b70439b05aef808093"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7ShmLink4pollEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink24DEFAULT_WRITE_TIMEOUT_MSE">
+<span id="_CPPv3N3ADI4dxrt7ShmLink24DEFAULT_WRITE_TIMEOUT_MSE"></span><span id="_CPPv2N3ADI4dxrt7ShmLink24DEFAULT_WRITE_TIMEOUT_MSE"></span><span id="ADI::dxrt::ShmLink::DEFAULT_WRITE_TIMEOUT_MS__uint32_t"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1a8222e4a4be9f61605a4ec18c81dfa6da"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEFAULT_WRITE_TIMEOUT_MS</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1000</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink24DEFAULT_WRITE_TIMEOUT_MSE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7ShmLink12WAIT_FOREVERE">
+<span id="_CPPv3N3ADI4dxrt7ShmLink12WAIT_FOREVERE"></span><span id="_CPPv2N3ADI4dxrt7ShmLink12WAIT_FOREVERE"></span><span id="ADI::dxrt::ShmLink::WAIT_FOREVER__uint32_t"></span><span class="target" id="classADI_1_1dxrt_1_1ShmLink_1aae39375ceb65eba7b8eddc3ecbf48541"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">WAIT_FOREVER</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">UINT32_MAX</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7ShmLink12WAIT_FOREVERE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfigE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfigE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfigE"></span><span id="ADI::dxrt::SPINodeConfig"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SPINodeConfig</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfigE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;spi_node.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfig11buffer_sizeE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfig11buffer_sizeE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfig11buffer_sizeE"></span><span id="ADI::dxrt::SPINodeConfig::buffer_size__uint32_t"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig_1a18789ab196f2c2300479874ca59d4099"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">buffer_size</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfig11buffer_sizeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfig7op_modeE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfig7op_modeE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfig7op_modeE"></span><span id="ADI::dxrt::SPINodeConfig::op_mode__SPIOperationMode"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig_1af1f1ab7b73cd1cf83f05dcdf52aefcc2"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt16SPIOperationModeE" title="ADI::dxrt::SPIOperationMode"><span class="n"><span class="pre">SPIOperationMode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">op_mode</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfig7op_modeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfig16loopback_enabledE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfig16loopback_enabledE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfig16loopback_enabledE"></span><span id="ADI::dxrt::SPINodeConfig::loopback_enabled__b"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig_1a14d07be1be713248fa73910ecd4b988e"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loopback_enabled</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfig16loopback_enabledE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfig8is_slaveE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfig8is_slaveE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfig8is_slaveE"></span><span id="ADI::dxrt::SPINodeConfig::is_slave__b"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig_1a73aa08c1734dc9129cd60e3a90461bd1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_slave</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfig8is_slaveE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt13SPINodeConfig7spi_cfgE">
+<span id="_CPPv3N3ADI4dxrt13SPINodeConfig7spi_cfgE"></span><span id="_CPPv2N3ADI4dxrt13SPINodeConfig7spi_cfgE"></span><span id="ADI::dxrt::SPINodeConfig::spi_cfg__spi_config"></span><span class="target" id="structADI_1_1dxrt_1_1SPINodeConfig_1a4bfccd492515438be03d68fff9de89aa"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">spi_config</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">spi_cfg</span></span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt13SPINodeConfig7spi_cfgE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINodeE">
+<span id="_CPPv3N3ADI4dxrt7SPINodeE"></span><span id="_CPPv2N3ADI4dxrt7SPINodeE"></span><span id="ADI::dxrt::SPINode"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SPINode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt4NodeE" title="ADI::dxrt::Node"><span class="n"><span class="pre">Node</span></span></a><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINodeE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;spi_node.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode7SPINodeE6NodeIdN3atl6StringE">
+<span id="_CPPv3N3ADI4dxrt7SPINode7SPINodeE6NodeIdN3atl6StringE"></span><span id="_CPPv2N3ADI4dxrt7SPINode7SPINodeE6NodeIdN3atl6StringE"></span><span id="ADI::dxrt::SPINode::SPINode__NodeId.atl::String"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1abd420a364505bec7f15258c985c2d01f"></span><span class="sig-name descname"><span class="n"><span class="pre">SPINode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6NodeIdE" title="ADI::dxrt::NodeId"><span class="n"><span class="pre">NodeId</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">id</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode7SPINodeE6NodeIdN3atl6StringE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINodeD0Ev">
+<span id="_CPPv3N3ADI4dxrt7SPINodeD0Ev"></span><span id="_CPPv2N3ADI4dxrt7SPINodeD0Ev"></span><span id="ADI::dxrt::SPINode::~SPINode"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a290abfdc4ba50baaecd9493f919103c9"></span><span class="sig-name descname"><span class="n"><span class="pre">~SPINode</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINodeD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7SPINode10get_paramsEv">
+<span id="_CPPv3NK3ADI4dxrt7SPINode10get_paramsEv"></span><span id="_CPPv2NK3ADI4dxrt7SPINode10get_paramsEv"></span><span id="ADI::dxrt::SPINode::get_paramsC"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1ad1c567f20ed58299ae2572dbdd3d747c"></span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt16DynamicParameterE" title="ADI::dxrt::DynamicParameter"><span class="n"><span class="pre">DynamicParameter</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_params</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7SPINode10get_paramsEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3ADI4dxrt7SPINode9get_paramEN3atl10StringViewE12ChannelIndex">
+<span id="_CPPv3NK3ADI4dxrt7SPINode9get_paramEN3atl10StringViewE12ChannelIndex"></span><span id="_CPPv2NK3ADI4dxrt7SPINode9get_paramEN3atl10StringViewE12ChannelIndex"></span><span id="ADI::dxrt::SPINode::get_param__atl::StringView.ChannelIndexC"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a5d178e72f79e84e2cc9aa48733abcfc0"></span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_param</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt12ChannelIndexE" title="ADI::dxrt::ChannelIndex"><span class="n"><span class="pre">ChannelIndex</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">ch_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4NK3ADI4dxrt7SPINode9get_paramEN3atl10StringViewE12ChannelIndex" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE">
+<span id="_CPPv3N3ADI4dxrt7SPINode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"></span><span id="_CPPv2N3ADI4dxrt7SPINode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE"></span><span id="ADI::dxrt::SPINode::set_param__atl::StringView.atl::StringView.atl::Option:ChannelIndex:"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a9e9ae960cea06c2f371c91332b526757"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_param</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Option</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt12ChannelIndexE" title="ADI::dxrt::ChannelIndex"><span class="n"><span class="pre">ChannelIndex</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">ch_index</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode9set_paramEN3atl10StringViewEN3atl10StringViewEN3atl6OptionI12ChannelIndexEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode5startEv">
+<span id="_CPPv3N3ADI4dxrt7SPINode5startEv"></span><span id="_CPPv2N3ADI4dxrt7SPINode5startEv"></span><span id="ADI::dxrt::SPINode::start"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1ac26375b9ee25933c6a25942a13c903e7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode5startEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode4stopEv">
+<span id="_CPPv3N3ADI4dxrt7SPINode4stopEv"></span><span id="_CPPv2N3ADI4dxrt7SPINode4stopEv"></span><span id="ADI::dxrt::SPINode::stop"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a036d3ffd7021decd8a7efa3ea979d536"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode4stopEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode4pollEv">
+<span id="_CPPv3N3ADI4dxrt7SPINode4pollEv"></span><span id="_CPPv2N3ADI4dxrt7SPINode4pollEv"></span><span id="ADI::dxrt::SPINode::poll"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a4b3e83696ac0c158ec46f7ed83280cf8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode4pollEv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE">
+<span id="_CPPv3N3ADI4dxrt7SPINode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="_CPPv2N3ADI4dxrt7SPINode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="ADI::dxrt::SPINode::configure__RcBuffer.atl::Span:ParameterValueC:"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a04e3733f88aa4a121203c1bd8857d8c9"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt8RcBufferE" title="ADI::dxrt::RcBuffer"><span class="n"><span class="pre">RcBuffer</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt14ParameterValueE" title="ADI::dxrt::ParameterValue"><span class="n"><span class="pre">ParameterValue</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-attributes">Public Static Attributes</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode15PARAM_FREQUENCYE">
+<span id="_CPPv3N3ADI4dxrt7SPINode15PARAM_FREQUENCYE"></span><span id="_CPPv2N3ADI4dxrt7SPINode15PARAM_FREQUENCYE"></span><span id="ADI::dxrt::SPINode::PARAM_FREQUENCY__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1ae53247c54a3d0cd111b41eeb08976202"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_FREQUENCY</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;frequency&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode15PARAM_FREQUENCYE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode10PARAM_MODEE">
+<span id="_CPPv3N3ADI4dxrt7SPINode10PARAM_MODEE"></span><span id="_CPPv2N3ADI4dxrt7SPINode10PARAM_MODEE"></span><span id="ADI::dxrt::SPINode::PARAM_MODE__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a322e6fe6be663e8c9fab51123a3b6573"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_MODE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;mode&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode10PARAM_MODEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode15PARAM_OPERATIONE">
+<span id="_CPPv3N3ADI4dxrt7SPINode15PARAM_OPERATIONE"></span><span id="_CPPv2N3ADI4dxrt7SPINode15PARAM_OPERATIONE"></span><span id="ADI::dxrt::SPINode::PARAM_OPERATION__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a6147a020f4fc1458c377dda3b504efed"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_OPERATION</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;operation&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode15PARAM_OPERATIONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode14PARAM_LOOPBACKE">
+<span id="_CPPv3N3ADI4dxrt7SPINode14PARAM_LOOPBACKE"></span><span id="_CPPv2N3ADI4dxrt7SPINode14PARAM_LOOPBACKE"></span><span id="ADI::dxrt::SPINode::PARAM_LOOPBACK__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1a327acda30470aad90820e1ec1b0f8ac1"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_LOOPBACK</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;loopback&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode14PARAM_LOOPBACKE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt7SPINode10PARAM_ROLEE">
+<span id="_CPPv3N3ADI4dxrt7SPINode10PARAM_ROLEE"></span><span id="_CPPv2N3ADI4dxrt7SPINode10PARAM_ROLEE"></span><span id="ADI::dxrt::SPINode::PARAM_ROLE__atl::StringView"></span><span class="target" id="classADI_1_1dxrt_1_1SPINode_1ac867b5eb07180433cd032058aec1a32a"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">StringView</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PARAM_ROLE</span></span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="s"><span class="pre">&quot;role&quot;</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt7SPINode10PARAM_ROLEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNodeE">
+<span id="_CPPv3N3ADI4dxrt8UARTNodeE"></span><span id="_CPPv2N3ADI4dxrt8UARTNodeE"></span><span id="ADI::dxrt::UARTNode"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">UARTNode</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt4NodeE" title="ADI::dxrt::Node"><span class="n"><span class="pre">Node</span></span></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;uart_node.hpp&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode8UARTNodeE6NodeIdN3atl6StringE">
+<span id="_CPPv3N3ADI4dxrt8UARTNode8UARTNodeE6NodeIdN3atl6StringE"></span><span id="_CPPv2N3ADI4dxrt8UARTNode8UARTNodeE6NodeIdN3atl6StringE"></span><span id="ADI::dxrt::UARTNode::UARTNode__NodeId.atl::String"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1aee7486e189a08bc12450473f06c5a556"></span><span class="sig-name descname"><span class="n"><span class="pre">UARTNode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt6NodeIdE" title="ADI::dxrt::NodeId"><span class="n"><span class="pre">NodeId</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">id</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">String</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">name</span></span><span class="sig-paren">)</span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNodeD0Ev">
+<span id="_CPPv3N3ADI4dxrt8UARTNodeD0Ev"></span><span id="_CPPv2N3ADI4dxrt8UARTNodeD0Ev"></span><span id="ADI::dxrt::UARTNode::~UARTNode"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1a5f58a0ad1bb1dd344f18f4ec5038580d"></span><span class="sig-name descname"><span class="n"><span class="pre">~UARTNode</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode5startEv">
+<span id="_CPPv3N3ADI4dxrt8UARTNode5startEv"></span><span id="_CPPv2N3ADI4dxrt8UARTNode5startEv"></span><span id="ADI::dxrt::UARTNode::start"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1abbbfdd93b23b449779b8e055298b90d0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode4stopEv">
+<span id="_CPPv3N3ADI4dxrt8UARTNode4stopEv"></span><span id="_CPPv2N3ADI4dxrt8UARTNode4stopEv"></span><span id="ADI::dxrt::UARTNode::stop"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1ae8412dbccef584fbc6f2cb5785cb1d9d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stop</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode5pauseEv">
+<span id="_CPPv3N3ADI4dxrt8UARTNode5pauseEv"></span><span id="_CPPv2N3ADI4dxrt8UARTNode5pauseEv"></span><span id="ADI::dxrt::UARTNode::pause"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1a2c70a5f8bd39adccd2b4cc46589685ab"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pause</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode6resumeEv">
+<span id="_CPPv3N3ADI4dxrt8UARTNode6resumeEv"></span><span id="_CPPv2N3ADI4dxrt8UARTNode6resumeEv"></span><span id="ADI::dxrt::UARTNode::resume"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1aba9ee5584ac48cdaad2f0a20f096d228"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">resume</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode4pollEv">
+<span id="_CPPv3N3ADI4dxrt8UARTNode4pollEv"></span><span id="_CPPv2N3ADI4dxrt8UARTNode4pollEv"></span><span id="ADI::dxrt::UARTNode::poll"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1ae349fc5f6219326e34088374921e9ec8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">poll</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt8UARTNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE">
+<span id="_CPPv3N3ADI4dxrt8UARTNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="_CPPv2N3ADI4dxrt8UARTNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE"></span><span id="ADI::dxrt::UARTNode::configure__RcBuffer.atl::Span:ParameterValueC:"></span><span class="target" id="classADI_1_1dxrt_1_1UARTNode_1a164fd331cb2b4df325c64bb4c463c6e1"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">configure</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt8RcBufferE" title="ADI::dxrt::RcBuffer"><span class="n"><span class="pre">RcBuffer</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">input</span></span>, <span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../framework/core.html#_CPPv4N3ADI4dxrt14ParameterValueE" title="ADI::dxrt::ParameterValue"><span class="n"><span class="pre">ParameterValue</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">params</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt8UARTNode9configureE8RcBufferN3atl4SpanIK14ParameterValueEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPortE">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPortE"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPortE"></span><span id="ADI::dxrt::ZephyrUartPort"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZephyrUartPort</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="generic.html#_CPPv4N3ADI4dxrt10StreamPortE" title="ADI::dxrt::StreamPort"><span class="n"><span class="pre">StreamPort</span></span></a><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortE" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;uart_stream_port.hpp&gt;</em></div>
+<p>Zephyr ISR-driven UART port backend.</p>
+<p>RX: interrupt-driven into a ring buffer. TX: <a class="reference internal" href="#classADI_1_1dxrt_1_1ZephyrUartPort_1a671b60d9424e2ea8bf205d5786efffca"><span class="std std-ref">write()</span></a> blocks on a semaphore until the ISR finishes clocking out all bytes. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortEPK6device8uint32_t">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortEPK6device8uint32_t"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortEPK6device8uint32_t"></span><span id="ADI::dxrt::ZephyrUartPort::ZephyrUartPort__deviceCP.uint32_t"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1a5a2859f873e9c7b602122ff785bf3a18"></span><span class="sig-name descname"><span class="n"><span class="pre">ZephyrUartPort</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">device</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">dev</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">baud</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortEPK6device8uint32_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPortD0Ev">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPortD0Ev"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPortD0Ev"></span><span id="ADI::dxrt::ZephyrUartPort::~ZephyrUartPort"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1a825d74ba518ad015497bdfe621efeee0"></span><span class="sig-name descname"><span class="n"><span class="pre">~ZephyrUartPort</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortD0Ev" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort"></span><span id="ADI::dxrt::ZephyrUartPort::ZephyrUartPort__ZephyrUartPortCR"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1a114da8b278e53187a6a306485e3188b0"></span><span class="sig-name descname"><span class="n"><span class="pre">ZephyrUartPort</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort" title="ADI::dxrt::ZephyrUartPort::ZephyrUartPort"><span class="n"><span class="pre">ZephyrUartPort</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort14ZephyrUartPortERK14ZephyrUartPort" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPortaSERK14ZephyrUartPort">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPortaSERK14ZephyrUartPort"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPortaSERK14ZephyrUartPort"></span><span id="ADI::dxrt::ZephyrUartPort::assign-operator__ZephyrUartPortCR"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1ac80980a66ede2c818281f8942eb6b000"></span><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortE" title="ADI::dxrt::ZephyrUartPort"><span class="n"><span class="pre">ZephyrUartPort</span></span></a><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="sig-name descname"><span class="k"><span class="pre">operator</span></span><span class="o"><span class="pre">=</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortE" title="ADI::dxrt::ZephyrUartPort"><span class="n"><span class="pre">ZephyrUartPort</span></span></a><span class="p"><span class="pre">&amp;</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">delete</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPortaSERK14ZephyrUartPort" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPort5writeEN3atl4SpanIK7uint8_tEE">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPort5writeEN3atl4SpanIK7uint8_tEE"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPort5writeEN3atl4SpanIK7uint8_tEE"></span><span id="ADI::dxrt::ZephyrUartPort::write__atl::Span:uint8_tC:"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1a671b60d9424e2ea8bf205d5786efffca"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">write</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">uint8_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">bytes</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort5writeEN3atl4SpanIK7uint8_tEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Blocking: parks on TX semaphore until all bytes are clocked out. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3ADI4dxrt14ZephyrUartPort9read_someEN3atl4SpanI7uint8_tEE">
+<span id="_CPPv3N3ADI4dxrt14ZephyrUartPort9read_someEN3atl4SpanI7uint8_tEE"></span><span id="_CPPv2N3ADI4dxrt14ZephyrUartPort9read_someEN3atl4SpanI7uint8_tEE"></span><span id="ADI::dxrt::ZephyrUartPort::read_some__atl::Span:uint8_t:"></span><span class="target" id="classADI_1_1dxrt_1_1ZephyrUartPort_1a42433bf71bca58f653f9b58b08a28dff"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">read_some</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">atl</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Span</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">uint8_t</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dst</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">override</span></span><a class="headerlink" href="#_CPPv4N3ADI4dxrt14ZephyrUartPort9read_someEN3atl4SpanI7uint8_tEE" title="Link to this definition"></a><br /></dt>
+<dd><p>Non-blocking: drains ring buffer, returns bytes copied. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="bm.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">NoOS Specific</a>
+    <a href="../../autogen/components/index.html" title="Next document (Alt+Shift+RightArrow)" class="next">Framework Component Catalog</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>
