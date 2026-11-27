@@ -1,0 +1,38 @@
+# `vad-control`
+
+Gates a keyword spotter on micronet-vad's results. A window is speech when the model doesn't hear _silence_ and its peak is above floor-dbfs. After onset-frames speech windows it taps the microphone node into the tap segment's KWS node and lights the DevKit's listening LED; after hangover-frames silent windows it clears the tap. Takes the PipelineManager, the chain and the node to tap in its constructor, so the application registers it with a NodeFactory lambda after creating the manager, as e8_mic_vad_kws does.
+
+This page documents the static contract and integration metadata for the
+`vad-control` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `vad-control` |
+| Role | `sink` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `int8_t` |
+| Output | — |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `onset-frames` | `uint` | `2` | Consecutive speech windows before tapping KWS in | — |
+| `hangover-frames` | `uint` | `10` | Consecutive silent windows before clearing the tap | — |
+| `floor-dbfs` | `int` | `-55` | The peak, in dBFS, a window needs to count as speech. The node logs the peak range every 16 windows, for tuning. | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `VadControlNode` |
+| Header | `alif/modules/zephyr/vad_control_node.hpp` |
+| CMake module | `alif::vad_control` |
+

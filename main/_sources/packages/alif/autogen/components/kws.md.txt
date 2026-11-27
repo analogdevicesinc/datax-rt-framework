@@ -1,0 +1,41 @@
+# `kws`
+
+Keyword spotter on a MicroNet model (Arm ML-Zoo). Takes 16 kHz float audio and every 60 ms classifies the last second on the Ethos-U55. Logs each word scoring at least the threshold, and lights the DevKit's LED0 on the keyword. Runs its own MFCC, so it can sit alone in a tap segment. Same setup as ethos-inference, plus the led1/led2 aliases.
+
+This page documents the static contract and integration metadata for the
+`kws` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `kws` |
+| Role | `sink` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `float` |
+| Output | — |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `model` | `string` | — | The MicroNet model's .tflite file name without the extension, one of those alif_ethos_models() built into the image | required |
+| `input-scale` | `float` | `1.0` | The model's input tensor scale | — |
+| `input-zp` | `int` | `0` | The model's input tensor zero point | — |
+| `output-scale` | `float` | `1.0` | The model's output tensor scale | — |
+| `keyword` | `string` | `yes` | The word that lights the LED: down, go, left, no, off, on, right, stop, up or yes | — |
+| `threshold` | `float` | `0.7` | The softmax score a word needs to count | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `KwsNode` |
+| Header | `alif/modules/zephyr/kws/kws_node.hpp` |
+| CMake module | `alif::kws` |
+

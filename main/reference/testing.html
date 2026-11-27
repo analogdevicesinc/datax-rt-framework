@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The test layers, assertion API, validators, CMake support, target-specific test support, and source layout of the framework test suite." name="description" />
+
+    <title>Testing &#8212; DataX-RT Framework main documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Documentation CI" href="ci-infrastructure.html" />
+    <link rel="prev" title="Coding Standards" href="coding-standards.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="main">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Testing</a><ul>
+<li><a class="reference internal" href="#test-framework">Test Framework</a><ul>
+<li><a class="reference internal" href="#cmake-support">CMake Support</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#unit-tests">Unit Tests</a></li>
+<li><a class="reference internal" href="#integration-tests">Integration Tests</a><ul>
+<li><a class="reference internal" href="#validatornode-modes">ValidatorNode Modes</a></li>
+<li><a class="reference internal" href="#available-validators">Available Validators</a></li>
+<li><a class="reference internal" href="#integration-test-example">Integration Test Example</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#target-specific-test-support">Target-Specific Test Support</a></li>
+<li><a class="reference internal" href="#cmake-behavior-tests">CMake Behavior Tests</a><ul>
+<li><a class="reference internal" href="#case-registration">Case Registration</a></li>
+<li><a class="reference internal" href="#common-run-test-sh"><code class="docutils literal notranslate"><span class="pre">common/run_test.sh</span></code></a></li>
+<li><a class="reference internal" href="#common-prelude-cmake"><code class="docutils literal notranslate"><span class="pre">common/prelude.cmake</span></code></a></li>
+<li><a class="reference internal" href="#assertion-helpers">Assertion Helpers</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#directory-layout">Directory Layout</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18" checked=""/><div class="collapse"><a class="reference internal" href="contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="contributing.html">Standards, Test and CI</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="testing">
+<span id="testing-reference"></span><h1>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h1>
+<p>This page records the framework’s test layers, assertion API, validators,
+target-specific support, and source layout, for contributors. To configure and
+run the suites, see <a class="reference internal" href="../developer-guide/run-framework-tests.html"><span class="doc">Run Framework Tests</span></a>.</p>
+<p>The test suite is organized in two layers that share a lightweight custom test
+framework and produce a single test binary (<code class="docutils literal notranslate"><span class="pre">dxrt_tests</span></code>).</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Location</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Unit</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/src/</span></code></p></td>
+<td><p>Test ATL containers, algorithms, and core types in isolation</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Integration</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/integration/</span></code></p></td>
+<td><p>Validate signal processing nodes in realistic chains</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="test-framework">
+<h2>Test Framework<a class="headerlink" href="#test-framework" title="Link to this heading"></a></h2>
+<p>The framework lives in <code class="docutils literal notranslate"><span class="pre">tests/framework/</span></code> and provides:</p>
+<ul class="simple">
+<li><p><strong>TEST_CASE(name)</strong> – declares and auto-registers a test function.</p></li>
+<li><p><strong>Assertion macros</strong> – <code class="docutils literal notranslate"><span class="pre">ASSERT_TRUE</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_FALSE</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_EQ</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ASSERT_NE</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_LT</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_LE</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_GT</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_GE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ASSERT_APPROX_EQ</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_NULL</span></code>, <code class="docutils literal notranslate"><span class="pre">ASSERT_NOT_NULL</span></code>.</p></li>
+<li><p><strong>Lifecycle helpers</strong> – <code class="docutils literal notranslate"><span class="pre">Tracked</span></code>, <code class="docutils literal notranslate"><span class="pre">TrackedNoCopy</span></code>, <code class="docutils literal notranslate"><span class="pre">MoveOnly</span></code> for
+testing container move/copy semantics.</p></li>
+</ul>
+<p>Assertions print the failing expression, file, line, and values, then call
+<code class="docutils literal notranslate"><span class="pre">abort()</span></code>, so the first failing assertion stops the test binary, including
+any helper or worker thread that triggered it. With per-case CTest registration
+on the host, that stops only the failing case. No <code class="docutils literal notranslate"><span class="pre">main()</span></code> is needed; tests
+auto-register and run from <code class="docutils literal notranslate"><span class="pre">tests/main.cpp</span></code>.</p>
+<p>On the host, the test binary accepts two options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--list-tests</span></code> prints the registered test names and fails when none are
+registered.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--filter=&lt;name&gt;</span></code> runs only the test with that exact name and fails when no
+test matches.</p></li>
+</ul>
+<p>A run with no registered tests fails, so an empty or misconfigured suite is not
+reported as a pass.</p>
+<section id="cmake-support">
+<h3>CMake Support<a class="headerlink" href="#cmake-support" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">cmake/modules/testing.cmake</span></code> provides the CMake side. Request the
+<code class="docutils literal notranslate"><span class="pre">testing</span></code> component of the package to get it:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">DataxRtFramework</span><span class="w"> </span><span class="s">0.4</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">COMPONENTS</span><span class="w"> </span><span class="s">testing</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Each component declares its dependencies, so standalone ones never load the
+rest:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Provides</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt::atl</span></code>. Needs no platform, target or toolchain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">platform</span></code></p></td>
+<td><p>Validates <code class="docutils literal notranslate"><span class="pre">DXRT_PLATFORM</span></code> and <code class="docutils literal notranslate"><span class="pre">DXRT_LOG_LEVEL</span></code>. Standalone.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>Resolves <code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code>, the toolchain and Zephyr setup. Needs
+<code class="docutils literal notranslate"><span class="pre">platform</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">core</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt::core</span></code>, the platform layer and SoC abstractions. Needs <code class="docutils literal notranslate"><span class="pre">atl</span></code>
+and <code class="docutils literal notranslate"><span class="pre">target</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">components</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt::components</span></code> and every <code class="docutils literal notranslate"><span class="pre">dxrt::&lt;module&gt;</span></code>. Needs <code class="docutils literal notranslate"><span class="pre">core</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">testing</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt::testing</span></code>, <code class="docutils literal notranslate"><span class="pre">dxrt::test_framework</span></code>, <code class="docutils literal notranslate"><span class="pre">dxrt::test_main</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dxrt::test_validators</span></code>. Needs <code class="docutils literal notranslate"><span class="pre">core</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One entry loads them: <code class="docutils literal notranslate"><span class="pre">dxrt_load_framework([&lt;component&gt;...])</span></code> from
+<code class="docutils literal notranslate"><span class="pre">cmake/dxrt_default.cmake</span></code>, used by the root project and by the package
+Config alike (see <code class="docutils literal notranslate"><span class="pre">cmake/modules/components.cmake</span></code> for the component model;
+the per-component implementations are private to
+<code class="docutils literal notranslate"><span class="pre">cmake/modules/components/</span></code>). Without components it loads every component
+except <code class="docutils literal notranslate"><span class="pre">testing</span></code>. Already loaded components are skipped, so a later call can
+add more. <code class="docutils literal notranslate"><span class="pre">dxrt_components_loaded(&lt;var&gt;</span> <span class="pre">[&lt;component&gt;...])</span></code> reports whether
+components are loaded; code that may run before the framework files are
+included reads the global property <code class="docutils literal notranslate"><span class="pre">DXRT_LOADED_&lt;component&gt;</span></code> instead.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">testing</span></code> component calls <code class="docutils literal notranslate"><span class="pre">dxrt_test_add_support()</span></code>, which defines the
+<code class="docutils literal notranslate"><span class="pre">INTERFACE</span></code> targets <code class="docutils literal notranslate"><span class="pre">dxrt::test_framework</span></code> (runner and headers),
+<code class="docutils literal notranslate"><span class="pre">dxrt::test_main</span></code> (the runner’s <code class="docutils literal notranslate"><span class="pre">main()</span></code>), <code class="docutils literal notranslate"><span class="pre">dxrt::test_validators</span></code>
+(<code class="docutils literal notranslate"><span class="pre">ValidatorNode</span></code> and the built-in validators) and <code class="docutils literal notranslate"><span class="pre">dxrt::testing</span></code> (links
+the last two).</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dxrt_discover_tests(&lt;target&gt;</span> <span class="pre">[TEST_TIMEOUT</span> <span class="pre">&lt;seconds&gt;])</span></code> runs <code class="docutils literal notranslate"><span class="pre">&lt;target&gt;</span>
+<span class="pre">--list-tests</span></code> after each build and registers one CTest entry per case.
+Cross-compiled targets are skipped.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dxrt_test_include_target_support(&lt;application&gt;)</span></code> lets the selected target
+adapt the framework’s own test application; see
+<a class="reference internal" href="#testing-target-support"><span class="std std-ref">Target-Specific Test Support</span></a>.</p></li>
+</ul>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_executable</span><span class="p">(</span><span class="s">my_tests</span><span class="w"> </span><span class="s">my_test.cpp</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_tests</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">dxrt::testing</span><span class="p">)</span>
+<span class="nb">dxrt_discover_tests</span><span class="p">(</span><span class="s">my_tests</span><span class="w"> </span><span class="s">TEST_TIMEOUT</span><span class="w"> </span><span class="s">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"test_entry.hpp"</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">testing</span><span class="p">;</span>
+
+<span class="n">TEST_CASE</span><span class="p">(</span><span class="n">my_feature_works</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="unit-tests">
+<h2>Unit Tests<a class="headerlink" href="#unit-tests" title="Link to this heading"></a></h2>
+<p>Unit test sources are grouped by module in <code class="docutils literal notranslate"><span class="pre">tests/unit/src/</span></code> and listed in
+<code class="docutils literal notranslate"><span class="pre">tests/unit/CMakeLists.txt</span></code>. They use <code class="docutils literal notranslate"><span class="pre">TEST_CASE</span></code> and the assertion macros
+provided by the test framework.</p>
+</section>
+<section id="integration-tests">
+<h2>Integration Tests<a class="headerlink" href="#integration-tests" title="Link to this heading"></a></h2>
+<p>Integration tests use the <strong>ValidatorNode</strong> pattern: signal processing nodes
+produce data, and a <code class="docutils literal notranslate"><span class="pre">ValidatorNode</span></code> at the end (or middle) of the chain runs
+one or more validators against the output buffer.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Signal Source --&gt; Processing Node(s) --&gt; ValidatorNode
+                                              |
+                                    +---------+---------+
+                                    v         v         v
+                                Validator1 Validator2 Validator3
+                                    |         |         |
+                                    +---------+---------+
+                                              v
+                                         TestResults
+</pre></div>
+</div>
+<section id="validatornode-modes">
+<h3>ValidatorNode Modes<a class="headerlink" href="#validatornode-modes" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TERMINAL</span></code></p></td>
+<td><p>Consumes the buffer (sink node). Use at the end of a chain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PASSTHROUGH</span></code></p></td>
+<td><p>Validates then forwards the buffer unchanged. Use for inline validation
+mid-chain.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="available-validators">
+<h3>Available Validators<a class="headerlink" href="#available-validators" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Validator</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BufferIntegrityValidator</span></code></p></td>
+<td><p>Checks for NaN, Inf, and out-of-range sample values</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SineWaveValidator</span></code></p></td>
+<td><p>Validates sine frequency via zero-crossing analysis</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GainValidator</span></code></p></td>
+<td><p>Compares output against a reference buffer for expected gain ratio</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DataComparisonValidator</span></code></p></td>
+<td><p>Sample-by-sample comparison against a reference buffer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FFTPeakBinValidator</span></code></p></td>
+<td><p>Verifies the FFT peak is at the expected frequency bin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FFTDCDominanceValidator</span></code></p></td>
+<td><p>Verifies DC bin dominance and SNR in the magnitude spectrum</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FFTWindowValidator</span></code></p></td>
+<td><p>Validates spectral properties for a given window type</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Validator headers live in <code class="docutils literal notranslate"><span class="pre">tests/integration/validators/</span></code>.</p>
+</section>
+<section id="integration-test-example">
+<h3>Integration Test Example<a class="headerlink" href="#integration-test-example" title="Link to this heading"></a></h3>
+<p>A test configures the nodes in chain order, polls each one, and asserts on
+the validators of the final node. This sketch uses a sine source, a gain node,
+and a terminal <code class="docutils literal notranslate"><span class="pre">ValidatorNode</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_CASE</span><span class="p">(</span><span class="n">sine_through_gain_chain</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SineWaveNode</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sine</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"sine"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">GainNodeBase</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">gain</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"gain_2x"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ValidatorNode</span><span class="w"> </span><span class="n">vnode</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">"validate"</span><span class="p">,</span><span class="w"> </span><span class="n">ValidatorNode</span><span class="o">::</span><span class="n">Mode</span><span class="o">::</span><span class="n">TERMINAL</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">ValidatorNode</span><span class="o">::</span><span class="n">ReportLevel</span><span class="o">::</span><span class="n">DETAILED</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vnode</span><span class="p">.</span><span class="n">add_validator</span><span class="p">(</span>
+<span class="w">        </span><span class="n">atl</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">BufferIntegrityValidator</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">-2.5f</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5f</span><span class="p">));</span>
+<span class="w">    </span><span class="c1">// set_param() calls and configure(prev-&gt;get_output(), {}) elided</span>
+<span class="w">    </span><span class="n">sine</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+<span class="w">    </span><span class="n">gain</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+<span class="w">    </span><span class="n">vnode</span><span class="p">.</span><span class="n">poll</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ASSERT_TRUE</span><span class="p">(</span><span class="n">vnode</span><span class="p">.</span><span class="n">all_tests_passed</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Integration test sources are listed in <code class="docutils literal notranslate"><span class="pre">tests/integration/CMakeLists.txt</span></code>.</p>
+</section>
+</section>
+<section id="target-specific-test-support">
+<span id="testing-target-support"></span><h2>Target-Specific Test Support<a class="headerlink" href="#target-specific-test-support" title="Link to this heading"></a></h2>
+<p>The framework tests are built for whatever target is selected, but running them
+can need more than the common libraries: extra sources, a simulator that a
+CTest fixture starts and stops, a command that loads the image. The target
+supplies that in <code class="docutils literal notranslate"><span class="pre">test_support.cmake</span></code>, next to its <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> in
+<code class="docutils literal notranslate"><span class="pre">DXRT_SOC_DIR</span></code>, and <code class="docutils literal notranslate"><span class="pre">tests/CMakeLists.txt</span></code> calls
+<code class="docutils literal notranslate"><span class="pre">dxrt_test_include_target_support(app)</span></code> once the application and its
+libraries are set up. The call is made only for Zephyr builds. The command
+includes the file if it exists and does nothing otherwise, so the framework
+tests name no target or package.</p>
+<p>The test application links <code class="docutils literal notranslate"><span class="pre">dxrt::target</span></code> when the target defines it, so
+runtime stubs belong to the target’s own module. <code class="docutils literal notranslate"><span class="pre">test_support.cmake</span></code> only
+adds test-only wiring: virtual-platform fixtures, an emulator command and
+environment.</p>
+<p>The file runs in the directory of the tests with <code class="docutils literal notranslate"><span class="pre">DXRT_TEST_APPLICATION</span></code> set
+to the application target and <code class="docutils literal notranslate"><span class="pre">CMAKE_CURRENT_LIST_DIR</span></code> pointing at the SoC
+directory. It is included inside a function, so a plain <code class="docutils literal notranslate"><span class="pre">set()</span></code> stays local
+to the file and is not visible to the caller. It contributes with
+<code class="docutils literal notranslate"><span class="pre">target_sources()</span></code>, <code class="docutils literal notranslate"><span class="pre">target_link_libraries()</span></code> and <code class="docutils literal notranslate"><span class="pre">add_test()</span></code>, and may
+<code class="docutils literal notranslate"><span class="pre">return()</span></code> when the build does not apply (for example when no subsystem is
+selected).</p>
+<p>The file must register the test runner itself with <code class="docutils literal notranslate"><span class="pre">add_test()</span></code>. The
+framework registers no CTest entry for the Zephyr test application, and
+<code class="docutils literal notranslate"><span class="pre">dxrt_discover_tests()</span></code> skips cross-compiled targets because they cannot run
+on the build host.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">&lt;soc dir&gt;/test_support.cmake</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_test</span><span class="p">(</span><span class="s">NAME</span><span class="w"> </span><span class="s">sim_start</span><span class="w"> </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">bash</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_LIST_DIR</span><span class="o">}</span><span class="s">/scripts/start_sim.sh</span><span class="p">)</span>
+<span class="nb">set_tests_properties</span><span class="p">(</span><span class="s">sim_start</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">FIXTURES_SETUP</span><span class="w"> </span><span class="s">SIM</span><span class="p">)</span>
+<span class="nb">add_test</span><span class="p">(</span><span class="s">NAME</span><span class="w"> </span><span class="s">dxrt_tests</span><span class="w"> </span><span class="s">COMMAND</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_LIST_DIR</span><span class="o">}</span><span class="s">/scripts/run.sh</span>
+<span class="w">    </span><span class="o">${</span><span class="nv">CMAKE_BINARY_DIR</span><span class="o">}</span><span class="s">/zephyr/zephyr.hex</span><span class="p">)</span>
+<span class="nb">set_tests_properties</span><span class="p">(</span><span class="s">dxrt_tests</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">FIXTURES_REQUIRED</span><span class="w"> </span><span class="s">SIM</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="cmake-behavior-tests">
+<h2>CMake Behavior Tests<a class="headerlink" href="#cmake-behavior-tests" title="Link to this heading"></a></h2>
+<p>Behavior that only shows from outside the process, such as the diagnostic of a
+<code class="docutils literal notranslate"><span class="pre">FATAL_ERROR</span></code> or the targets a <code class="docutils literal notranslate"><span class="pre">find_package()</span></code> call defines, is tested
+under <code class="docutils literal notranslate"><span class="pre">tests/cmake/&lt;suite&gt;/</span></code>. The <code class="docutils literal notranslate"><span class="pre">cmake-tests-linux</span></code> workflow runs these
+suites; invocation details are in
+<a class="reference internal" href="../developer-guide/run-framework-tests.html"><span class="doc">Run Framework Tests</span></a>. The suites are plain CTest
+cases of the project in <code class="docutils literal notranslate"><span class="pre">tests/cmake/</span></code>; no helper registers them.</p>
+<section id="case-registration">
+<h3>Case Registration<a class="headerlink" href="#case-registration" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tests/cmake/CMakeLists.txt</span></code> defines the project <code class="docutils literal notranslate"><span class="pre">dxrt_cmake_tests</span></code>
+(language <code class="docutils literal notranslate"><span class="pre">NONE</span></code>), includes <code class="docutils literal notranslate"><span class="pre">CTest</span></code>, sets the variables below, and adds
+the suites <code class="docutils literal notranslate"><span class="pre">dxrt_get</span></code>, <code class="docutils literal notranslate"><span class="pre">register_module</span></code>, <code class="docutils literal notranslate"><span class="pre">noos</span></code> and
+<code class="docutils literal notranslate"><span class="pre">package_discovery</span></code> with <code class="docutils literal notranslate"><span class="pre">add_subdirectory()</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DXRT_CMAKE_TEST_PROJECT_ROOT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DataxRtFramework_SOURCE_DIR</span></code> when it is defined and not empty,
+otherwise the framework root two levels above <code class="docutils literal notranslate"><span class="pre">tests/cmake/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DXRT_CMAKE_TEST_BUILD_ROOT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;build</span> <span class="pre">dir&gt;/cases</span></code>; the root of the per-case build directories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DXRT_CMAKE_TEST_PRELUDE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/cmake/common/prelude.cmake</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each suite has a <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> that calls <code class="docutils literal notranslate"><span class="pre">add_test()</span></code> and names its
+cases <code class="docutils literal notranslate"><span class="pre">&lt;suite&gt;.&lt;scenario&gt;</span></code>. Three forms occur:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Form</p></th>
+<th class="head"><p>Command of the case</p></th>
+<th class="head"><p>Used by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Script scenario</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-DDXRT_CMAKE_TEST_PRELUDE=&lt;prelude&gt;</span> <span class="pre">-P</span> <span class="pre">&lt;scenario&gt;.cmake</span></code>; the
+script starts with <code class="docutils literal notranslate"><span class="pre">include(&quot;${DXRT_CMAKE_TEST_PRELUDE}&quot;)</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt_get</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Script scenario with case variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-DFRAMEWORK_ROOT=&lt;root&gt;</span> <span class="pre">-DCASE_DIR=&lt;build</span> <span class="pre">root&gt;/&lt;suite&gt;/&lt;case&gt;</span>
+<span class="pre">[-D&lt;NAME&gt;=&lt;value&gt;]</span> <span class="pre">-P</span> <span class="pre">&lt;scenario&gt;.cmake</span></code>; <code class="docutils literal notranslate"><span class="pre">discovery.cmake</span></code> and
+<code class="docutils literal notranslate"><span class="pre">reconfigure.cmake</span></code> configure a generated project and check with
+<code class="docutils literal notranslate"><span class="pre">message(FATAL_ERROR)</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">package_discovery</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fixture project</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">&lt;fixture&gt;</span> <span class="pre">-B</span> <span class="pre">&lt;build</span> <span class="pre">dir&gt;</span> <span class="pre">-DPROJECT_ROOT=&lt;root&gt;</span></code> for
+<code class="docutils literal notranslate"><span class="pre">noos</span></code>, or <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">common/run_test.sh</span></code> for <code class="docutils literal notranslate"><span class="pre">register_module</span></code>; the
+<code class="docutils literal notranslate"><span class="pre">noos</span></code> fixture <code class="docutils literal notranslate"><span class="pre">downloads_sources</span></code> includes
+<code class="docutils literal notranslate"><span class="pre">common/assertions.cmake</span></code>, the <code class="docutils literal notranslate"><span class="pre">register_module</span></code> fixtures include
+<code class="docutils literal notranslate"><span class="pre">modules/utils</span></code> and check with <code class="docutils literal notranslate"><span class="pre">message(FATAL_ERROR)</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">noos</span></code>, <code class="docutils literal notranslate"><span class="pre">register_module</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A case passes when its command exits with status 0. Nothing in
+<code class="docutils literal notranslate"><span class="pre">tests/cmake/CMakeLists.txt</span></code> or in the suites matches the output of a case
+or expects a failing exit status.</p>
+</section>
+<section id="common-run-test-sh">
+<h3><code class="docutils literal notranslate"><span class="pre">common/run_test.sh</span></code><a class="headerlink" href="#common-run-test-sh" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>run_test.sh &lt;test-name&gt; &lt;source-dir&gt; &lt;build-dir&gt; &lt;project-root&gt;
+</pre></div>
+</div>
+<p>Configures and builds a fixture project. The script runs with <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">-euo</span>
+<span class="pre">pipefail</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Arguments</p></td>
+<td><p>Exactly four are required; otherwise it prints the usage line to
+stderr and exits with status 2. <code class="docutils literal notranslate"><span class="pre">&lt;test-name&gt;</span></code> is accepted and not
+used by the script.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Clean</p></td>
+<td><p>Removes <code class="docutils literal notranslate"><span class="pre">&lt;build-dir&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Configure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">&lt;source-dir&gt;</span> <span class="pre">-B</span> <span class="pre">&lt;build-dir&gt;</span> <span class="pre">-DPROJECT_ROOT=&lt;project-root&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Build</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">&lt;build-dir&gt;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The script exits with the status of the first command that fails.</p>
+</section>
+<section id="common-prelude-cmake">
+<h3><code class="docutils literal notranslate"><span class="pre">common/prelude.cmake</span></code><a class="headerlink" href="#common-prelude-cmake" title="Link to this heading"></a></h3>
+<p>Setup for script-mode scenarios. It calls <code class="docutils literal notranslate"><span class="pre">cmake_minimum_required(VERSION</span>
+<span class="pre">3.31)</span></code>, sets <code class="docutils literal notranslate"><span class="pre">PROJECT_ROOT</span></code> to the framework root (three levels above
+<code class="docutils literal notranslate"><span class="pre">common/</span></code>), appends <code class="docutils literal notranslate"><span class="pre">&lt;PROJECT_ROOT&gt;/cmake</span></code> to <code class="docutils literal notranslate"><span class="pre">CMAKE_MODULE_PATH</span></code>,
+includes <code class="docutils literal notranslate"><span class="pre">modules/utils</span></code> and then <code class="docutils literal notranslate"><span class="pre">common/assertions.cmake</span></code>. A scenario
+includes it through <code class="docutils literal notranslate"><span class="pre">DXRT_CMAKE_TEST_PRELUDE</span></code>, so it does not depend on the
+directory of the scenario.</p>
+</section>
+<section id="assertion-helpers">
+<h3>Assertion Helpers<a class="headerlink" href="#assertion-helpers" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">common/assertions.cmake</span></code> defines three functions. On a failed check each
+one calls <code class="docutils literal notranslate"><span class="pre">message(SEND_ERROR</span> <span class="pre">&quot;&lt;context&gt;:</span> <span class="pre">&lt;detail&gt;&quot;)</span></code> and then
+<code class="docutils literal notranslate"><span class="pre">cmake_language(EXIT</span> <span class="pre">1)</span></code>. In script mode (<code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-P</span></code>) the process prints
+the error and exits with status 1. In a fixture project,
+<code class="docutils literal notranslate"><span class="pre">cmake_language(EXIT)</span></code> is not allowed outside script mode, so the configure
+step reports a second error and fails, also with status 1. A passing check
+produces no output.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Signature</p></th>
+<th class="head"><p>Passes when</p></th>
+<th class="head"><p>Failure message</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assert_equal(&lt;actual&gt;</span> <span class="pre">&lt;expected&gt;</span> <span class="pre">&lt;context&gt;)</span></code></p></td>
+<td><p>The two values are equal as strings (<code class="docutils literal notranslate"><span class="pre">STREQUAL</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;context&gt;:</span> <span class="pre">expected</span> <span class="pre">'&lt;expected&gt;',</span> <span class="pre">got</span> <span class="pre">'&lt;actual&gt;'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assert_list_equal(&lt;variable_name&gt;</span> <span class="pre">&lt;expected&gt;</span> <span class="pre">&lt;context&gt;)</span></code></p></td>
+<td><p>The value of the variable named by <code class="docutils literal notranslate"><span class="pre">&lt;variable_name&gt;</span></code> equals
+<code class="docutils literal notranslate"><span class="pre">&lt;expected&gt;</span></code> as a string. A list is compared in its <code class="docutils literal notranslate"><span class="pre">;</span></code>-joined
+form.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;context&gt;:</span> <span class="pre">expected</span> <span class="pre">'&lt;expected&gt;',</span> <span class="pre">got</span> <span class="pre">'&lt;value&gt;'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assert_contains(&lt;haystack&gt;</span> <span class="pre">&lt;needle&gt;</span> <span class="pre">&lt;context&gt;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;needle&gt;</span></code> occurs in <code class="docutils literal notranslate"><span class="pre">&lt;haystack&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">string(FIND)</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;context&gt;:</span> <span class="pre">expected</span> <span class="pre">to</span> <span class="pre">find</span> <span class="pre">'&lt;needle&gt;'</span> <span class="pre">in</span> <span class="pre">'&lt;haystack&gt;'</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">assert_equal</span></code> takes the values themselves; <code class="docutils literal notranslate"><span class="pre">assert_list_equal</span></code> takes the
+name of a variable.</p>
+</section>
+</section>
+<section id="directory-layout">
+<h2>Directory Layout<a class="headerlink" href="#directory-layout" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tests/
+  main.cpp                             # Entry point
+  framework/
+    framework.hpp                      # TEST_CASE, ASSERT_* macros
+    framework.cpp                      # Test runner implementation
+    test_entry.hpp                     # Convenience include
+    test_utilities.hpp/.cpp            # Lifecycle helpers
+    mocks/                             # Mock headers
+  unit/
+    CMakeLists.txt
+    src/
+      buffer_test.cpp                  # One file per module
+      vector_test.cpp
+      ...
+  integration/
+    CMakeLists.txt
+    validator_node.hpp/.cpp            # ValidatorNode + ValidatorBase
+    validator_node_test.cpp            # ValidatorNode self-tests
+    validators/
+      buffer_integrity_validator.hpp
+      sinewave_validator.hpp
+      gain_validator.hpp
+      data_comparison_validator.hpp
+      fft_peak_bin_validator.hpp
+      fft_dc_dominance_validator.hpp
+      fft_window_validator.hpp
+</pre></div>
+</div>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../developer-guide/run-framework-tests.html"><span class="doc">Run Framework Tests</span></a>: the run commands.</p></li>
+<li><p><a class="reference internal" href="../explanation/build-system.html"><span class="doc">Framework Build System</span></a>: the CMake module model.</p></li>
+<li><p><a class="reference internal" href="coding-standards.html"><span class="doc">Coding Standards</span></a>: the C++ conventions that tests follow.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="coding-standards.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Coding Standards</a>
+    <a href="ci-infrastructure.html" title="Next document (Alt+Shift+RightArrow)" class="next">Documentation CI</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.. include:: _readme.rst
+
+.. toctree::
+   :maxdepth: 2
+
+   environment-variables
+   ethos-inference
+   examples/index
+   api/index

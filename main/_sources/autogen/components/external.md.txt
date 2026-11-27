@@ -1,0 +1,54 @@
+# `external`
+
+Generic wrapper for an externally-generated algorithm. Configured via the node's parameters: the algorithm's build sources and the C symbols that populate the AlgorithmDescriptor.
+
+This page documents the static contract and integration metadata for the
+`external` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `external` |
+| Role | `any` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | — |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `include` | `string` | — | Header declaring the algorithm's extern symbols. | not empty; required |
+| `element-type` | `string` | `double` | Sample C type bound to ExternalNode<T> and used for sizeof() in the descriptor. | — |
+| `sources` | `string_array` | — | Algorithm source files, relative to the chain file; become register_module SOURCES. | required |
+| `headers` | `string_array` | `[]` | Algorithm header files, relative to the chain file; become register_module HEADERS. | — |
+| `compile-options` | `string_array` | `[]` | Extra compile flags applied to the algorithm sources (e.g. -ffast-math). | — |
+| `module-dependency` | `string` | — | CMake module the generated module depends on (defaults to this component's cmake-module). | — |
+| `step` | `string` | — | Step function symbol; invoked every poll(). | required |
+| `initialize` | `string` | — | Optional initialize function symbol; called on start(). | — |
+| `terminate` | `string` | — | Optional terminate function symbol; called on stop(). | — |
+| `input-symbol` | `string` | — | Symbol of the algorithm's input buffer (ext_inputs base pointer). | required |
+| `num-inputs` | `uint` | `1` | Number of input channels. | — |
+| `output-symbol` | `string` | — | Symbol of the algorithm's output buffer (ext_outputs base pointer). | required |
+| `num-outputs` | `uint` | `1` | Number of output channels. | — |
+| `in-block` | `uint` | `1` | Samples consumed per input channel per step() call. | > 0 |
+| `out-block` | `uint` | `1` | Samples produced per output channel per step() call. | > 0 |
+| `algo-params` | `string_array` | `[]` | Names of the algorithm's exported tunable globals. | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `ExternalNode` |
+| Header | `modules/external_node.hpp` |
+| CMake module | `external_node` |
+

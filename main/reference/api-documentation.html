@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The Doxygen comment conventions, embedded Sphinx references, and Doxygen configuration that turn public C++ comments into API pages." name="description" />
+
+    <title>API Documentation Comments &#8212; DataX-RT Framework main documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Glossary" href="glossary.html" />
+    <link rel="prev" title="Documentation Tooling" href="documentation-tooling.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="main">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">API Documentation Comments</a><ul>
+<li><a class="reference internal" href="#comment-style">Comment Style</a></li>
+<li><a class="reference internal" href="#common-tags">Common Tags</a></li>
+<li><a class="reference internal" href="#file-documentation">File Documentation</a></li>
+<li><a class="reference internal" href="#embedded-sphinx-references">Embedded Sphinx References</a><ul>
+<li><a class="reference internal" href="#processing">Processing</a></li>
+<li><a class="reference internal" href="#cross-referencing-roles">Cross-Referencing Roles</a></li>
+<li><a class="reference internal" href="#example-with-multiple-directives">Example with Multiple Directives</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#doxygen-configuration">Doxygen Configuration</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18" checked=""/><div class="collapse"><a class="reference internal" href="contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="contributing.html">Standards, Test and CI</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="api-documentation-comments">
+<span id="api-documentation"></span><h1>API Documentation Comments<a class="headerlink" href="#api-documentation-comments" title="Link to this heading"></a></h1>
+<p>This page specifies the Doxygen comment conventions and Sphinx embedding
+syntax for contributors documenting public C++ APIs. The generated output is
+in <a class="reference internal" href="../api/index.html"><span class="doc">API</span></a>.</p>
+<section id="comment-style">
+<h2>Comment Style<a class="headerlink" href="#comment-style" title="Link to this heading"></a></h2>
+<p>Public C++ classes, methods, and functions use JavaDoc-style block comments
+(<code class="docutils literal notranslate"><span class="pre">/**</span> <span class="pre">...</span> <span class="pre">*/</span></code>) with <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> tags:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * @brief Framework Buffer for inter-operation data transfer.</span>
+<span class="cm"> *</span>
+<span class="cm"> * The Buffer class manages memory allocation and notification callbacks</span>
+<span class="cm"> * for data flow between Operations in a signal chain.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @see OperationBase for how buffers connect operations</span>
+<span class="cm"> */</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Buffer</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * @brief Construct a buffer with the given configuration.</span>
+<span class="cm">     *</span>
+<span class="cm">     * Allocates memory according to the configuration's total_size().</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param init_cfg Buffer dimensions (element count, size, channels)</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="n">Buffer</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">BufferConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="n">init_cfg</span><span class="p">);</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="common-tags">
+<h2>Common Tags<a class="headerlink" href="#common-tags" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tag</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;brief</span></code></p></td>
+<td><p>One-line summary (required for all public symbols)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;param</span></code></p></td>
+<td><p>Document each function parameter</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;return</span></code></p></td>
+<td><p>Document the return value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;tparam</span></code></p></td>
+<td><p>Document template parameters</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;see</span></code></p></td>
+<td><p>Cross-reference related classes/functions (Doxygen symbols only)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;note</span></code></p></td>
+<td><p>Important usage notes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;warning</span></code></p></td>
+<td><p>Potential pitfalls</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;attention</span></code></p></td>
+<td><p>Highlighted important information</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;section</span></code></p></td>
+<td><p>Create named sections within documentation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;code{.cpp}</span></code> / <code class="docutils literal notranslate"><span class="pre">&#64;endcode</span></code></p></td>
+<td><p>Syntax-highlighted code blocks</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="file-documentation">
+<h2>File Documentation<a class="headerlink" href="#file-documentation" title="Link to this heading"></a></h2>
+<p>Header-file comments use <code class="docutils literal notranslate"><span class="pre">&#64;file</span></code> with structured sections:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * @file my_header.hpp</span>
+<span class="cm"> * @brief Short description of the file's purpose</span>
+<span class="cm"> *</span>
+<span class="cm"> * @section usage_sec Usage</span>
+<span class="cm"> *</span>
+<span class="cm"> * @code{.cpp}</span>
+<span class="cm"> * #include "my_header.hpp"</span>
+<span class="cm"> *</span>
+<span class="cm"> * MyClass obj;</span>
+<span class="cm"> * obj.doSomething();</span>
+<span class="cm"> * @endcode</span>
+<span class="cm"> *</span>
+<span class="cm"> * @section details_sec Details</span>
+<span class="cm"> * Longer explanation of the module's behavior, design decisions,</span>
+<span class="cm"> * or important implementation notes.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @note This creates well-structured API documentation with</span>
+<span class="cm"> * collapsible sections.</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</section>
+<section id="embedded-sphinx-references">
+<h2>Embedded Sphinx References<a class="headerlink" href="#embedded-sphinx-references" title="Link to this heading"></a></h2>
+<p>Embedded RST blocks link C++ API documentation to Sphinx pages:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * @brief My class description</span>
+<span class="cm"> *</span>
+<span class="cm"> * \rst</span>
+<span class="cm"> * .. seealso::</span>
+<span class="cm"> *</span>
+<span class="cm"> *    :doc:`/reference/logging` for configuration details.</span>
+<span class="cm"> * \endrst</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+<section id="processing">
+<h3>Processing<a class="headerlink" href="#processing" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">\rst</span></code> / <code class="docutils literal notranslate"><span class="pre">\endrst</span></code> markers tell Doxygen to pass content through</p></li>
+<li><p>Breathe recognizes the <code class="docutils literal notranslate"><span class="pre">embed:rst</span></code> marker in the XML output</p></li>
+<li><p>Sphinx processes the RST directives and creates proper cross-references</p></li>
+</ul>
+</section>
+<section id="cross-referencing-roles">
+<h3>Cross-Referencing Roles<a class="headerlink" href="#cross-referencing-roles" title="Link to this heading"></a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:doc:`/path/to/page`</span></code></p></td>
+<td><p>Link to another documentation page</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:ref:`label`</span></code></p></td>
+<td><p>Link to a labeled section anywhere in docs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:cpp:func:`function_name`</span></code></p></td>
+<td><p>Link to a documented function</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:cpp:class:`ClassName`</span></code></p></td>
+<td><p>Link to a documented class</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="example-with-multiple-directives">
+<h3>Example with Multiple Directives<a class="headerlink" href="#example-with-multiple-directives" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * @brief Advanced filter implementation</span>
+<span class="cm"> *</span>
+<span class="cm"> * \rst</span>
+<span class="cm"> * .. seealso::</span>
+<span class="cm"> *</span>
+<span class="cm"> *    - :doc:`/reference/logging` for debug output</span>
+<span class="cm"> *    - :doc:`/reference/signal-chain-api` for the node lifecycle</span>
+<span class="cm"> *</span>
+<span class="cm"> * .. warning::</span>
+<span class="cm"> *</span>
+<span class="cm"> *    This API is experimental and may change.</span>
+<span class="cm"> * \endrst</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="doxygen-configuration">
+<h2>Doxygen Configuration<a class="headerlink" href="#doxygen-configuration" title="Link to this heading"></a></h2>
+<p>The project uses multiple Doxyfile configurations under <code class="docutils literal notranslate"><span class="pre">doc/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.base</span></code> - Shared settings inherited by all groups</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.core</span></code> - Core library API (<code class="docutils literal notranslate"><span class="pre">lib/core</span></code>; the <code class="docutils literal notranslate"><span class="pre">bm</span></code>, <code class="docutils literal notranslate"><span class="pre">posix</span></code>
+and <code class="docutils literal notranslate"><span class="pre">zephyr</span></code> subdirectories are excluded)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.generic</span></code> - Generic implementations (only the files directly in
+<code class="docutils literal notranslate"><span class="pre">lib/modules/</span></code>; it does not recurse)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.bm</span></code> - NoOS specific implementations (<code class="docutils literal notranslate"><span class="pre">lib/modules/bm</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.zephyr</span></code> - Zephyr specific implementations (<code class="docutils literal notranslate"><span class="pre">lib/modules/zephyr</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.target</span></code> - Target-specific code (<code class="docutils literal notranslate"><span class="pre">lib/target</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.iio</span></code> - Industrial I/O (IIO) framework integration nodes and the
+Zephyr IIO wrapper layer (<code class="docutils literal notranslate"><span class="pre">lib/modules/iio</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Doxyfile.profiling</span></code> - Profiling API
+(<code class="docutils literal notranslate"><span class="pre">lib/modules/profiling/profiling.hpp</span></code>), built with
+<code class="docutils literal notranslate"><span class="pre">DXRT_PROFILING_ENABLED=1</span></code></p></li>
+</ul>
+<p>Key configuration in <code class="docutils literal notranslate"><span class="pre">Doxyfile.base</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable RST embedding for Breathe cross-references</span>
+<span class="na">ALIASES</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s">"rst=\verbatim embed:rst:leading-asterisk"</span>
+<span class="na">ALIASES +</span><span class="o">=</span><span class="w"> </span><span class="s">"endrst=\endverbatim"</span>
+
+<span class="c1"># XML output for Breathe (no HTML - Sphinx handles that)</span>
+<span class="na">GENERATE_XML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">YES</span>
+<span class="na">GENERATE_HTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">NO</span>
+</pre></div>
+</div>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../developer-guide/documentation.html"><span class="doc">Build the Documentation</span></a>: rebuilding and checking API
+output.</p></li>
+<li><p><a class="icon link reference external" href="https://www.doxygen.nl/manual/" target="_blank">Doxygen Manual</a> and
+<a class="icon link reference external" href="https://www.doxygen.nl/manual/commands.html" target="_blank">Special Commands</a>.</p></li>
+<li><p><a class="icon link reference external" href="https://www.doxygen.nl/manual/config.html" target="_blank">Doxygen configuration manual</a>.</p></li>
+<li><p><a class="icon link reference external" href="https://breathe.readthedocs.io/en/latest/directives.html" target="_blank">Breathe directives</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="documentation-tooling.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Documentation Tooling</a>
+    <a href="glossary.html" title="Next document (Alt+Shift+RightArrow)" class="next">Glossary</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

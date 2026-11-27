@@ -1,0 +1,52 @@
+# `spi`
+
+SPI bus node for synchronous read/write/transceive operations via the Zephyr SPI driver API.
+
+This page documents the static contract and integration metadata for the
+`spi` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `spi` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `uint8_t` |
+| Output | `uint8_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `buffer-size` | `int` | `1024` | Size of transaction buffers in bytes | — |
+| `spi-max-frequency` | `int` | `1000000` | Maximum SPI clock frequency in Hz | — |
+| `spi-cpol` | `bool` | — | SPI clock polarity which indicates the clock idle state. If set, the clock idle state is logic high; otherwise, low. | — |
+| `spi-cpha` | `bool` | — | SPI clock phase that indicates on which edge data is sampled. If set, data is sampled on the second edge; otherwise, on the first edge. | — |
+| `spi-slave` | `int` | `0` | Chip select index for the target slave device | — |
+| `spi-role` | `string` | `master` | SPI role - "master" or "slave" | one of: master, slave |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `SPINode` |
+| Header | `modules/zephyr/spi_node.hpp` |
+| CMake module | `spi` |
+
+### Zephyr Integration
+
+| Artifact | Values |
+| -------- | ------ |
+| Kconfig | `CONFIG_SPI=y` |
+| Conf | — |
+| Overlay | — |
+

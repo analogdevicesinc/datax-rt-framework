@@ -1,0 +1,33 @@
+# `uart`
+
+Interrupt-driven UART bidirectional node with DT-resolved device binding and fixed 256×4-byte TX/RX buffers.
+
+This page documents the static contract and integration metadata for the
+`uart` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `uart` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `uint8_t` |
+| Output | `uint8_t` |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `UARTNode` |
+| Header | `modules/zephyr/uart_node.hpp` |
+| CMake module | `uart` |
+

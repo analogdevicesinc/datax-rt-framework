@@ -1,0 +1,36 @@
+# `ethos-inference`
+
+Runs a Vela-compiled int8 TFLite model on this core's Ethos-U55 (TFLM with the Ethos-U operator; the operators Vela leaves to the CPU run on TFLM's reference kernels). Each input block fills the model's input tensor, and must hold at least as many bytes; each inference fills one output block. The app builds its models in with alif_ethos_models(), adds the NPU's devicetree node (alif/ensemble_e8_rtss_npu.dtsi) and enables CONFIG_TENSORFLOW_LITE_MICRO, CONFIG_ETHOS_U and the core's CONFIG_ETHOS_U55_<MACs> (128 on the RTSS-HE, 256 on the HP).
+
+This page documents the static contract and integration metadata for the
+`ethos-inference` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `ethos-inference` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `int8_t` |
+| Output | `int8_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `model` | `string` | — | The model's .tflite file name without the extension, one of those alif_ethos_models() built into the image | required |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `EthosInferenceNode` |
+| Header | `alif/modules/zephyr/ethos_inference_node.hpp` |
+| CMake module | `alif::ethos_inference` |
+

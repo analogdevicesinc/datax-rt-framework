@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The make targets, configuration, version variable, link roles, and package rendering of the framework documentation build." name="description" />
+
+    <title>Documentation Tooling &#8212; DataX-RT Framework main documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API Documentation Comments" href="api-documentation.html" />
+    <link rel="prev" title="Documentation Page Templates" href="documentation-templates.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="main">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Documentation Tooling</a><ul>
+<li><a class="reference internal" href="#available-make-targets">Available Make Targets</a></li>
+<li><a class="reference internal" href="#project-configuration">Project Configuration</a></li>
+<li><a class="reference internal" href="#documentation-version">Documentation Version</a></li>
+<li><a class="reference internal" href="#source-file-links">Source File Links</a></li>
+<li><a class="reference internal" href="#code-in-motion-links">Code in Motion Links</a></li>
+<li><a class="reference internal" href="#directory-layout">Directory Layout</a></li>
+<li><a class="reference internal" href="#package-documentation">Package Documentation</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18" checked=""/><div class="collapse"><a class="reference internal" href="contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="contributing.html">Standards, Test and CI</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="documentation-tooling">
+<span id="id1"></span><h1>Documentation Tooling<a class="headerlink" href="#documentation-tooling" title="Link to this heading"></a></h1>
+<p>This page describes the framework documentation build configuration, make
+targets, link roles, and package rendering for contributors. For the
+procedure to build and preview the documentation, see
+<a class="reference internal" href="../developer-guide/documentation.html"><span class="doc">Build the Documentation</span></a>.</p>
+<p>The sources are reStructuredText under <code class="docutils literal notranslate"><span class="pre">doc/</span></code>, rendered by
+<a class="icon link reference external" href="https://www.sphinx-doc.org/en/master/index.html" target="_blank" title="(in Sphinx v9.3.0)"><span class="xref std std-doc">Sphinx</span></a> and
+<a class="icon link reference external" href="https://analogdevicesinc.github.io/doctools/" target="_blank" title="(in Doctools v0.5.5)"><span class="xref std std-doc">ADI doctools</span></a>. Shared extensions live in
+<code class="docutils literal notranslate"><span class="pre">cli/src/datax_rt/docs</span></code> because standalone package docs use them too.</p>
+<section id="available-make-targets">
+<h2>Available Make Targets<a class="headerlink" href="#available-make-targets" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code></p></td>
+<td><p>Run Doxygen and the component catalog generation, then build the HTML
+documentation (creates the virtual environment if needed).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">auto</span></code></p></td>
+<td><p>Run Doxygen and the component catalog generation, then start the
+live-reload development server.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">doxygen</span></code></p></td>
+<td><p>Generate the Doxygen XML of each API group under <code class="docutils literal notranslate"><span class="pre">_doxygen/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">component-docs</span></code></p></td>
+<td><p>Generate the component catalog under <code class="docutils literal notranslate"><span class="pre">autogen/components/</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code></p></td>
+<td><p>Remove the Sphinx build directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean-all</span></code></p></td>
+<td><p>Remove the virtual environment, the build directory, the Doxygen XML,
+and the generated <code class="docutils literal notranslate"><span class="pre">autogen</span></code> and <code class="docutils literal notranslate"><span class="pre">packages</span></code> directories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code></p></td>
+<td><p>Display all available Sphinx targets.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="project-configuration">
+<h2>Project Configuration<a class="headerlink" href="#project-configuration" title="Link to this heading"></a></h2>
+<p>The framework’s <code class="docutils literal notranslate"><span class="pre">doc/conf.py</span></code> imports rendering defaults from
+<code class="docutils literal notranslate"><span class="pre">datax_rt.docs.defaults</span></code> and adds site-specific settings. Shared defaults
+own settings that also apply to standalone package docs, such as the theme
+requirement, source formats, and copy-button behavior. The framework’s project
+name, copyright, API groups, and assets belong to <code class="docutils literal notranslate"><span class="pre">doc/conf.py</span></code>. Shared lists
+and dictionaries require a copy before site-specific modification.</p>
+<p>The copyright statement uses Sphinx’s <code class="docutils literal notranslate"><span class="pre">%Y</span></code> placeholder for the current
+year rather than calculating it in Python.</p>
+</section>
+<section id="documentation-version">
+<span id="documentation-build-version"></span><h2>Documentation Version<a class="headerlink" href="#documentation-version" title="Link to this heading"></a></h2>
+<p>The framework’s <code class="docutils literal notranslate"><span class="pre">doc/conf.py</span></code> sets Sphinx <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">release</span></code> to
+the value of <span class="target" id="index-0"></span><a class="reference internal" href="#envvar-ADOC_DOC_VERSION"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">ADOC_DOC_VERSION</span></code></a>. This identifies the documentation
+snapshot, not the CMake or installed CLI version. CI supplies the value for
+the published branch or tag; it also works without Git metadata.</p>
+<dl class="std envvar">
+<dt class="sig sig-object std" id="envvar-ADOC_DOC_VERSION">
+<span class="sig-name descname"><span class="pre">ADOC_DOC_VERSION</span></span><a class="headerlink" href="#envvar-ADOC_DOC_VERSION" title="Link to this definition"></a></dt>
+<dd><p>Name of the documentation snapshot, used as the Sphinx <code class="docutils literal notranslate"><span class="pre">version</span></code> and
+<code class="docutils literal notranslate"><span class="pre">release</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p>
+</dd></dl>
+
+<p>Native Sphinx overrides remain authoritative for their respective settings.
+They do not change source-link revisions. Standalone packages keep their own
+project identity and version settings; the shared defaults do not set these.
+For local commands, see <a class="reference internal" href="../developer-guide/documentation.html"><span class="doc">Build the Documentation</span></a>. For
+publication paths and theme switching, see
+<a class="reference internal" href="ci-infrastructure.html#documentation-publication-versions"><span class="std std-ref">Versioning Strategy</span></a>.</p>
+</section>
+<section id="source-file-links">
+<h2>Source File Links<a class="headerlink" href="#source-file-links" title="Link to this heading"></a></h2>
+<p>The shared <code class="docutils literal notranslate"><span class="pre">datax_rt.docs.package_docs</span></code> extension defines source link roles
+for the framework site and standalone package builds. Paths are relative to
+the repository root for the framework roles and to the package root for the
+package roles:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Links to</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dxrt-source-file</span></code>, <code class="docutils literal notranslate"><span class="pre">dxrt-source-dir</span></code></p></td>
+<td><p>A file or directory in the framework repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dxrt-package-source-file</span></code>, <code class="docutils literal notranslate"><span class="pre">dxrt-package-source-dir</span></code></p></td>
+<td><p>A file or directory in the package that owns the current page.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="na">:dxrt-source-file:</span><span class="nv">`examples/host_posix/cim.mk`</span>
+<span class="na">:dxrt-source-dir:</span><span class="nv">`Host example &lt;examples/host_posix&gt;`</span>
+<span class="na">:dxrt-package-source-dir:</span><span class="nv">`examples/acme_demo`</span>
+</pre></div>
+</div>
+<p>For example, see <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/doc/conf.py" target="_blank">https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/doc/conf.py</a> and the
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/tree/a6afd49f4cf627508173e6d72083b22604060893/cli/src/datax_rt/docs" target="_blank">shared documentation tooling</a>.</p>
+<p>Two environment variables set the URL and revision:</p>
+<dl class="std envvar">
+<dt class="sig sig-object std" id="envvar-DXRT_DOCS_SOURCE_URL">
+<span class="sig-name descname"><span class="pre">DXRT_DOCS_SOURCE_URL</span></span><a class="headerlink" href="#envvar-DXRT_DOCS_SOURCE_URL" title="Link to this definition"></a></dt>
+<dd><p>Repository URL for source links. Defaults to
+<code class="docutils literal notranslate"><span class="pre">https://github.com/analogdevicesinc/datax-rt-framework</span></code>.</p>
+</dd></dl>
+
+<dl class="std envvar">
+<dt class="sig sig-object std" id="envvar-DXRT_DOCS_SOURCE_REF">
+<span class="sig-name descname"><span class="pre">DXRT_DOCS_SOURCE_REF</span></span><a class="headerlink" href="#envvar-DXRT_DOCS_SOURCE_REF" title="Link to this definition"></a></dt>
+<dd><p>Revision for source links. Defaults to <code class="docutils literal notranslate"><span class="pre">ADOC_DOC_VERSION</span></code> in the
+framework build, or <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p>
+</dd></dl>
+
+<p>Internal mirrors and forks require both variables. A commit ID in
+<span class="target" id="index-1"></span><a class="reference internal" href="#envvar-DXRT_DOCS_SOURCE_REF"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DXRT_DOCS_SOURCE_REF</span></code></a> pins links to a checkout; neither the repository
+URL nor the revision is discovered from Git.</p>
+<p>Package roles resolve through the framework repository when the package lives
+inside the framework checkout. A package outside it needs an entry in
+<code class="docutils literal notranslate"><span class="pre">dxrt_docs_package_sources</span></code> in its <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>; otherwise the role renders
+plain text and Sphinx warns:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dxrt_docs_package_sources</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"my_package"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://github.com/example/my-package"</span><span class="p">,</span> <span class="s2">"ref"</span><span class="p">:</span> <span class="s2">"v1.0"</span><span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>These Sphinx roles require a documentation build. Ordinary relative links
+remain appropriate for READMEs intended to render directly on GitHub.</p>
+</section>
+<section id="code-in-motion-links">
+<h2>Code in Motion Links<a class="headerlink" href="#code-in-motion-links" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">cim</span></code> role uses the shared Code in Motion repository URL in
+<code class="docutils literal notranslate"><span class="pre">doc/conf.py</span></code>. Use <code class="docutils literal notranslate"><span class="pre">#</span></code> for the repository page, or a fragment for a
+specific section:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="na">:cim:</span><span class="nv">`Code in Motion (CIM) &lt;#&gt;`</span>
+<span class="na">:cim:</span><span class="nv">`installation instructions &lt;#installation&gt;`</span>
+</pre></div>
+</div>
+<p>The role covers upstream CIM links, including co-located guides. Like the
+source-link roles, it requires a Sphinx build and does not render as a link
+in GitHub’s source preview.</p>
+</section>
+<section id="directory-layout">
+<h2>Directory Layout<a class="headerlink" href="#directory-layout" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>doc/
+├── Makefile                # build automation
+├── conf.py                 # Sphinx configuration
+├── index.rst               # top-level document structure
+├── requirements-doc.txt    # Python dependencies
+├── Doxyfile.*              # Doxygen configuration of each API group
+├── api/                    # generated C++ API pages
+├── developer-guide/        # contributor documentation
+├── examples/               # tutorial wrappers
+├── explanation/            # concepts and design
+├── internal/               # ADI-internal setup
+├── reference/              # lookup material
+├── releases/               # release notes
+└── user-guide/             # task guides
+</pre></div>
+</div>
+<p>The <a class="icon link reference external" href="https://analogdevicesinc.github.io/doctools/theme/" target="_blank" title="(in Doctools v0.5.5)"><span class="xref std std-doc">ADI harmonic theme</span></a> displays at most two
+sidebar levels. The page-nesting limit is defined in
+<a class="reference internal" href="documentation-guidelines.html"><span class="doc">Documentation Guidelines</span></a>.</p>
+</section>
+<section id="package-documentation">
+<span id="id2"></span><h2>Package Documentation<a class="headerlink" href="#package-documentation" title="Link to this heading"></a></h2>
+<p>Extension packages own their documentation. The framework docs never link
+into package pages, so they build with or without any package. Package docs
+are published in two ways:</p>
+<ul class="simple">
+<li><p><strong>Integrated:</strong> <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">auto</span></code> add a top-level <em>Packages</em>
+section for packages with documentation in <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages/</span></code>.
+No environment variable is needed for these local packages. Additional
+package roots can be listed in <span class="target" id="index-2"></span><a class="reference internal" href="environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a>; these override
+local packages with the same ID. When no packages are found, the section
+is omitted.</p></li>
+<li><p><strong>Standalone:</strong> <code class="docutils literal notranslate"><span class="pre">datax-rt</span> <span class="pre">package</span> <span class="pre">docs</span></code> builds one package on its own.</p></li>
+</ul>
+<p>Both modes load the shared ADI doctools defaults and support <code class="docutils literal notranslate"><span class="pre">shell</span></code> for
+terminal sessions and <code class="docutils literal notranslate"><span class="pre">code-block</span></code> with a language for source or output.</p>
+<p>What makes a directory a package root, and when a manifest is needed, is in
+<a class="reference internal" href="package-descriptors/package-layout.html#package-layout"><span class="std std-ref">Package Layout</span></a>.</p>
+<p>Standalone command example:</p>
+<div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>datax-rt<span class="w"> </span>package<span class="w"> </span>docs<span class="w"> </span>--source<span class="w"> </span>/work/acme<span class="w"> </span>--output<span class="w"> </span>_build/acme<span class="w"> </span>-W
+</pre></div>
+</div>
+<div class="clear-left"></div></div></div><p>Both modes are driven by the <code class="docutils literal notranslate"><span class="pre">datax_rt.docs.package_docs</span></code> Sphinx extension
+shipped with the CLI (install <code class="docutils literal notranslate"><span class="pre">datax-rt[docs]</span></code>). The docs extra includes ADI
+doctools, so standalone builds support the same directives, including
+<code class="docutils literal notranslate"><span class="pre">shell</span></code>, and use the Harmonic theme by default. For each package it:</p>
+<ul class="simple">
+<li><p>Copies the <code class="docutils literal notranslate"><span class="pre">layout.docs</span></code> directory (default <code class="docutils literal notranslate"><span class="pre">doc/</span></code>) into the build,
+under <code class="docutils literal notranslate"><span class="pre">packages/&lt;name&gt;/</span></code> when integrated. Copies keep source timestamps,
+so only changed pages are rebuilt.</p></li>
+<li><p>Builds the landing page, titled with the manifest <code class="docutils literal notranslate"><span class="pre">title</span></code> (or the package
+ID), from the package <code class="docutils literal notranslate"><span class="pre">README.md</span></code>/<code class="docutils literal notranslate"><span class="pre">README.rst</span></code>. The README’s own
+top-level heading is dropped so its sections sit under the package title.
+Markdown links from the README into the docs directory are rewritten so
+they work on the landing page. An RST README is included in a native RST
+landing page so named references remain valid; links into its docs directory
+are rewritten to the rendered HTML pages. A package with only a README is
+still published.</p></li>
+<li><p>Lists the docs directory below the README. Each sub-directory becomes a
+section page titled after the directory (<code class="docutils literal notranslate"><span class="pre">getting-started</span></code> becomes
+“Getting Started”; names of three letters or fewer are upper-cased), so the
+menu mirrors the directory tree. A sub-directory with its own <code class="docutils literal notranslate"><span class="pre">index</span></code> page
+keeps it and owns everything beneath it.
+Generated sections are ordered Getting Started, Examples, Architecture,
+Developer Guide, then any other directory alphabetically, and last API
+Reference (the <code class="docutils literal notranslate"><span class="pre">api/</span></code> directory).</p></li>
+<li><p>Uses <code class="docutils literal notranslate"><span class="pre">doc/index.rst</span></code> (or <code class="docutils literal notranslate"><span class="pre">index.md</span></code>) instead of the generated landing
+page when the package provides one. The README is then not used.</p></li>
+<li><p>Generates a component catalog under <code class="docutils literal notranslate"><span class="pre">autogen/components/</span></code> from the
+component descriptors in <code class="docutils literal notranslate"><span class="pre">layout.modules</span></code> and nests it under API Reference.</p></li>
+<li><p>Runs Doxygen over the headers in <code class="docutils literal notranslate"><span class="pre">layout.targets</span></code> and <code class="docutils literal notranslate"><span class="pre">layout.modules</span></code>
+with a standard configuration and registers the XML as a Breathe project
+named after the package ID; use <code class="docutils literal notranslate"><span class="pre">:project:</span> <span class="pre">&lt;package-id&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">doxygen*</span></code>
+directives.</p></li>
+</ul>
+<p>Standalone builds use the shared defaults in <code class="docutils literal notranslate"><span class="pre">datax_rt.docs.defaults</span></code>. To
+customize them, add <code class="docutils literal notranslate"><span class="pre">doc/conf.py</span></code> starting with
+<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">datax_rt.docs.defaults</span> <span class="pre">import</span> <span class="pre">*</span></code>. Integrated builds use the framework
+configuration and ignore a package <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
+<p>Package pages must use labels that do not collide with framework labels and
+must not reference framework pages. When the docs directory is copied, a
+relative <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">include::</span></code> path in an <code class="docutils literal notranslate"><span class="pre">.rst</span></code> file that resolves outside the
+docs directory is rewritten to point at the original file. <code class="docutils literal notranslate"><span class="pre">literalinclude</span></code>
+paths and Markdown includes are copied unchanged, so keep them inside the docs
+directory.</p>
+<p>Package discovery follows the build’s shared discovery rules: environment
+package roots take precedence over the framework’s <code class="docutils literal notranslate"><span class="pre">packages/</span></code> directory.
+Discovery does not mean every package is selected for every application.
+<code class="docutils literal notranslate"><span class="pre">dxrt_docs_package_roots</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> overrides automatic documentation
+discovery; an empty list disables package documentation.</p>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="documentation-guidelines.html"><span class="doc">Documentation Guidelines</span></a>: the rules the rendered pages follow.</p></li>
+<li><p><a class="reference internal" href="documentation-templates.html"><span class="doc">Documentation Page Templates</span></a>: the page skeletons.</p></li>
+<li><p><a class="reference internal" href="../developer-guide/documentation.html"><span class="doc">Build the Documentation</span></a>: build and preview the site locally.</p></li>
+<li><p><a class="reference internal" href="../explanation/documentation-model.html"><span class="doc">Documentation Model</span></a>: the package-isolation rationale.</p></li>
+<li><p><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html"><span class="doc">Create a Package</span></a>: create a
+package.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="documentation-templates.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Documentation Page Templates</a>
+    <a href="api-documentation.html" title="Next document (Alt+Shift+RightArrow)" class="next">API Documentation Comments</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+# `gain`
+
+Linear gain scaling node multiplying input samples by a configurable scale factor.
+
+This page documents the static contract and integration metadata for the
+`gain` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `gain` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `float` |
+| Output | `float` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `scale-linear` | `float` | `1.0` | Linear gain multiplier (output = input * scale_linear) | [0.0, 1000000.0] |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `GainNode` |
+| Header | `modules/gain_node.hpp` |
+| CMake module | `gain` |
+

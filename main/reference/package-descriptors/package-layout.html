@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Files and directories of a package, the keys of its dxrt-package.yaml manifest, and the register_module() keywords its modules use." name="description" />
+
+    <title>Package Layout &#8212; DataX-RT Framework main documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/example-legend.css?v=56b4ee52" />
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Package Discovery" href="package-discovery.html" />
+    <link rel="prev" title="Package Descriptors" href="index.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="main">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Package Layout</a><ul>
+<li><a class="reference internal" href="#package-root">Package Root</a></li>
+<li><a class="reference internal" href="#directory-layout">Directory Layout</a></li>
+<li><a class="reference internal" href="#layout-keys">Layout Keys</a><ul>
+<li><a class="reference internal" href="#examples-and-workspace-make">Examples and Workspace Make</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#package-id-and-include-prefix">Package Id and Include Prefix</a></li>
+<li><a class="reference internal" href="#manifest-keys">Manifest Keys</a></li>
+<li><a class="reference internal" href="#module-registration">Module Registration</a></li>
+<li><a class="reference internal" href="#node-descriptors">Node Descriptors</a></li>
+<li><a class="reference internal" href="#zephyr-module">Zephyr Module</a></li>
+<li><a class="reference internal" href="#package-documentation">Package Documentation</a></li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="../workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="../cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="../runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="../target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17" checked=""/><div class="collapse"><a class="reference internal" href="index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18"/><div class="collapse"><a class="reference internal" href="../contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-guidelines.html">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="index.html">Package Descriptors</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="package-layout">
+<span id="id1"></span><h1>Package Layout<a class="headerlink" href="#package-layout" title="Link to this heading"></a></h1>
+<p>This page lists the files and directories of a DataX-RT <a class="reference internal" href="../glossary.html#term-package"><span class="xref std std-term">package</span></a>, the
+keys of its <code class="docutils literal notranslate"><span class="pre">dxrt-package.yaml</span></code> manifest, and the <code class="docutils literal notranslate"><span class="pre">register_module()</span></code>
+keywords its modules use, for integrators who write a package. How the build
+finds and selects packages, including <span class="target" id="index-0"></span><a class="reference internal" href="../environment-variables.html#envvar-DATAX_RT_PACKAGE_PATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code></a> and
+<code class="docutils literal notranslate"><span class="pre">DXRT_REQUIRED_PACKAGE_IDS</span></code>, is in <a class="reference internal" href="package-discovery.html#package-discovery"><span class="std std-ref">Package Discovery</span></a>. The target
+descriptors are in <a class="reference internal" href="../target-descriptors/soc-yaml.html#soc-yaml"><span class="std std-ref">SoC YAML Syntax</span></a> and <a class="reference internal" href="../target-descriptors/compatibility-yaml.html#compatibility-yaml"><span class="std std-ref">Compatibility YAML Syntax</span></a>.</p>
+<p>The examples use a package <code class="docutils literal notranslate"><span class="pre">acme</span></code> that provides the SoC <code class="docutils literal notranslate"><span class="pre">acme100</span></code>.</p>
+<section id="package-root">
+<h2>Package Root<a class="headerlink" href="#package-root" title="Link to this heading"></a></h2>
+<p>A directory is a package root when it contains at least one of:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dxrt-package.yaml</span></code>; it only has to exist.</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">targets/</span></code> directory.</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">modules/CMakeLists.txt</span></code> file.</p></li>
+</ul>
+<p>The test always uses the names <code class="docutils literal notranslate"><span class="pre">targets/</span></code> and <code class="docutils literal notranslate"><span class="pre">modules/</span></code>. A package that
+moves them with <code class="docutils literal notranslate"><span class="pre">layout</span></code> (see <a class="reference internal" href="#layout-keys">Layout Keys</a>) needs a manifest to be found.
+A root <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> does not mark a package, and the build does not
+read it. Root-level modules require an explicit manifest
+<code class="docutils literal notranslate"><span class="pre">layout.modules:</span> <span class="pre">.</span></code>.</p>
+<p>Each package path names one package root, not a directory of packages. A
+path that is not a package root stops the build. This holds for the roots
+in <code class="docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code>, for explicit roots, and for the <code class="docutils literal notranslate"><span class="pre">root</span></code> of
+every registry entry (see <a class="reference internal" href="package-discovery.html#package-discovery-registry-entries"><span class="std std-ref">Registry Entries</span></a>).</p>
+</section>
+<section id="directory-layout">
+<h2>Directory Layout<a class="headerlink" href="#directory-layout" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acme/                     package root; the directory name is the
+                          include prefix
+  dxrt-package.yaml       optional manifest
+  modules/
+    CMakeLists.txt        module entry point: register_module() calls
+    scale_node.yaml       component descriptor
+    scale_node.hpp
+    scale_node.cpp
+  targets/
+    acme100/              SoC directory: soc.yaml, compatibility.yaml,
+                          CMakeLists.txt, board directories
+  zephyr/
+    module.yml            optional Zephyr module
+  doc/                    optional package documentation
+  README.md               optional package entry point
+</pre></div>
+</div>
+</section>
+<section id="layout-keys">
+<h2>Layout Keys<a class="headerlink" href="#layout-keys" title="Link to this heading"></a></h2>
+<p>The manifest <code class="docutils literal notranslate"><span class="pre">layout</span></code> mapping moves a directory or file. Each value is a
+non-empty path relative to the package root that must resolve beneath it
+(<code class="docutils literal notranslate"><span class="pre">.</span></code> is allowed). An unknown key is an error.</p>
+<p>Write <code class="file docutils literal notranslate"><span class="pre">dxrt-package.yaml</span></code> in block style, as in
+<code class="docutils literal notranslate"><span class="pre">layout:</span></code> followed by an indented <code class="docutils literal notranslate"><span class="pre">targets:</span> <span class="pre">.</span></code>. The build’s YAML reader
+skips inline (flow) mappings and logs <code class="docutils literal notranslate"><span class="pre">flow</span> <span class="pre">mapping</span> <span class="pre">is</span> <span class="pre">unsupported;</span> <span class="pre">value</span>
+<span class="pre">skipped</span></code>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 24.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">targets</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">targets</span></code></p></td>
+<td><p>Present when it is a directory. Used for SoC search, the selected
+SoC’s <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, derived <code class="docutils literal notranslate"><span class="pre">provides.targets</span></code>, the package API
+reference.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modules</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">modules</span></code></p></td>
+<td><p>Present when it contains <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>. Added with
+<code class="docutils literal notranslate"><span class="pre">add_subdirectory()</span></code> when the package is selected; component catalog
+and API reference of the package docs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc</span></code></p></td>
+<td><p>Present when it is a directory. Used for package documentation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples</span></code></p></td>
+<td><p>Present when it is a directory. Recorded only by CMake. Workspace Make
+integration reads <code class="docutils literal notranslate"><span class="pre">examples/*/cim.mk</span></code> and requires this default; see
+<a class="reference internal" href="#package-layout-examples-make"><span class="std std-ref">Examples and Workspace Make</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests</span></code></p></td>
+<td><p>Present when it contains <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>. Recorded only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmake-presets</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CMakePresets.json</span></code></p></td>
+<td><p>Present when it is a file. Recorded only.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“Recorded only” keys are validated and stored in the build configuration,
+but nothing in CMake uses them.</p>
+<section id="examples-and-workspace-make">
+<span id="package-layout-examples-make"></span><h3>Examples and Workspace Make<a class="headerlink" href="#examples-and-workspace-make" title="Link to this heading"></a></h3>
+<p>The workspace <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> includes <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;/examples/*/cim.mk</span></code> for each
+package root in <code class="docutils literal notranslate"><span class="pre">DATAX_RT_PACKAGE_PATH</span></code>. It does not read
+<code class="docutils literal notranslate"><span class="pre">layout.examples</span></code>, so workspace Make integration requires the examples to
+be in <code class="docutils literal notranslate"><span class="pre">examples/</span></code>. The examples of a package that sets <code class="docutils literal notranslate"><span class="pre">layout.examples</span></code>
+to any other directory do not join workspace Make.</p>
+</section>
+</section>
+<section id="package-id-and-include-prefix">
+<span id="package-layout-include-prefix"></span><h2>Package Id and Include Prefix<a class="headerlink" href="#package-id-and-include-prefix" title="Link to this heading"></a></h2>
+<p>The package id is the manifest <code class="docutils literal notranslate"><span class="pre">name</span></code>, or the package directory name when
+<code class="docutils literal notranslate"><span class="pre">name</span></code> is absent. The id names the package in
+<code class="docutils literal notranslate"><span class="pre">DXRT_REQUIRED_PACKAGE_IDS</span></code>, in <code class="docutils literal notranslate"><span class="pre">dependencies.packages</span></code>, and in the
+documentation build.</p>
+<p>For a selected package outside <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code>, the build adds the
+parent of the package root to the include path of every module. Headers are
+therefore included as <code class="docutils literal notranslate"><span class="pre">&lt;package-directory&gt;/&lt;path-from-root&gt;</span></code>, using the
+directory name, not the id:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"acme/modules/scale_node.hpp"</span>
+</pre></div>
+</div>
+<p>A package under <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code> gets no include root and adds its
+own with <code class="docutils literal notranslate"><span class="pre">INCLUDE_DIRS</span></code>.</p>
+<p>Keep the directory name, the id, and the <code class="docutils literal notranslate"><span class="pre">register_module()</span></code> <code class="docutils literal notranslate"><span class="pre">NAMESPACE</span></code>
+equal. <code class="docutils literal notranslate"><span class="pre">NAMESPACE</span></code> must be lowercase letters, digits, and underscores,
+starting with a letter, so choose an id of that form.</p>
+</section>
+<section id="manifest-keys">
+<h2>Manifest Keys<a class="headerlink" href="#manifest-keys" title="Link to this heading"></a></h2>
+<p>These are the keys of <code class="docutils literal notranslate"><span class="pre">dxrt-package.yaml</span></code>.</p>
+<p>The manifest is optional; without it every default applies. Its root must be
+a mapping. It is read by the same minimal YAML reader as <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code>, which
+does not support flow mappings, anchors, or block scalars.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 10.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Non-blank string</p></td>
+<td><p>No</p></td>
+<td><p>Directory name</p></td>
+<td><p>Package id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>Non-blank string</p></td>
+<td><p>No</p></td>
+<td><p>None</p></td>
+<td><p>Package version. Quote numeric values (<code class="docutils literal notranslate"><span class="pre">&quot;1.10&quot;</span></code>). Recorded only; no
+version check uses it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p>Package id</p></td>
+<td><p>Title of the package documentation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p>None</p></td>
+<td><p>Text of the generated documentation landing page.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">layout</span></code></p></td>
+<td><p>Mapping</p></td>
+<td><p>No</p></td>
+<td><p>Defaults above</p></td>
+<td><p>Directory overrides; see <a class="reference internal" href="#layout-keys">Layout Keys</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dependencies.packages</span></code></p></td>
+<td><p>List of unique package ids</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Packages selected together with this one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">provides.nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">provides.targets</span></code>,
+<code class="docutils literal notranslate"><span class="pre">provides.capabilities</span></code></p></td>
+<td><p>Lists of non-empty strings</p></td>
+<td><p>No</p></td>
+<td><p>Derived</p></td>
+<td><p>Recorded only. A non-empty list replaces the value derived from the
+descriptors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other top-level keys are kept but not interpreted. <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> and
+<code class="docutils literal notranslate"><span class="pre">provides</span></code> reject unknown subkeys.</p>
+<p>When the build selects a package, it also selects every package in its
+<code class="docutils literal notranslate"><span class="pre">dependencies.packages</span></code> closure. A dependency that is not discovered stops
+the build with <code class="docutils literal notranslate"><span class="pre">Package</span> <span class="pre">'&lt;package&gt;'</span> <span class="pre">requires</span> <span class="pre">undiscovered</span> <span class="pre">package</span>
+<span class="pre">'&lt;dependency&gt;'.</span></code>; a cycle stops it with <code class="docutils literal notranslate"><span class="pre">Package</span> <span class="pre">dependency</span> <span class="pre">cycle:</span> <span class="pre">...</span></code>.</p>
+<p>CMake configures again when the <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> of the
+target changes. A change to a package manifest, a registry file, or the
+workspace marker <code class="docutils literal notranslate"><span class="pre">datax-rt-workspace.yaml</span></code> is not noticed; re-run configure
+then.</p>
+<p>Example:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">acme/dxrt-package.yaml</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"1.0.0"</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ACME Package</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Nodes and targets for the ACME100 SoC.</span>
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">packages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">acme_common</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="module-registration">
+<h2>Module Registration<a class="headerlink" href="#module-registration" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">modules/CMakeLists.txt</span></code> calls <code class="docutils literal notranslate"><span class="pre">find_package(DataxRtFramework</span> <span class="pre">&lt;version&gt;</span>
+<span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code> and then <code class="docutils literal notranslate"><span class="pre">register_module()</span></code> once per module:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">DataxRtFramework</span><span class="w"> </span><span class="s">0.4</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">register_module</span><span class="p">(</span>
+<span class="w">    </span><span class="s">NAMESPACE</span><span class="w"> </span><span class="s">acme</span>
+<span class="w">    </span><span class="s">NAME</span><span class="w"> </span><span class="s">scale</span>
+<span class="w">    </span><span class="s">SOURCES</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/scale_node.cpp</span>
+<span class="w">    </span><span class="s">HEADERS</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/scale_node.hpp</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">register_module()</span></code> creates the INTERFACE library
+<code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;_&lt;name&gt;_module</span></code> with the alias <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;::&lt;name&gt;</span></code>, linked
+to the framework core. <code class="docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> refers to the module by its id;
+see <a class="reference internal" href="../target-descriptors/compatibility-yaml.html#compatibility-module-ids"><span class="std std-ref">Module Ids</span></a>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 12.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Keyword</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NAME</span></code></p></td>
+<td><p>String</p></td>
+<td><p>Yes</p></td>
+<td><p>None</p></td>
+<td><p>Module name. A <code class="docutils literal notranslate"><span class="pre">::</span></code> in it stops the build with <code class="docutils literal notranslate"><span class="pre">register_module:</span>
+<span class="pre">NAME</span> <span class="pre">'&lt;name&gt;'</span> <span class="pre">must</span> <span class="pre">not</span> <span class="pre">contain</span> <span class="pre">'::';</span> <span class="pre">use</span> <span class="pre">NAMESPACE</span></code>. Use letters,
+digits, and underscores; <code class="docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> accepts no other
+characters in a module id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NAMESPACE</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dxrt</span></code></p></td>
+<td><p>Namespace. Must match <code class="docutils literal notranslate"><span class="pre">^[a-z][a-z0-9_]*$</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SOURCES</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Source files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HEADERS</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Public headers, added to the <code class="docutils literal notranslate"><span class="pre">public_headers</span></code> file set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INCLUDE_DIRS</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Extra include directories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DEPENDENCIES</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>CMake packages the module needs. At the end of configure, for each
+module that a built target links, each package is found with
+<code class="docutils literal notranslate"><span class="pre">find_package()</span></code> and the module links <code class="docutils literal notranslate"><span class="pre">&lt;package&gt;</span></code>. A missing
+package stops the build.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MODULE_DEPENDENCIES</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Other modules, by id; a bare name means <code class="docutils literal notranslate"><span class="pre">dxrt::&lt;name&gt;</span></code>. Each must be
+registered first. If one was skipped, this module is skipped too.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REQUIRES_PLATFORM</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Platforms the module supports. When set, the module is skipped on any
+other <code class="docutils literal notranslate"><span class="pre">DXRT_PLATFORM</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COMPATIBILITY_ARCH</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Architectures the module supports. When set, the module is skipped on
+a target whose <code class="docutils literal notranslate"><span class="pre">soc.yaml</span></code> <code class="docutils literal notranslate"><span class="pre">arch</span></code> is not listed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZEPHYR_&lt;KIND&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">BM_&lt;KIND&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">NOOS_&lt;KIND&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">POSIX_&lt;KIND&gt;</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Empty</p></td>
+<td><p>Per-platform variants, where <code class="docutils literal notranslate"><span class="pre">&lt;KIND&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">SOURCES</span></code>, <code class="docutils literal notranslate"><span class="pre">HEADERS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DEPENDENCIES</span></code>, or <code class="docutils literal notranslate"><span class="pre">INCLUDE_DIRS</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On the current platform, when <code class="docutils literal notranslate"><span class="pre">&lt;PLATFORM&gt;_SOURCES</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;PLATFORM&gt;_HEADERS</span></code> is set, the platform lists replace <code class="docutils literal notranslate"><span class="pre">SOURCES</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HEADERS</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;PLATFORM&gt;_DEPENDENCIES</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;PLATFORM&gt;_INCLUDE_DIRS</span></code>
+fall back to the generic lists when empty. A module with no sources or
+headers for the platform, and no <code class="docutils literal notranslate"><span class="pre">MODULE_DEPENDENCIES</span></code>, is skipped.</p>
+<p>A module is also skipped when <code class="docutils literal notranslate"><span class="pre">compatibility.yaml</span></code> excludes or restricts
+it; see <a class="reference internal" href="../../explanation/compatibility-rules.html#about-targets-compatibility"><span class="std std-ref">Compatibility Rules</span></a> and <a class="reference internal" href="../target-descriptors/compatibility-yaml.html#compatibility-yaml"><span class="std std-ref">Compatibility YAML Syntax</span></a>.</p>
+</section>
+<section id="node-descriptors">
+<span id="package-layout-node-descriptors"></span><h2>Node Descriptors<a class="headerlink" href="#node-descriptors" title="Link to this heading"></a></h2>
+<p>Each node module has a descriptor YAML file next to its sources. The CLI
+loads descriptors from these places, in this order of precedence: explicit
+paths, <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/lib/modules</span></code>, the <code class="docutils literal notranslate"><span class="pre">modules/</span></code> directory of each
+package under <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/lib/target</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">targets/</span></code> directory of each package under <code class="docutils literal notranslate"><span class="pre">&lt;framework&gt;/packages</span></code>, then
+each directory of <code class="docutils literal notranslate"><span class="pre">DXRT_EXTRA_MODULES</span></code>; see
+<a class="reference internal" href="package-discovery.html#package-discovery-cli"><span class="std std-ref">CLI Discovery</span></a>. When two files
+register the same node id, the first registration wins and a warning names
+both files, so a package cannot replace a framework node.</p>
+</section>
+<section id="zephyr-module">
+<span id="package-layout-zephyr-module"></span><h2>Zephyr Module<a class="headerlink" href="#zephyr-module" title="Link to this heading"></a></h2>
+<p>A selected package that has <code class="docutils literal notranslate"><span class="pre">zephyr/module.yml</span></code> is a Zephyr module. With
+Zephyr auto-selection on (<code class="docutils literal notranslate"><span class="pre">DXRT_ZEPHYR_AUTO_SELECT</span></code>, the default) and
+Zephyr not yet loaded, the framework appends the package root to
+<code class="docutils literal notranslate"><span class="pre">ZEPHYR_EXTRA_MODULES</span></code> before loading Zephyr; the package needs no
+<code class="docutils literal notranslate"><span class="pre">ZEPHYR_EXTRA_MODULES</span></code> entry of its own. Otherwise, the application adds
+the module, and the framework warns when a selected package’s module is
+missing from the Zephyr build. Use the module for devicetree bindings
+(<code class="docutils literal notranslate"><span class="pre">build.settings.dts_root</span></code>) or Kconfig (<code class="docutils literal notranslate"><span class="pre">build.kconfig</span></code>), following the
+Zephyr <code class="docutils literal notranslate"><span class="pre">module.yml</span></code> format.</p>
+</section>
+<section id="package-documentation">
+<h2>Package Documentation<a class="headerlink" href="#package-documentation" title="Link to this heading"></a></h2>
+<p>A package is published in the documentation when it has a docs directory
+(<code class="docutils literal notranslate"><span class="pre">layout.docs</span></code>, default <code class="docutils literal notranslate"><span class="pre">doc/</span></code>) or a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> or <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> at
+its root. The manifest <code class="docutils literal notranslate"><span class="pre">title</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code> set the generated
+landing page. A documentation-only package has neither <code class="docutils literal notranslate"><span class="pre">targets/</span></code> nor
+<code class="docutils literal notranslate"><span class="pre">modules/CMakeLists.txt</span></code>, so it needs a manifest to be found. Build steps,
+page layout, and label rules are in <a class="reference internal" href="../documentation-tooling.html#package-documentation"><span class="std std-ref">Package Documentation</span></a>.</p>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="package-discovery.html#package-discovery"><span class="std std-ref">Package Discovery</span></a>: how the build finds and selects packages.</p></li>
+<li><p><a class="reference internal" href="../target-descriptors/soc-yaml.html#soc-yaml"><span class="std std-ref">SoC YAML Syntax</span></a>: the SoC descriptor in a package’s <code class="docutils literal notranslate"><span class="pre">targets/</span></code> directory.</p></li>
+<li><p><a class="reference internal" href="../target-descriptors/compatibility-yaml.html#compatibility-yaml"><span class="std std-ref">Compatibility YAML Syntax</span></a>: the rules that remove modules from a target.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Package Descriptors</a>
+    <a href="package-discovery.html" title="Next document (Alt+Shift+RightArrow)" class="next">Package Discovery</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+# `ad7124`
+
+AD7124 sigma-delta ADC node with no-OS bare-metal and Zephyr sensor subsystem drivers.
+
+This page documents the static contract and integration metadata for the
+`ad7124` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `ad7124` |
+| Role | `source` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | `int32_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `buffer-size` | `uint` | `128` | Number of samples per output buffer | — |
+| `num-channels` | `uint` | `2` | Number of ADC channels to sample | — |
+| `sampling-rate` | `float` | `4800.0` | Sampling rate in Hz | — |
+| `channel-map` | `string` | `voltage0_voltage1;voltage2_voltage3` | Semicolon-separated AINP_AINM pairs per channel | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `AD7124Node` |
+| Header | `{'zephyr': 'modules/zephyr/ad7124_node.hpp', 'bm': 'modules/bm/ad7124_node.hpp', 'noos': 'modules/bm/ad7124_node.hpp'}` |
+| CMake module | `ad7124` |
+

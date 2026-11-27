@@ -1,0 +1,48 @@
+# `counter-double`
+
+Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around.
+
+This page documents the static contract and integration metadata for the
+`counter-double` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `counter-double` |
+| Role | `source` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | `double` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `min-value` | `float` | `0.0` | Minimum counter value | — |
+| `max-value` | `float` | `1.0` | Maximum counter value (wraps to min-value) | — |
+| `offset` | `float` | `0.0` | Offset added to counter value | — |
+| `num-samples` | `uint` | `32` | Number of samples per output buffer | [1, 65536] |
+
+## Template Binding
+
+| Alias | Argument | Value |
+| ----- | -------- | ----- |
+| `counter-double` | `SampleType` | `double` |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `CounterNode<double>` |
+| Header | `modules/counter_node.hpp` |
+| CMake module | `counter` |
+

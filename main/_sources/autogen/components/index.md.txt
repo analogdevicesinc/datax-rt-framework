@@ -1,0 +1,64 @@
+# Framework Component Catalog
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+ad7124
+biquad
+bpf
+counter-double
+counter-float
+counter-int16
+counter-int32
+counter-uint32
+external
+gain
+i2c
+iio-sink
+iio-source
+sinewave-double
+sinewave-float
+sinewave-int16
+sinewave-int32
+sinewave-uint32
+spi
+uart
+```
+
+This catalog is reference documentation for DataX-RT components.
+It is generated from component descriptors and is intended for looking up
+component IDs, signal contracts, configuration surfaces, and build integration
+metadata.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Catalog
+
+```{eval-rst}
+.. csv-table::
+	:header: "Component", "Role", "Input", "Output", "Summary"
+	:widths: 24 8 12 12 44
+
+	":doc:`ad7124 <ad7124>`", "``source``", "—", "``int32_t``", "AD7124 sigma-delta ADC node with no-OS bare-metal and Zephyr sensor subsystem drivers."
+	":doc:`biquad <biquad>`", "``process``", "``float``", "``float``", "Multi-section cascaded biquad filter supporting lowpass, highpass, bandpass, notch, peaking EQ, shelving, and allpass types."
+	":doc:`bpf <bpf>`", "``process``", "``int32_t``", "``int32_t``", "Band-pass filter node."
+	":doc:`counter-double <counter-double>`", "``source``", "—", "``double``", "Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around."
+	":doc:`counter-float <counter-float>`", "``source``", "—", "``float``", "Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around."
+	":doc:`counter-int16 <counter-int16>`", "``source``", "—", "``int16_t``", "Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around."
+	":doc:`counter-int32 <counter-int32>`", "``source``", "—", "``int32_t``", "Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around."
+	":doc:`counter-uint32 <counter-uint32>`", "``source``", "—", "``uint32_t``", "Counter/ramp generator producing incrementing values from min-value to max-value with wrap-around."
+	":doc:`external <external>`", "``any``", "—", "—", "Generic wrapper for an externally-generated algorithm. Configured via the node's parameters: the algorithm's build sources and the C symbols that populate the AlgorithmDescriptor."
+	":doc:`gain <gain>`", "``process``", "``float``", "``float``", "Linear gain scaling node multiplying input samples by a configurable scale factor."
+	":doc:`i2c <i2c>`", "``process``", "``uint8_t``", "``uint8_t``", "I2C bus node for read/write operations via the Zephyr I2C driver API. Supports controller and target roles with read and write operation modes, optional register addressing, 10-bit addressing, and automatic bus recovery."
+	":doc:`iio-sink <iio-sink>`", "``sink``", "``int32_t``", "—", "IIO sink node consuming int32_t samples from the signal chain and writing them into a no-OS IIO device buffer."
+	":doc:`iio-source <iio-source>`", "``source``", "—", "``int32_t``", "IIO source node reading interleaved samples from a no-OS IIO device buffer and producing a deinterleaved int32_t output buffer."
+	":doc:`sinewave-double <sinewave-double>`", "``source``", "—", "``double``", "Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets."
+	":doc:`sinewave-float <sinewave-float>`", "``source``", "—", "``float``", "Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets."
+	":doc:`sinewave-int16 <sinewave-int16>`", "``source``", "—", "``int16_t``", "Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets."
+	":doc:`sinewave-int32 <sinewave-int32>`", "``source``", "—", "``int32_t``", "Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets."
+	":doc:`sinewave-uint32 <sinewave-uint32>`", "``source``", "—", "``uint32_t``", "Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets."
+	":doc:`spi <spi>`", "``process``", "``uint8_t``", "``uint8_t``", "SPI bus node for synchronous read/write/transceive operations via the Zephyr SPI driver API."
+	":doc:`uart <uart>`", "``process``", "``uint8_t``", "``uint8_t``", "Interrupt-driven UART bidirectional node with DT-resolved device binding and fixed 256×4-byte TX/RX buffers."
+```

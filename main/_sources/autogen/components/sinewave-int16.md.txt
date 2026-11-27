@@ -1,0 +1,51 @@
+# `sinewave-int16`
+
+Template-based sine wave generator: amplitude * sin(2π·frequency·t + phase) + offset, with per-channel quadrature phase offsets.
+
+This page documents the static contract and integration metadata for the
+`sinewave-int16` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `sinewave-int16` |
+| Role | `source` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | `int16_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `frequency` | `float` | `1.0` | Sine wave frequency in Hz | — |
+| `amplitude` | `float` | `1.0` | Peak amplitude of the sine wave | — |
+| `offset` | `float` | `0.0` | DC offset added to the waveform | — |
+| `phase` | `float` | `0.0` | Initial phase in radians | — |
+| `sample-rate` | `float` | `1000.0` | Sample rate in Hz | — |
+| `num-channels` | `uint` | `2` | Number of output channels | — |
+| `num-samples` | `uint` | `1024` | Number of samples per output buffer | — |
+
+## Template Binding
+
+| Alias | Argument | Value |
+| ----- | -------- | ----- |
+| `sinewave-int16` | `SampleType` | `int16_t` |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `SineWaveNode<int16_t>` |
+| Header | `modules/sinewave_node.hpp` |
+| CMake module | `sinewave` |
+

@@ -1,0 +1,48 @@
+# `iio-source`
+
+IIO source node reading interleaved samples from a no-OS IIO device buffer and producing a deinterleaved int32_t output buffer.
+
+This page documents the static contract and integration metadata for the
+`iio-source` component.
+
+For descriptor syntax and field semantics, see the
+[Component Descriptor Reference](../../reference/component-yaml-syntax.md).
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `iio-source` |
+| Role | `source` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | `int32_t` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `buffer-size` | `uint` | `32` | Number of samples per channel in the output buffer | [1, 1024] |
+| `nb-channels` | `uint` | `1` | Number of channels to acquire from the IIO device | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `IIOSourceNode` |
+| Header | `modules/iio/iio_source_node.hpp` |
+| CMake module | `iio_source` |
+
+### Zephyr Integration
+
+| Artifact | Values |
+| -------- | ------ |
+| Kconfig | `CONFIG_NEWLIB_LIBC=y` |
+| Conf | — |
+| Overlay | — |
+

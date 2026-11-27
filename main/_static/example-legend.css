@@ -1,0 +1,50 @@
+table.host-color-legend {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+table.host-color-legend th,
+table.host-color-legend td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+table.host-color-legend p {
+    margin: 0;
+    text-align: center;
+}
+
+table.host-color-legend .host-color-swatch {
+    display: inline-block;
+    vertical-align: middle;
+    width: 22px;
+    height: 14px;
+    line-height: 14px;
+    border: 2px solid;
+    border-radius: 3px;
+    font-style: normal;
+}
+
+.host-color-swatch.controller-color {
+    color: #dbeafe;
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.host-color-swatch.worker1-color {
+    color: #d1fae5;
+    background: #d1fae5;
+    border-color: #059669;
+}
+
+.host-color-swatch.worker2-color {
+    color: #ffedd5;
+    background: #ffedd5;
+    border-color: #ea580c;
+}
+
+.host-color-swatch.worker3-color {
+    color: #ede9fe;
+    background: #ede9fe;
+    border-color: #7c3aed;
+}

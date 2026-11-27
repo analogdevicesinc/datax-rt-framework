@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="The requirements for page types, audiences, placement, structure, closing sections, markup, and diagrams that every DataX-RT documentation page follows." name="description" />
+
+    <title>Documentation Guidelines &#8212; DataX-RT Framework main documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=7db40558" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/example-legend.css?v=56b4ee52" />
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eaa99eb2"></script>
+    <script async="async" src="../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Documentation Page Templates" href="documentation-templates.html" />
+    <link rel="prev" title="Documentation CI" href="ci-infrastructure.html" />
+   
+  
+  
+  
+  <meta name="repository" content="DataX-RT Framework">
+  <meta name="version" content="main">
+  
+    <meta name="page_source_suffix" content=".rst">
+  
+  
+  
+
+
+<style>
+  body {
+    
+  }
+
+  body.dark {
+    
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      
+    }
+  }
+</style>
+  </head>
+  
+    <body>
+  
+  <input type="checkbox" id="input-show-toc">
+  <input type="checkbox" id="input-show-localtoc">
+  <input type="checkbox" id="input-show-repotoc">
+
+  
+  <div class="search-area">
+    <form action="" method="get">
+      <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="search" placeholder="Search"/>
+      <button class="icon"></button>
+    </form>
+  </div>
+  
+
+  <header>
+    <div id="left">
+      <label id="show-sidebar" class="icon" for="input-show-toc" title="Show/hide index"></label>
+    </div>
+    <div id="right">
+      <span>
+        <a id="logo-org" href="https://developer.analog.com/" aria-label="Analog Devices Inc. landing page"></a>
+        <div class="vertical-divider"></div>
+        
+        <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
+        
+        <a id="logo" href="../index.html">
+          <div>DataX-RT Framework</div>
+        </a>
+      </span>
+      <span class="reverse">
+        <label id="show-localtoc" class="icon" for="input-show-localtoc" title="Show/hide contents"></label>
+      </span>
+    </div>
+  </header>
+
+
+  <div class="repotoc-tree overlay">
+    <root/>
+
+  </div>
+    <div class="localtoc">
+      <div class="tocwrapper">
+        <div class="header localtoc-header">
+          <a id="scroll-up" href="#top-anchor" title="Back to top"></a>
+        </div>
+        <nav>
+          <ul>
+<li><a class="reference internal" href="#">Documentation Guidelines</a><ul>
+<li><a class="reference internal" href="#package-neutral-framework-pages">Package-Neutral Framework Pages</a></li>
+<li><a class="reference internal" href="#documentation-types">Documentation Types</a></li>
+<li><a class="reference internal" href="#audiences">Audiences</a></li>
+<li><a class="reference internal" href="#type-and-audience-marker">Type and Audience Marker</a></li>
+<li><a class="reference internal" href="#documentation-architecture">Documentation Architecture</a></li>
+<li><a class="reference internal" href="#where-documentation-lives">Where Documentation Lives</a><ul>
+<li><a class="reference internal" href="#deciding-where-content-goes">Deciding Where Content Goes</a></li>
+<li><a class="reference internal" href="#co-located-documentation">Co-located Documentation</a></li>
+<li><a class="reference internal" href="#cmake-header-blocks">CMake Header Blocks</a></li>
+<li><a class="reference internal" href="#avoiding-duplication">Avoiding Duplication</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#page-structure">Page Structure</a></li>
+<li><a class="reference internal" href="#style">Style</a><ul>
+<li><a class="reference internal" href="#adi-presentation-features">ADI Presentation Features</a></li>
+<li><a class="reference internal" href="#reference-entries">Reference Entries</a></li>
+<li><a class="reference internal" href="#diagrams">Diagrams</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+</ul>
+
+        </nav>
+      </div>
+    </div>
+
+  
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+    <a id="no-logo" href="../index.html">
+      DataX-RT Framework
+    </a><input id="input-switch-toc" type="checkbox">
+<label id="show-repotoc" for="input-switch-toc">
+All content
+</label>
+<label id="show-toc" for="input-switch-toc">
+Content on this topic
+</label>
+<div class="repotoc-tree">
+  <root/>
+
+</div>
+<div class="toc-tree">
+  <p class="caption" role="heading">
+  <span class="caption-text">Tutorials</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-1" id="toctree-collapse-1"/><div class="collapse"><a class="reference internal" href="../examples/index.html">Examples and Demos</a><label for="toctree-collapse-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/host-posix.html">Host POSIX Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/custom-node.html">Build Your First Custom Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/conv1d-node.html">Conv1D External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/no-os-demo.html">No-OS Acquisition Demo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/iio-demo.html">IIO Pipeline on Zephyr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/external-package.html">Build Your First External Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/first-target.html">Add Your First Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-m55-chain.html">Run a Signal Chain Across E8 M55 Cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/e8-linux-chain.html">Run a Linux-Backed Signal Chain Across the E8</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">User Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-2" id="toctree-collapse-2"/><div class="collapse"><a class="reference internal" href="../user-guide/workspace/index.html">Workspace</a><label for="toctree-collapse-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/install-cim.html">Install or Update CIM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/activate-workspace.html">Activate the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/use-external-package.html">Use an External Package in a Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/workspace/troubleshooting.html">Troubleshoot the Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-3" id="toctree-collapse-3"/><div class="collapse"><a class="reference internal" href="../user-guide/build-and-run.html">Applications</a><label for="toctree-collapse-3"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/cli-guide.html">Generate and Build an App with the Codegen CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/external-algorithm.html">Integrate an External Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/build-an-example-outside-the-framework.html">Build an Example Outside the Framework</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-4" id="toctree-collapse-4"/><div class="collapse"><a class="reference internal" href="../user-guide/diagnostics.html">Runtime</a><label for="toctree-collapse-4"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/configure-logging.html">Add and Configure Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/profile-an-application.html">Profile an Application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../user-guide/pipeline-shell.html">Control a Pipeline from the Zephyr Shell</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Developer Guides</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../developer-guide/targets/index.html">Targets and Toolchains</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-target.html">Add a Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/verify-a-target.html">Verify a SoC Target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/add-a-toolchain-variant.html">Add a Toolchain Variant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/targets/manage-module-compatibility.html">Manage Module Compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-6" id="toctree-collapse-6"/><div class="collapse"><a class="reference internal" href="../developer-guide/packages-and-modules/index.html">Packages and Modules</a><label for="toctree-collapse-6"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/create-a-package.html">Create a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-an-example-to-a-package.html">Add an Example to a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/test-a-package.html">Test a Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/packages-and-modules/add-a-module.html">Add a Module</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-7" id="toctree-collapse-7"/><div class="collapse"><a class="reference internal" href="../developer-guide/contributing.html">Contributing</a><label for="toctree-collapse-7"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/framework-development.html">Set Up and Build a Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/use-own-framework-checkout.html">Use Your Own Framework Checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/adding-nodes.html">Add a Template Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/run-framework-tests.html">Run Framework Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/documentation.html">Build the Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/writing-documentation.html">Write Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer-guide/reviewing-documentation.html">Review Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Explanation</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/workspace-design.html">Workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explanation/codegen.html">Applications</a></li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-8" id="toctree-collapse-8"/><div class="collapse"><a class="reference internal" href="../explanation/runtime.html">Runtime</a><label for="toctree-collapse-8"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/signal-chain.html">Signal Chain Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/composite.html">Routing Across Multiple Links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/threading.html">Threading Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/platform-abstraction.html">Platform Abstraction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-9" id="toctree-collapse-9"/><div class="collapse"><a class="reference internal" href="../explanation/targets-and-toolchains.html">Targets and Toolchains</a><label for="toctree-collapse-9"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/targets.html">About Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/target-resolution.html">Target Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/compatibility-rules.html">Compatibility Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/toolchains.html">About Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-10" id="toctree-collapse-10"/><div class="collapse"><a class="reference internal" href="../explanation/contributing.html">Contributing</a><label for="toctree-collapse-10"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/atl.html">Analog Template Library (ATL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/build-system.html">Framework Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/repository-layout.html">Repository Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/template-nodes.html">Template Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/documentation-model.html">Documentation Model</a></li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Reference</span>
+</p>
+
+<ul class="current">
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11" id="toctree-collapse-11"/><div class="collapse"><a class="reference internal" href="../api/index.html">C++ API</a><label for="toctree-collapse-11"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-1" id="toctree-collapse-11-1"/><div class="collapse"><a class="reference internal" href="../api/framework/index.html">Framework API</a><label for="toctree-collapse-11-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/framework/core.html">Core</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2" id="toctree-collapse-11-2"/><div class="collapse"><a class="reference internal" href="../api/components/index.html">Component API</a><label for="toctree-collapse-11-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/iio.html">IIO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/components/generic.html">Generic Nodes</a></li>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-11-2-1" id="toctree-collapse-11-2-1"/><div class="collapse"><a class="reference internal" href="../api/components/platform-nodes.html">Platform Nodes</a><label for="toctree-collapse-11-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/bm.html">NoOS Specific</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/components/zephyr.html">Zephyr Specific</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-12" id="toctree-collapse-12"/><div class="collapse"><a class="reference internal" href="../autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-12"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/ad7124.html"><code class="docutils literal notranslate"><span class="pre">ad7124</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/biquad.html"><code class="docutils literal notranslate"><span class="pre">biquad</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/bpf.html"><code class="docutils literal notranslate"><span class="pre">bpf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-double.html"><code class="docutils literal notranslate"><span class="pre">counter-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-float.html"><code class="docutils literal notranslate"><span class="pre">counter-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int16.html"><code class="docutils literal notranslate"><span class="pre">counter-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-int32.html"><code class="docutils literal notranslate"><span class="pre">counter-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/counter-uint32.html"><code class="docutils literal notranslate"><span class="pre">counter-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/external.html"><code class="docutils literal notranslate"><span class="pre">external</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/gain.html"><code class="docutils literal notranslate"><span class="pre">gain</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/i2c.html"><code class="docutils literal notranslate"><span class="pre">i2c</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-sink.html"><code class="docutils literal notranslate"><span class="pre">iio-sink</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/iio-source.html"><code class="docutils literal notranslate"><span class="pre">iio-source</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-double.html"><code class="docutils literal notranslate"><span class="pre">sinewave-double</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-float.html"><code class="docutils literal notranslate"><span class="pre">sinewave-float</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int16.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int16</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-int32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-int32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/sinewave-uint32.html"><code class="docutils literal notranslate"><span class="pre">sinewave-uint32</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/spi.html"><code class="docutils literal notranslate"><span class="pre">spi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../autogen/components/uart.html"><code class="docutils literal notranslate"><span class="pre">uart</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-13" id="toctree-collapse-13"/><div class="collapse"><a class="reference internal" href="workspace/index.html">Workspace</a><label for="toctree-collapse-13"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="workspace/prerequisites.html">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workspace/commands.html">Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-14" id="toctree-collapse-14"/><div class="collapse"><a class="reference internal" href="cli-and-formats.html">Applications</a><label for="toctree-collapse-14"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli-reference.html">Codegen CLI Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-yaml-syntax.html">Signal Chain YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="component-yaml-syntax.html">Component YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment-variables.html">Environment Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cmake-integration.html">CMake Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-15" id="toctree-collapse-15"/><div class="collapse"><a class="reference internal" href="runtime.html">Runtime</a><label for="toctree-collapse-15"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="signal-chain-api.html">Signal Chain API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-runtime.html">Pipeline Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="message-router.html">Message Router</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threading-model.html">Threading Model Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="platform-primitives.html">Platform Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-node.html">External Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline-shell-commands.html">Pipeline Shell Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiling.html">Profiling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-16" id="toctree-collapse-16"/><div class="collapse"><a class="reference internal" href="target-descriptors/index.html">Targets and Toolchains</a><label for="toctree-collapse-16"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/soc-yaml.html">SoC YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-directory.html">Target Directory Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/compatibility-yaml.html">Compatibility YAML Syntax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/target-resolution.html">Target Resolution Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-descriptors/toolchains.html">Toolchains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-17" id="toctree-collapse-17"/><div class="collapse"><a class="reference internal" href="package-descriptors/index.html">Packages and Modules</a><label for="toctree-collapse-17"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-layout.html">Package Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="package-descriptors/package-discovery.html">Package Discovery</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-18" id="toctree-collapse-18" checked=""/><div class="collapse"><a class="reference internal" href="contributing.html">Contributing</a><label for="toctree-collapse-18"><div class="icon"></div></label></div><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="coding-standards.html">Coding Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci-infrastructure.html">Documentation CI</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Documentation Guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-templates.html">Documentation Page Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation-tooling.html">Documentation Tooling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-documentation.html">API Documentation Comments</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Packages</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19" id="toctree-collapse-19"/><div class="collapse"><a class="reference internal" href="../packages/alif/index.html">Alif Ensemble</a><label for="toctree-collapse-19"><div class="icon"></div></label></div><ul>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/environment-variables.html">Configuration Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../packages/alif/ethos-inference.html">Ethos-U Inference (Neural Networks on the RTSS Cores)</a></li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-1" id="toctree-collapse-19-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/examples/index.html">Example Applications</a><label for="toctree-collapse-19-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic.html">E8 DevKit PDM Microphones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-camera.html">E8 DevKit OV5675 Camera with Person Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages/alif/examples/e8-mic-vad-kws.html">E8 DevKit Voice Activity and Keyword Spotting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2" id="toctree-collapse-19-2"/><div class="collapse"><a class="reference internal" href="../packages/alif/api/index.html">API Reference</a><label for="toctree-collapse-19-2"><div class="icon"></div></label></div><ul>
+<li class="toctree-l3"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-19-2-1" id="toctree-collapse-19-2-1"/><div class="collapse"><a class="reference internal" href="../packages/alif/autogen/components/index.html">Component Catalog</a><label for="toctree-collapse-19-2-1"><div class="icon"></div></label></div><ul>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/alif-pdm.html"><code class="docutils literal notranslate"><span class="pre">alif-pdm</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/bayer-bin.html"><code class="docutils literal notranslate"><span class="pre">bayer-bin</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/camera.html"><code class="docutils literal notranslate"><span class="pre">camera</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/ethos-inference.html"><code class="docutils literal notranslate"><span class="pre">ethos-inference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/kws.html"><code class="docutils literal notranslate"><span class="pre">kws</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/level-sink.html"><code class="docutils literal notranslate"><span class="pre">level-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/micronet-vad.html"><code class="docutils literal notranslate"><span class="pre">micronet-vad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/person-detect.html"><code class="docutils literal notranslate"><span class="pre">person-detect</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/udp-frame-sink.html"><code class="docutils literal notranslate"><span class="pre">udp-frame-sink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../packages/alif/autogen/components/vad-control.html"><code class="docutils literal notranslate"><span class="pre">vad-control</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+<p class="caption" role="heading">
+  <span class="caption-text">Releases</span>
+</p>
+
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases/release-notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases/license.html">License</a></li>
+</ul>
+
+
+</div>
+        </div>
+      </div>
+
+  <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper" id="top-anchor">
+          <div class="body-header">
+  <nav class="breadcrumb"><ol><li><a href="contributing.html">Standards, Test and CI</a></li></ol></nav>
+</div>
+          <div class="body" role="main">
+            
+  <section id="documentation-guidelines">
+<span id="id1"></span><h1>Documentation Guidelines<a class="headerlink" href="#documentation-guidelines" title="Link to this heading"></a></h1>
+<p>This page defines contributor documentation requirements: page types,
+audiences, placement, structure, and markup. It applies to <code class="docutils literal notranslate"><span class="pre">doc/</span></code>, package
+documentation, and co-located READMEs, Doxygen comments, CMake, and Kconfig
+help.
+For rationale, see <a class="reference internal" href="../explanation/documentation-model.html"><span class="doc">Documentation Model</span></a>; for the writing
+procedure, see <a class="reference internal" href="../developer-guide/writing-documentation.html"><span class="doc">Write Documentation</span></a>.</p>
+<section id="package-neutral-framework-pages">
+<h2>Package-Neutral Framework Pages<a class="headerlink" href="#package-neutral-framework-pages" title="Link to this heading"></a></h2>
+<p>Framework pages never link into package pages and never name a specific
+extension package, or its SoCs, boards, or subsystems, by name, link, or
+repository path. Examples use the placeholder package <code class="docutils literal notranslate"><span class="pre">acme</span></code>, SoC
+<code class="docutils literal notranslate"><span class="pre">acme100</span></code>, board <code class="docutils literal notranslate"><span class="pre">acme_evk</span></code>, subsystem <code class="docutils literal notranslate"><span class="pre">m0</span></code>, and SDK <code class="docutils literal notranslate"><span class="pre">acme-sdk</span></code>.
+Targets and toolchains that ship in the framework tree may be named. The
+rendering contract
+is in <a class="reference internal" href="documentation-tooling.html#package-documentation"><span class="std std-ref">Package Documentation</span></a>; the rationale is in
+<a class="reference internal" href="../explanation/documentation-model.html"><span class="doc">Documentation Model</span></a>.</p>
+</section>
+<section id="documentation-types">
+<h2>Documentation Types<a class="headerlink" href="#documentation-types" title="Link to this heading"></a></h2>
+<p>A substantive page has one primary purpose, as described in
+<a class="reference internal" href="../explanation/documentation-model.html"><span class="doc">Documentation Model</span></a>.
+Each type has a characteristic purpose and form. Brief supporting examples,
+context, and links are allowed when they serve that purpose; a separate task
+or extended treatment of another purpose belongs on a linked page.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 42.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Answers</p></th>
+<th class="head"><p>Title convention</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tutorial</span></code></p></td>
+<td><p>“Teach me to …”</p></td>
+<td><p>“Build Your First …”, “Create a …”; example tutorials may use
+“Run …” or “Build and Flash …”, and existing noun titles stay.</p></td>
+<td><p>Build and run a first signal chain on the host.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">how-to</span></code></p></td>
+<td><p>“How do I …?”</p></td>
+<td><p>Imperative verb: “Add a Board”</p></td>
+<td><p>Integrate an external algorithm.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>“What is …?”</p></td>
+<td><p>Noun: “Environment Variables”</p></td>
+<td><p>Kconfig options, CMake functions, C/C++ API, YAML syntax, CLI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">explanation</span></code></p></td>
+<td><p>“Why …?”</p></td>
+<td><p>Noun or “About …”: “Threading Model”</p></td>
+<td><p>Platform abstraction design, architecture decision records.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Requirements by form:</p>
+<ul class="simple">
+<li><p><strong>Tutorial:</strong> one tested path to a guaranteed, visible result, with no
+choices. Each step has an observable outcome, introduced with “You see:”.
+The prerequisites heading is “Before You Begin”. Steps are <code class="docutils literal notranslate"><span class="pre">#.</span></code> items
+under topical headings. The page closes with “What You Built” and “Next
+Steps”. An example tutorial may add a “Code Walkthrough” section between
+them. Alternatives, option lists, and design rationale are linked rather
+than included.</p></li>
+<li><p><strong>How-to:</strong> an imperative title, an opening sentence with the goal and the
+audience, “Prerequisites”, “Steps” as <code class="docutils literal notranslate"><span class="pre">#.</span></code> items with one action each,
+“Verify” with the visible result, and “Next Steps”. Headings do not start
+with “How to”, and bold text does not replace a step label or a heading.
+Fundamentals and exhaustive options belong elsewhere. A guide organised by
+scenario or symptom, such as the workspace guides that activate the
+workspace, install CIM, use an external package, or troubleshoot, may use
+topical headings instead of “Steps” and “Verify”, provided each scenario
+ends with a visible check.</p></li>
+<li><p><strong>Reference:</strong> systematic, complete coverage with comparable items in a
+consistent structure. The lead sentence says what the page describes and
+for whom, and the sections mirror the thing described. Technical entries
+record applicable names, purposes, types, defaults, constraints, and
+examples in the formats of <a class="reference internal" href="#reference-entries">Reference Entries</a>. The wording is neutral
+and gives no advice. Standards record requirements, exceptions, and
+decision rules; normative lists, checklists, and templates are valid
+reference. Standalone walkthroughs, personal opinions, and extended design
+rationale belong elsewhere.</p></li>
+<li><p><strong>Explanation:</strong> a lead that states the question the page answers, then
+context, design, reasons, trade-offs, and alternatives. It uses the
+present tense and does not narrate change history; only an architecture
+decision record records history. Opinions are allowed; step sequences and
+exhaustive listings, which belong in the reference, are not part of this
+form.</p></li>
+</ul>
+<p>Framework-specific page kinds map onto these types:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 20.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Page kind</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Architecture decision record (<a class="icon link reference external" href="https://adr.github.io/" target="_blank">ADR</a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">explanation</span></code></p></td>
+<td><p>Numbered, immutable once accepted; superseded rather than edited.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Migration guide</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">how-to</span></code></p></td>
+<td><p>One per breaking release; linked from the changelog.</p></td>
+</tr>
+<tr class="row-even"><td><p>Troubleshooting entry</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">how-to</span></code></p></td>
+<td><p>Symptom, cause, fix.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Example README</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tutorial</span></code> or <code class="docutils literal notranslate"><span class="pre">how-to</span></code></p></td>
+<td><p>Declares which; example code alone is not documentation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Board or target page</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>Capabilities only; bring-up steps go in a separate how-to.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Glossary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>One glossary; pages link terms instead of redefining them.</p></td>
+</tr>
+<tr class="row-even"><td><p>Changelog, license, communication</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">meta</span></code></p></td>
+<td><p>Project metadata; excluded from the four Diataxis types.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Structural exceptions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">landing</span></code> pages orient readers and link to pages; they do not need one of
+the four Diataxis types.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meta</span></code> pages use the format appropriate to their purpose, such as release
+entries or license text, rather than a Diataxis page template.</p></li>
+<li><p>Include-only wrappers inherit the included page’s type and visible content;
+they do not introduce a separate purpose or marker. This includes
+<code class="docutils literal notranslate"><span class="pre">doc/releases/release-notes.rst</span></code>, which only includes the changelog.</p></li>
+<li><p>API leaf pages generated from Doxygen directives under <code class="docutils literal notranslate"><span class="pre">api/</span></code> are exempt
+from the lead sentence and the closing “Related” section; their group
+introductions follow the landing-page rules.</p></li>
+</ul>
+</section>
+<section id="audiences">
+<h2>Audiences<a class="headerlink" href="#audiences" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Audience</p></th>
+<th class="head"><p>Reader and typical goal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">app-developer</span></code></p></td>
+<td><p>Builds an application with the framework: signal chains, nodes,
+codegen, configuration, build, deployment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">integrator</span></code></p></td>
+<td><p>Brings the framework to a board, RTOS, or toolchain, or integrates it
+into an external environment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contributor</span></code></p></td>
+<td><p>Changes the framework itself: internals, coding standards, testing, CI,
+documentation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="type-and-audience-marker">
+<h2>Type and Audience Marker<a class="headerlink" href="#type-and-audience-marker" title="Link to this heading"></a></h2>
+<p>Each authored page declares its type on its first line, except include-only
+wrappers. Substantive pages also declare their audience; audience is optional
+for <code class="docutils literal notranslate"><span class="pre">landing</span></code> and <code class="docutils literal notranslate"><span class="pre">meta</span></code> pages. The marker is a comment, so it is invisible
+on GitHub and in the rendered site, and it survives MyST <code class="docutils literal notranslate"><span class="pre">include</span></code>.</p>
+<p>reStructuredText:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="c">.. doc-type: how-to; audience: integrator</span>
+</pre></div>
+</div>
+<p>Markdown:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>&lt;!-- doc-type: how-to; audience: integrator --&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">doc-type</span></code> is one of <code class="docutils literal notranslate"><span class="pre">tutorial</span></code>, <code class="docutils literal notranslate"><span class="pre">how-to</span></code>, <code class="docutils literal notranslate"><span class="pre">reference</span></code>,
+<code class="docutils literal notranslate"><span class="pre">explanation</span></code>, <code class="docutils literal notranslate"><span class="pre">landing</span></code> (section <code class="docutils literal notranslate"><span class="pre">index</span></code> pages), or <code class="docutils literal notranslate"><span class="pre">meta</span></code>
+(changelog, license, pull request template, and other project metadata).
+The marker is the first line of the file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audience</span></code> is a comma-separated list of the values in <a class="reference internal" href="#audiences">Audiences</a>.</p></li>
+<li><p>A thin wrapper page that only includes a co-located file has no marker; it
+takes the type of the included file. The <code class="docutils literal notranslate"><span class="pre">description</span></code> of a wrapper is
+governed by <a class="reference internal" href="#page-structure">Page Structure</a>.</p></li>
+<li><p>A copyright comment follows the marker. A page that no toctree lists carries
+<code class="docutils literal notranslate"><span class="pre">:orphan:</span></code> after the copyright comment.</p></li>
+</ul>
+</section>
+<section id="documentation-architecture">
+<h2>Documentation Architecture<a class="headerlink" href="#documentation-architecture" title="Link to this heading"></a></h2>
+<p>The sidebar names its sections by audience and purpose. Each caption maps to
+one or more documentation types, so a writer finds the right directory from
+the kind of page and the reader it serves.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+<col style="width: 28.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sidebar caption</p></th>
+<th class="head"><p>Documentation type</p></th>
+<th class="head"><p>Directories</p></th>
+<th class="head"><p>Audience</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tutorials</p></td>
+<td><p>tutorial</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/</span></code> and the co-located example READMEs</p></td>
+<td><p>Learners following one guided path to a visible result.</p></td>
+</tr>
+<tr class="row-odd"><td><p>User Guides</p></td>
+<td><p>how-to</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user-guide/</span></code> (top level and <code class="docutils literal notranslate"><span class="pre">workspace/</span></code>)</p></td>
+<td><p>People using the framework: application developers and integrators.</p></td>
+</tr>
+<tr class="row-even"><td><p>Developer Guides</p></td>
+<td><p>how-to</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">developer-guide/</span></code>, <code class="docutils literal notranslate"><span class="pre">developer-guide/targets/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">developer-guide/packages-and-modules/</span></code></p></td>
+<td><p>People extending the framework: contributors, and integrators who add
+packages and targets.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Explanation</p></td>
+<td><p>explanation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">explanation/</span></code></p></td>
+<td><p>Readers who want the design and the reasons for it.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reference</p></td>
+<td><p>reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference/</span></code>, <code class="docutils literal notranslate"><span class="pre">api/</span></code></p></td>
+<td><p>Readers looking up an exact fact.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Packages</p></td>
+<td><p>generated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">packages/</span></code> at build time</p></td>
+<td><p>Readers of one package’s documentation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Releases</p></td>
+<td><p>meta</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">releases/</span></code></p></td>
+<td><p>Readers checking what changed in a version.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Internal</p></td>
+<td><p>how-to, explanation, reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">internal/</span></code></p></td>
+<td><p>ADI-internal contributors; deleted from a public release.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>User Guides and Developer Guides are both how-to content, split by audience
+rather than by type: a task guide for someone using the framework goes under
+<code class="docutils literal notranslate"><span class="pre">user-guide/</span></code>, and one for someone extending it goes under
+<code class="docutils literal notranslate"><span class="pre">developer-guide/</span></code>.
+Features become groups inside a section, never top-level sections.</p>
+<p>The section index pages (<code class="docutils literal notranslate"><span class="pre">user-guide/index</span></code>, <code class="docutils literal notranslate"><span class="pre">developer-guide/index</span></code>,
+<code class="docutils literal notranslate"><span class="pre">explanation/index</span></code>, <code class="docutils literal notranslate"><span class="pre">reference/index</span></code>) are <code class="docutils literal notranslate"><span class="pre">:orphan:</span></code> landing pages
+reached from the cards on the home page. They carry no toctree of their own
+and must mirror the sidebar: the same groups, in the same order, with the same
+pages. The group landing pages next to them own the toctrees, and every page
+is in exactly one toctree.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 14.0%" />
+<col style="width: 34.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Types</p></th>
+<th class="head"><p>In scope</p></th>
+<th class="head"><p>Out of scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">landing</span></code></p></td>
+<td><p>What the framework is, who it is for, routes into the sections.</p></td>
+<td><p>Procedures, option lists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">examples/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tutorial</span></code>, <code class="docutils literal notranslate"><span class="pre">how-to</span></code></p></td>
+<td><p>The tutorials of the <em>Tutorials</em> group: one page per runnable example,
+published from the example’s <code class="docutils literal notranslate"><span class="pre">README</span></code> and covering its build,
+hardware, and expected behavior, plus the quick start and the first
+target tutorial.</p></td>
+<td><p>Cross-cutting setup, option catalogues, design rationale.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">user-guide/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">how-to</span></code>, <code class="docutils literal notranslate"><span class="pre">landing</span></code></p></td>
+<td><p>Task guides. Top-level pages cover building, running, diagnostics,
+logging, profiling and the pipeline shell. <code class="docutils literal notranslate"><span class="pre">workspace/</span></code> holds the
+development workspace guides.</p></td>
+<td><p>Teaching from zero, exhaustive option lists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">explanation/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">explanation</span></code></p></td>
+<td><p>Concepts and design: the runtime, the signal-chain model, threading,
+platform abstraction, build and configuration, targets and target
+resolution, the workspace, the repository layout, and the
+documentation model.</p></td>
+<td><p>Steps, API listings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>Lookup material: the YAML syntax pages, the CLI, environment variables,
+the runtime pages, glossary, and the Contributing pages. Grouped
+in subdirectories: <code class="docutils literal notranslate"><span class="pre">workspace/</span></code>, <code class="docutils literal notranslate"><span class="pre">target-descriptors/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">package-descriptors/</span></code>.</p></td>
+<td><p>Task walkthroughs, extended design rationale.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code>, <code class="docutils literal notranslate"><span class="pre">landing</span></code></p></td>
+<td><p>C++ API generated from Doxygen: <code class="docutils literal notranslate"><span class="pre">framework/</span></code> for the core library
+and <code class="docutils literal notranslate"><span class="pre">components/</span></code> for the module groups, with short hand-written
+group introductions.</p></td>
+<td><p>Hand-written prose beyond short group introductions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">developer-guide/</span></code></p></td>
+<td><p>any</p></td>
+<td><p>Contributor documentation: the framework, node and test guides, and
+the documentation guides (writing, reviewing, contributing).
+<code class="docutils literal notranslate"><span class="pre">packages-and-modules/</span></code> holds the guides for creating packages,
+package targets, and package examples, and <code class="docutils literal notranslate"><span class="pre">targets/</span></code> the guides
+for adding a target. Substantive pages each have one primary Diataxis
+purpose.</p></td>
+<td><p>Content for application developers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">internal/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">how-to</span></code>, <code class="docutils literal notranslate"><span class="pre">explanation</span></code>, <code class="docutils literal notranslate"><span class="pre">reference</span></code>, <code class="docutils literal notranslate"><span class="pre">landing</span></code></p></td>
+<td><p>Setup that needs ADI-internal repositories or licensed tools: native
+host, development container, internal workspace, and internal target
+reference.</p></td>
+<td><p>Content that applies to the public framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">packages/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">landing</span></code></p></td>
+<td><p>The landing page of the generated <em>Packages</em> section; package pages
+are copied in at build time from each package’s own documentation.</p></td>
+<td><p>Framework content; package pages stay in their package.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Every section has an <code class="docutils literal notranslate"><span class="pre">index</span></code> landing page that says who the section is for,
+what it contains and excludes, and lists the pages the sidebar shows under
+that caption, in the same grouping, with a one-line summary each.</p></li>
+<li><p>Create <code class="docutils literal notranslate"><span class="pre">user-guide/</span></code> and other sections when the first page for them exists
+(see <a class="reference internal" href="../explanation/documentation-model.html"><span class="doc">Documentation Model</span></a>).</p></li>
+<li><p>Integrated builds place each package’s pages under <code class="docutils literal notranslate"><span class="pre">packages/&lt;id&gt;/</span></code> in
+the generated <em>Packages</em> section, not in the framework sections; the
+directory names of a package’s docs give the section pages of its landing
+page (see <a class="reference internal" href="documentation-tooling.html#package-documentation"><span class="std std-ref">Package Documentation</span></a>).</p></li>
+<li><p>Keep nesting at two levels or fewer below a section; the theme shows two
+sidebar levels. The generated <code class="docutils literal notranslate"><span class="pre">api/</span></code> tree and the <code class="docutils literal notranslate"><span class="pre">internal/</span></code> tree are
+exempt: <code class="docutils literal notranslate"><span class="pre">api/</span></code> mirrors the Doxygen groups and <code class="docutils literal notranslate"><span class="pre">internal/</span></code> mirrors the
+setup path, each reached through its own landing pages.</p></li>
+</ul>
+</section>
+<section id="where-documentation-lives">
+<h2>Where Documentation Lives<a class="headerlink" href="#where-documentation-lives" title="Link to this heading"></a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Content</p></th>
+<th class="head"><p>Canonical home</p></th>
+<th class="head"><p>Published through</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C/C++ API</p></td>
+<td><p>Doxygen comments in public headers</p></td>
+<td><p>Doxygen and Breathe into <code class="docutils literal notranslate"><span class="pre">api/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CMake scripts and public modules</p></td>
+<td><p>Header comment block in the <code class="docutils literal notranslate"><span class="pre">.cmake</span></code> file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference/</span></code> page that links or includes it</p></td>
+</tr>
+<tr class="row-even"><td><p>Kconfig options</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">help</span></code> text in the <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> file</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Codegen YAML and CLI</p></td>
+<td><p>Schema and argument parser help text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Example, package, target, devcontainer, tool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">README.rst</span></code> in that directory (existing Markdown is supported)</p></td>
+<td><p>Wrapper page in <code class="docutils literal notranslate"><span class="pre">doc/</span></code> that includes it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Package documentation</p></td>
+<td><p>The package <code class="docutils literal notranslate"><span class="pre">doc/</span></code> directory</p></td>
+<td><p>Integrated or standalone package build</p></td>
+</tr>
+<tr class="row-even"><td><p>Cross-cutting tutorials and explanation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc/</span></code></p></td>
+<td><p>Directly</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="deciding-where-content-goes">
+<h3>Deciding Where Content Goes<a class="headerlink" href="#deciding-where-content-goes" title="Link to this heading"></a></h3>
+<p>The following rules determine the canonical home. Existing canonical content
+takes precedence over creating a new page; <a class="reference internal" href="../explanation/documentation-model.html#classifying-content"><span class="std std-ref">Classifying Content</span></a> determines
+the type of any new substantive page.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Placement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The maintained fact or rule already has a canonical home.</p></td>
+<td><p>Link to or include it; do not create an independent copy.</p></td>
+</tr>
+<tr class="row-odd"><td><p>New content changes with one file or directory.</p></td>
+<td><p>Keep it in that directory; publish through the appropriate site section
+when needed.</p></td>
+</tr>
+<tr class="row-even"><td><p>New content spans components or has no single home in the code.</p></td>
+<td><p>Keep it in the <code class="docutils literal notranslate"><span class="pre">doc/</span></code> section for its type and audience.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="co-located-documentation">
+<h3>Co-located Documentation<a class="headerlink" href="#co-located-documentation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">README.rst</span></code> for a new directory entry point: what the directory is,
+who it is for, and links to further pages. Keep existing Markdown unless
+the content itself needs restructuring.</p></li>
+<li><p>When a directory needs more than a README, add a <code class="docutils literal notranslate"><span class="pre">doc/</span></code> subdirectory with
+kebab-case file names by topic, as packages do.</p></li>
+<li><p>Co-located sources read raw on GitHub: <code class="docutils literal notranslate"><span class="pre">examples/**/README.rst</span></code>,
+<code class="docutils literal notranslate"><span class="pre">targets/*/doc/*.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">targets/*/README.rst</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lib/target/doc/*.rst</span></code>, and <code class="docutils literal notranslate"><span class="pre">cmake/toolchains/README.rst</span></code>. They use no
+Sphinx-only roles, so no <code class="docutils literal notranslate"><span class="pre">:doc:</span></code>, <code class="docutils literal notranslate"><span class="pre">:ref:</span></code>, <code class="docutils literal notranslate"><span class="pre">:term:</span></code>, <code class="docutils literal notranslate"><span class="pre">:envvar:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">:file:</span></code>, or source-link roles. They may use the <code class="docutils literal notranslate"><span class="pre">shell</span></code>, <code class="docutils literal notranslate"><span class="pre">mermaid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">description</span></code>, and <code class="docutils literal notranslate"><span class="pre">tab-set</span></code> directives. They use no <code class="docutils literal notranslate"><span class="pre">:caption:</span></code> or
+<code class="docutils literal notranslate"><span class="pre">:emphasize-lines:</span></code> on <code class="docutils literal notranslate"><span class="pre">code-block</span></code>. Links go through named targets
+defined after <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">source-link-targets</span></code> and redefined in the <code class="docutils literal notranslate"><span class="pre">doc/</span></code>
+wrapper, as the next item describes.</p></li>
+<li><p>Co-located Markdown must read correctly on GitHub and in Sphinx. Use
+relative links to repository files; the site build tolerates links it cannot
+resolve after <code class="docutils literal notranslate"><span class="pre">include</span></code> (<code class="docutils literal notranslate"><span class="pre">myst.xref_missing</span></code>).</p></li>
+<li><p>Publish co-located RST through a thin wrapper in <code class="docutils literal notranslate"><span class="pre">doc/</span></code>. Put GitHub
+fallback link and substitution definitions after a
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">source-link-targets</span></code> comment in the original file. Include its body
+with <code class="docutils literal notranslate"><span class="pre">:end-before:</span> <span class="pre">..</span> <span class="pre">source-link-targets</span></code>, then remap those definitions
+to site pages and source-link roles in the wrapper. See
+<code class="docutils literal notranslate"><span class="pre">examples/host_posix/README.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">doc/examples/host-posix.rst</span></code>.
+Keep the authored content at one home; do not copy it into the wrapper.</p></li>
+<li><p>Include existing Markdown files whole. For source excerpts, prefer
+<code class="docutils literal notranslate"><span class="pre">literalinclude</span></code> to a maintained copy. Package documentation must also
+build standalone: external <code class="docutils literal notranslate"><span class="pre">literalinclude</span></code> paths are not rewritten
+during copying (see <a class="reference internal" href="documentation-tooling.html#package-documentation"><span class="std std-ref">Package Documentation</span></a>).</p></li>
+<li><p>Directories that are internal tooling (tests, CI helpers) may have a README
+that is not published.</p></li>
+</ul>
+</section>
+<section id="cmake-header-blocks">
+<h3>CMake Header Blocks<a class="headerlink" href="#cmake-header-blocks" title="Link to this heading"></a></h3>
+<p>Scripts run with <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-P</span></code> and public CMake modules start, after the license
+header, with a comment block that states the purpose and then these fields, as
+in <code class="docutils literal notranslate"><span class="pre">cmake/scripts/export.cmake</span></code>:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># &lt;One-sentence purpose.&gt; See "&lt;section&gt;" in &lt;doc page&gt;.</span>
+<span class="c">#</span>
+<span class="c"># Usage:    cmake [-D&lt;VAR&gt;=&lt;value&gt;] -P &lt;path&gt;</span>
+<span class="c"># Provides: &lt;what the caller gets: targets, variables, files, side effects&gt;</span>
+<span class="c"># Requires: &lt;preconditions: mode, variables, files&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="avoiding-duplication">
+<h3>Avoiding Duplication<a class="headerlink" href="#avoiding-duplication" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Link or include instead of copying. Use <code class="docutils literal notranslate"><span class="pre">:ref:</span></code> and <code class="docutils literal notranslate"><span class="pre">:doc:</span></code> in RST, and
+<code class="docutils literal notranslate"><span class="pre">{ref}</span></code>/<code class="docutils literal notranslate"><span class="pre">{doc}</span></code> roles or relative links in MyST.</p></li>
+<li><p>Define a term once, in the glossary, and link to it.</p></li>
+<li><p>Brief summaries, illustrative examples, and review questions may restate a
+point when they help readers. They must agree with the authoritative source
+and must not become a second specification of the same behavior or rule.</p></li>
+<li><p>Principles summarize the detailed requirements in their dedicated sections;
+review checklists test those requirements rather than redefine them.</p></li>
+<li><p>When two pages independently maintain the same information, consolidate it
+at the canonical home and replace the duplicate with a link or include.</p></li>
+</ul>
+</section>
+</section>
+<section id="page-structure">
+<h2>Page Structure<a class="headerlink" href="#page-structure" title="Link to this heading"></a></h2>
+<p>Requirements for substantive pages:</p>
+<ul>
+<li><p>Start with the type marker and a title that follows the type’s title
+convention. Reference titles are nouns without a “Reference” suffix.</p></li>
+<li><p>Put a <code class="docutils literal notranslate"><span class="pre">description</span></code> directly under the title: one sentence of at most 160
+characters, wrapped under 80 columns, that says what the reader gets from the
+page rather than “This page …”. Every page has one, including landing
+pages and wrappers, except Markdown READMEs that readers meet on GitHub
+(<code class="docutils literal notranslate"><span class="pre">cli/README.md</span></code>, <code class="docutils literal notranslate"><span class="pre">lib/target/README.md</span></code>) and <code class="docutils literal notranslate"><span class="pre">meta</span></code> files. A
+wrapper whose source is a co-located file that
+already uses <code class="docutils literal notranslate"><span class="pre">shell</span></code> or other doctools directives takes it from the
+source; otherwise the wrapper carries it above the <code class="docutils literal notranslate"><span class="pre">include</span></code>.</p></li>
+<li><p>Open with one or two sentences stating what the page covers and for whom.
+A reference lead says what the page describes and for whom; an explanation
+lead states the question the page answers and does not name readers.</p></li>
+<li><p>List prerequisites as links when they assume prior knowledge or setup.</p></li>
+<li><p>Example tutorials use
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">&quot;$DATAX_RT_FRAMEWORK_WORKSPACE&quot;</span> <span class="pre">&lt;example&gt;</span></code> as the normal path.
+Hide alternative build entry points in a <code class="docutils literal notranslate"><span class="pre">collapsible</span></code>; keep required
+verification visible. A learner-owned copy may use direct CMake when
+workspace discovery cannot see it.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-set::</span></code> with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-item::</span></code> when readers choose one of a
+small set of mutually exclusive routes that reach the same outcome, such as
+Bash or Zsh. Use <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">grid::</span></code> and <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">card::</span></code> for navigation on landing
+pages, not for sequential procedures. Do not hide prerequisites, mandatory
+choices, warnings, expected output, or troubleshooting behind a
+<code class="docutils literal notranslate"><span class="pre">collapsible</span></code>.</p></li>
+<li><p>Use headings that let readers skip what they know.</p></li>
+<li><p>Use Title Case headings with the adornments <code class="docutils literal notranslate"><span class="pre">=</span></code> for the title, <code class="docutils literal notranslate"><span class="pre">-</span></code> for
+sections, and <code class="docutils literal notranslate"><span class="pre">*</span></code> for subsections, and do not repeat a heading within a
+page.</p></li>
+<li><p>Close with the sections of the page type, in this order when present:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Closing sections</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tutorial</p></td>
+<td><p>“What You Built”, then “Next Steps”.</p></td>
+</tr>
+<tr class="row-odd"><td><p>How-to</p></td>
+<td><p>“Next Steps”: forward links to guides, reference, and background that
+the reader needs next, as a bullet list with a one-line gloss each.</p></td>
+</tr>
+<tr class="row-even"><td><p>Explanation, reference</p></td>
+<td><p>“Related”: every reference page has one, including the glossary and
+the co-located reference pages.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every <code class="docutils literal notranslate"><span class="pre">Next</span> <span class="pre">Steps</span></code> and <code class="docutils literal notranslate"><span class="pre">Related</span></code> entry is a link, a colon, and a
+one-line gloss: <code class="docutils literal notranslate"><span class="pre">link:</span> <span class="pre">gloss</span></code>. The <code class="docutils literal notranslate"><span class="pre">Related</span></code> section of a co-located
+reference page uses named links, defined after <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">source-link-targets</span></code>
+with GitHub-relative paths and redefined in the <code class="docutils literal notranslate"><span class="pre">doc/</span></code> wrapper with
+built-site URLs.</p>
+<p>Do not name a closing section “Related Pages”, “See Also”, “Further
+Reading”, or “Next Steps” on an explanation or reference page. Use
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">seealso::</span></code> only for a single pointer in the middle of a page.</p>
+</li>
+</ul>
+<p>No dedicated audience or prerequisite heading is required when a sentence or
+link provides that context. Omit prerequisite lists when no prior knowledge
+or setup is required.</p>
+<p>Compact formats may establish context differently. An ADR uses its decision
+title, status, and date followed by context for contributors; it needs no
+separate introductory sentence. Landing pages use the contract in
+<a class="reference internal" href="#documentation-architecture">Documentation Architecture</a>; metadata uses its own conventional format.
+Include-only wrappers obtain their visible opening and structure from the
+included page.</p>
+</section>
+<section id="style">
+<h2>Style<a class="headerlink" href="#style" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Follow the
+<a class="icon link reference external" href="https://analogdevicesinc.github.io/doctools/docs_guidelines/" target="_blank" title="(in Doctools v0.5.5)"><span class="xref std std-doc">ADI guidelines</span></a>
+for markup and the <a class="icon link reference external" href="https://developers.google.com/style" target="_blank">Google developer documentation style guide</a> for prose: second person, present
+tense, active voice, one idea per sentence.</p></li>
+<li><p>Use Title Case for headings; the adornments are in <a class="reference internal" href="#page-structure">Page Structure</a>.</p></li>
+<li><p>Use the project’s terms consistently: the glossary is authoritative.</p></li>
+<li><p>Mark up code, paths, commands, and identifiers as inline code.</p></li>
+<li><p>Write ordered procedures as <code class="docutils literal notranslate"><span class="pre">#.</span></code> lists, not manually numbered headings.
+Indent every continuation paragraph, code block, and admonition three
+spaces beneath its step. Use headings for topics, not list numbers.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">:doc:</span></code> for pages and <code class="docutils literal notranslate"><span class="pre">:ref:</span></code> for stable labeled sections. Use
+semantic roles such as <code class="docutils literal notranslate"><span class="pre">:cpp:class:</span></code> and <code class="docutils literal notranslate"><span class="pre">:envvar:</span></code> only when the
+corresponding API or <code class="docutils literal notranslate"><span class="pre">envvar</span></code> directive registers a target. Check that
+the rendered link resolves; literal code formatting is not a link.</p></li>
+<li><p>In pages under <code class="docutils literal notranslate"><span class="pre">doc/</span></code>, which are not co-located sources, mark up a
+glossary term with <code class="docutils literal notranslate"><span class="pre">:term:</span></code> on its first use in the page lead, or where
+the page introduces the term. Do not mark up every mention. In MyST
+pages, use the <code class="docutils literal notranslate"><span class="pre">{term}</span></code> role.</p></li>
+<li><p>Define each environment variable once with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">envvar::</span> <span class="pre">NAME</span></code> in its
+owning reference page, not in a table. Link to it with <code class="docutils literal notranslate"><span class="pre">:envvar:`NAME`</span></code>
+on the first mention per page, where readers need its meaning or
+defaults; leave commands and code unchanged and never use the role inside
+code. Do not mark up every repeated mention or label CMake-only and
+Make-only settings as environment variables. Package-local definitions
+must also resolve in standalone package builds.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">:file:</span></code> for file and path names in prose where the page already uses
+it or where you rewrite the sentence.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">shell</span></code> directive for commands the reader types and for terminal
+transcripts in <code class="docutils literal notranslate"><span class="pre">doc/</span></code>, <code class="docutils literal notranslate"><span class="pre">packages/*/doc/</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">targets/*/doc/</span></code>. All of them build with <code class="docutils literal notranslate"><span class="pre">adi_doctools</span></code>, including
+standalone package documentation. Co-located RST sources may use <code class="docutils literal notranslate"><span class="pre">shell</span></code>
+too, within the rules in <a class="reference internal" href="#co-located-documentation">Co-located Documentation</a>; GitHub shows the
+directive’s content without its styling. Co-located Markdown uses plain
+fences, and MyST pages under <code class="docutils literal notranslate"><span class="pre">doc/</span></code> keep fenced code blocks for
+commands instead of <code class="docutils literal notranslate"><span class="pre">shell</span></code>. Use <code class="docutils literal notranslate"><span class="pre">code-block</span></code> with the matching
+language for file contents, and always specify a language. Unpublished
+GitHub-only metadata, such as <code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.rst</span></code>, uses standard
+<code class="docutils literal notranslate"><span class="pre">code-block::</span> <span class="pre">bash</span></code> so its commands remain visible on GitHub.</p></li>
+<li><p>Prefer Mermaid diagrams to images, so diagrams are reviewable as text; see
+<a class="reference internal" href="#diagrams">Diagrams</a>.</p></li>
+<li><p>Write new documentation in reStructuredText, including co-located pages.
+Existing MyST Markdown remains supported; do not convert it merely to
+change its format.</p></li>
+</ul>
+<section id="adi-presentation-features">
+<h3>ADI Presentation Features<a class="headerlink" href="#adi-presentation-features" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">description</span></code> on every page, as <a class="reference internal" href="#page-structure">Page Structure</a> requires.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">grid</span></code> and <code class="docutils literal notranslate"><span class="pre">card</span></code> for a small set of navigation choices on landing
+pages. Use ordinary links with summaries for longer catalogs.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">tab-set</span></code> and <code class="docutils literal notranslate"><span class="pre">tab-item</span></code> for mutually exclusive platform or shell
+instructions, never for steps that must all run.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">collapsible</span></code> for supplementary diagnostics or long logs. Keep
+prerequisites, required commands, and warnings visible.</p></li>
+<li><p>In pages under <code class="docutils literal notranslate"><span class="pre">doc/</span></code>, give a code block that shows the content of a
+file with a fixed path a <code class="docutils literal notranslate"><span class="pre">:caption:</span></code> naming the path; examples that have
+no fixed path need none. Use <code class="docutils literal notranslate"><span class="pre">:emphasize-lines:</span></code> when the reader must
+identify particular changes. Do not emphasize every line.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">:kbd:</span></code>, <code class="docutils literal notranslate"><span class="pre">:guilabel:</span></code>, and <code class="docutils literal notranslate"><span class="pre">:menuselection:</span></code> for keyboard
+shortcuts and UI actions.</p></li>
+<li><p>Add features when they improve navigation, comprehension, or maintenance,
+not to satisfy a quota. Follow the
+<a class="icon link reference external" href="https://analogdevicesinc.github.io/doctools/docs_guidelines/directives/" target="_blank" title="(in Doctools v0.5.5)"><span class="xref std std-doc">custom directives</span></a>
+and <a class="icon link reference external" href="https://analogdevicesinc.github.io/doctools/docs_guidelines/roles/" target="_blank" title="(in Doctools v0.5.5)"><span class="xref std std-doc">custom roles</span></a> guidance.</p></li>
+</ul>
+</section>
+<section id="reference-entries">
+<h3>Reference Entries<a class="headerlink" href="#reference-entries" title="Link to this heading"></a></h3>
+<p>Use one entry format per kind of thing, so that readers compare like with like.
+Write tables as <code class="docutils literal notranslate"><span class="pre">list-table</span></code> with <code class="docutils literal notranslate"><span class="pre">:header-rows:</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">:widths:</span></code>, and
+rows in the <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">-</span></code> form.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind of thing</p></th>
+<th class="head"><p>Columns or blocks</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>YAML keys</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Key</span> <span class="pre">|</span> <span class="pre">Type</span> <span class="pre">|</span> <span class="pre">Required</span> <span class="pre">|</span> <span class="pre">Default</span> <span class="pre">|</span> <span class="pre">Description</span></code></p></td>
+<td><p>One table per mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Errors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Message</span> <span class="pre">|</span> <span class="pre">Cause</span></code></p></td>
+<td><p>The message as the tool prints it.</p></td>
+</tr>
+<tr class="row-even"><td><p>CLI commands</p></td>
+<td><p>Synopsis, purpose, arguments, options, exit status, example</p></td>
+<td><p>Arguments <code class="docutils literal notranslate"><span class="pre">Argument</span> <span class="pre">|</span> <span class="pre">Type</span> <span class="pre">|</span> <span class="pre">Required</span> <span class="pre">|</span> <span class="pre">Description</span></code>; options
+<code class="docutils literal notranslate"><span class="pre">Option</span> <span class="pre">|</span> <span class="pre">Type</span> <span class="pre">|</span> <span class="pre">Default</span> <span class="pre">|</span> <span class="pre">Description</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shell commands and Make targets</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Command</span> <span class="pre">|</span> <span class="pre">Synopsis</span> <span class="pre">|</span> <span class="pre">Effect</span></code></p></td>
+<td><p>One row per command or target, as <code class="docutils literal notranslate"><span class="pre">list-table</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Environment variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">envvar::</span></code> entry</p></td>
+<td><p>On the page that owns the variable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="diagrams">
+<h3>Diagrams<a class="headerlink" href="#diagrams" title="Link to this heading"></a></h3>
+<p>Draw diagrams in Mermaid so that they are reviewable as text, and keep to one
+idea per diagram.</p>
+<ul>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">flowchart</span> <span class="pre">LR</span></code> for flows and <code class="docutils literal notranslate"><span class="pre">flowchart</span> <span class="pre">TB</span></code> for containment.</p></li>
+<li><p>Use short labels with <code class="docutils literal notranslate"><span class="pre">&lt;br/&gt;</span></code> for line breaks, and keep every source line
+under 80 columns.</p></li>
+<li><p>Colour nodes with the house palette, and always add
+<code class="docutils literal notranslate"><span class="pre">stroke:#333,color:#000</span></code>. The palette names runtime elements; reuse its
+fills for other diagrams when the element is a similar kind of thing:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 57.1%" />
+<col style="width: 42.9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Fill</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Definition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#FFE4B5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Node or segment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#90EE90</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Buffer or link</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#87CEEB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Executor or host</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#DDA0DD</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="documentation-templates.html"><span class="doc">Documentation Page Templates</span></a>: reusable page structures.</p></li>
+<li><p><a class="reference internal" href="../developer-guide/reviewing-documentation.html"><span class="doc">Review Documentation</span></a>: review checks.</p></li>
+<li><p><a class="reference internal" href="documentation-tooling.html"><span class="doc">Documentation Tooling</span></a> and <a class="reference internal" href="api-documentation.html"><span class="doc">API Documentation Comments</span></a>: rendering
+syntax.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+              <div class="related">
+                &nbsp;
+    <a href="ci-infrastructure.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Documentation CI</a>
+    <a href="documentation-templates.html" title="Next document (Alt+Shift+RightArrow)" class="next">Documentation Page Templates</a>
+              </div>
+          
+        </div>
+      </div>
+  </div>
+
+  <label id="cancel-area-show-toc" for="input-show-toc"></label>
+  <label id="cancel-area-show-localtoc" for="input-show-localtoc"></label>
+    <footer>
+      &#169;2024-2026, Analog Devices, Inc.
+      
+      |
+      Made with <a href="https://www.sphinx-doc.org/">Sphinx</a>
+      &amp; <a href="https://github.com/analogdevicesinc/doctools">Doctools</a>
+      
+    </footer>
+  </body>
+</html>

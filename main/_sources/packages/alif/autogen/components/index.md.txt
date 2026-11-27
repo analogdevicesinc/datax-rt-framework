@@ -1,0 +1,41 @@
+# Component Catalog
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+alif-pdm
+bayer-bin
+camera
+ethos-inference
+kws
+level-sink
+micronet-vad
+person-detect
+udp-frame-sink
+vad-control
+```
+
+This catalog is reference documentation for DataX-RT components.
+It is generated from component descriptors and is intended for looking up
+component IDs, signal contracts, configuration surfaces, and build integration
+metadata.
+
+## Catalog
+
+```{eval-rst}
+.. csv-table::
+	:header: "Component", "Role", "Input", "Output", "Summary"
+	:widths: 24 8 12 12 44
+
+	":doc:`alif-pdm <alif-pdm>`", "``source``", "—", "``float``", "PDM microphone source for Alif Ensemble SoCs (Zephyr DMIC API on the Alif PDM driver that packages/alif/zephyr/modules/modules.cmake fetches). Outputs deinterleaved float blocks in [-1, 1), one channel per selected PDM channel, in ascending channel order. The defaults capture the E8 DevKit's two onboard microphones. Needs the dxrt-alif-pdm snippet (the pdm devicetree node) and CONFIG_AUDIO_DMIC."
+	":doc:`bayer-bin <bayer-bin>`", "``process``", "``uint16_t``", "``uint8_t``, ``Rgb8``", "Bins each 2x2 Bayer quad of a RAW10 frame (uint16_t pixels, one channel per row, deinterleaved) into one 8-bit pixel at half the width and height. grey: the four 10-bit values summed and scaled to 8 bits (uint8_t, one channel per row). rgb: the quad's red, the mean of its two greens and its blue, each times its white-balance gain (Rgb8, 3 bytes, one channel per row)."
+	":doc:`camera <camera>`", "``source``", "—", "``uint16_t``", "OV5675 camera source on the Alif Ensemble E8 RTSS-HP, through Zephyr's video API on the Alif video drivers that packages/alif/zephyr/modules/modules.cmake fetches. One snapshot per poll into the devicetree's camera_frame region: whole 1296x972 RAW10 frames, one uint16_t per pixel, one channel per row. Needs the devicetree's cam node (alif/ensemble_e8_camera.dtsi) and CONFIG_VIDEO."
+	":doc:`ethos-inference <ethos-inference>`", "``process``", "``int8_t``", "``int8_t``", "Runs a Vela-compiled int8 TFLite model on this core's Ethos-U55 (TFLM with the Ethos-U operator; the operators Vela leaves to the CPU run on TFLM's reference kernels). Each input block fills the model's input tensor, and must hold at least as many bytes; each inference fills one output block. The app builds its models in with alif_ethos_models(), adds the NPU's devicetree node (alif/ensemble_e8_rtss_npu.dtsi) and enables CONFIG_TENSORFLOW_LITE_MICRO, CONFIG_ETHOS_U and the core's CONFIG_ETHOS_U55_<MACs> (128 on the RTSS-HE, 256 on the HP)."
+	":doc:`kws <kws>`", "``sink``", "``float``", "—", "Keyword spotter on a MicroNet model (Arm ML-Zoo). Takes 16 kHz float audio and every 60 ms classifies the last second on the Ethos-U55. Logs each word scoring at least the threshold, and lights the DevKit's LED0 on the keyword. Runs its own MFCC, so it can sit alone in a tap segment. Same setup as ethos-inference, plus the led1/led2 aliases."
+	":doc:`level-sink <level-sink>`", "``sink``", "``float``", "—", "Consumes float blocks and, about once a second, logs per channel the RMS, the RMS without DC, the peak (all in dBFS, full scale = 1.0), the mean and the clipped sample count, plus the sample rate measured from the blocks' arrival. Reports the first 8 channels."
+	":doc:`micronet-vad <micronet-vad>`", "``process``", "``float``", "``int8_t``", "Speech gate built on a MicroNet keyword spotter (Arm ML-Zoo). Takes 16 kHz float audio; each block that completes an MFCC frame classifies the last second on the Ethos-U55. Outputs two int8s, the top class and the window's peak in dBFS, for VadControlNode. Same setup as ethos-inference."
+	":doc:`person-detect <person-detect>`", "``process``", "``Rgb8``", "``uint16_t``", "Person detection on this core's Ethos-U NPU. Fits the RGB frame into the model input,  runs a Vela-compiled int8 detector whose graph decodes its own boxes (Synaptics' sr100_person_detection: two corner outputs [1, N, 2] in input pixels and a score output [1, N, 1]; found by shape, quantization read from the model), keeps the candidates scoring at least the threshold, removes overlaps (greedy NMS) and maps the boxes back to frame pixels. Input: an RGB frame (Rgb8, bayer-bin's rgb format). Output (uint16_t): the detection count, then max-detections slots of x1, y1, x2, y2 and score (per mille), best first. A failed inference gives an empty block. The app builds the model in with alif_ethos_models(), adds the NPU's devicetree node (alif/ensemble_e8_rtss_npu.dtsi) and enables CONFIG_TENSORFLOW_LITE_MICRO, CONFIG_ETHOS_U and the core's CONFIG_ETHOS_U55_<MACs>."
+	":doc:`udp-frame-sink <udp-frame-sink>`", "``process``", "``uint8_t``, ``uint16_t``, ``Rgb8``", "``uint8_t``, ``uint16_t``, ``Rgb8``", "Sends blocks over UDP from local-port to peer-port of CONFIG_NET_CONFIG_PEER_IPV4_ADDR. frame mode: 8-bit frames (one channel per row, deinterleaved), whole rows per datagram, each led by four little-endian uint16_t: frame number, first row, width, height. A grey frame goes as it is, an RGB frame (Rgb8) as three planes, R, G, B, with three times the height in the header. The e8_camera example's scripts/view_camera.py reassembles them (--rgb for RGB). block mode: one datagram per block, a little-endian uint16_t block number, then the buffer's bytes (at most 1470). Blocks that arrive before the network interface is up are dropped, but numbered. Needs CONFIG_NETWORKING, CONFIG_NET_SOCKETS and CONFIG_NET_CONFIG_SETTINGS (for the peer address). With forward, passes each block on."
+	":doc:`vad-control <vad-control>`", "``sink``", "``int8_t``", "—", "Gates a keyword spotter on micronet-vad's results. A window is speech when the model doesn't hear _silence_ and its peak is above floor-dbfs. After onset-frames speech windows it taps the microphone node into the tap segment's KWS node and lights the DevKit's listening LED; after hangover-frames silent windows it clears the tap. Takes the PipelineManager, the chain and the node to tap in its constructor, so the application registers it with a NodeFactory lambda after creating the manager, as e8_mic_vad_kws does."
+```

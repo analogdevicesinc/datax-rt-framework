@@ -1,0 +1,40 @@
+# `bayer-bin`
+
+Bins each 2x2 Bayer quad of a RAW10 frame (uint16_t pixels, one channel per row, deinterleaved) into one 8-bit pixel at half the width and height. grey: the four 10-bit values summed and scaled to 8 bits (uint8_t, one channel per row). rgb: the quad's red, the mean of its two greens and its blue, each times its white-balance gain (Rgb8, 3 bytes, one channel per row).
+
+This page documents the static contract and integration metadata for the
+`bayer-bin` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `bayer-bin` |
+| Role | `process` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | `uint16_t` |
+| Output | `uint8_t`, `Rgb8` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `format` | `string` | `grey` | grey or rgb | — |
+| `pattern` | `string` | `grbg` | rgb only: the colours of the quad's top-left, top-right, bottom-left and bottom-right pixels (rggb, bggr, grbg or gbrg); depends on the sensor mode's mirror and flip | — |
+| `gain-r` | `float` | `1.0` | rgb only: white-balance gain of red | — |
+| `gain-g` | `float` | `1.0` | rgb only: white-balance gain of green | — |
+| `gain-b` | `float` | `1.0` | rgb only: white-balance gain of blue | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `BayerBinNode` |
+| Header | `alif/modules/bayer_bin_node.hpp` |
+| CMake module | `alif::bayer_bin` |
+

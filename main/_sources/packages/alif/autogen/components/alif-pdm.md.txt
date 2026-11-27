@@ -1,0 +1,38 @@
+# `alif-pdm`
+
+PDM microphone source for Alif Ensemble SoCs (Zephyr DMIC API on the Alif PDM driver that packages/alif/zephyr/modules/modules.cmake fetches). Outputs deinterleaved float blocks in [-1, 1), one channel per selected PDM channel, in ascending channel order. The defaults capture the E8 DevKit's two onboard microphones. Needs the dxrt-alif-pdm snippet (the pdm devicetree node) and CONFIG_AUDIO_DMIC.
+
+This page documents the static contract and integration metadata for the
+`alif-pdm` component.
+
+## Summary
+
+| Field | Value |
+| ----- | ----- |
+| Component ID | `alif-pdm` |
+| Role | `source` |
+| Descriptor type | `node` |
+
+## Signal Contract
+
+| Direction | Types |
+| --------- | ----- |
+| Input | — |
+| Output | `float` |
+
+## Parameters
+
+| Name | Type | Default | Description | Constraints |
+| ---- | ---- | ------- | ----------- | ----------- |
+| `channels` | `string` | `4;5` | PDM channels 0-7, ';'-separated (DevKit onboard mics: 4 and 5) | — |
+| `num-samples` | `uint` | `256` | Samples per channel in each output buffer; times the channel count, it must be even and at most 32767 | — |
+| `mode` | `uint` | `1` | Alif PDM mode (pdm_alif.h PDM_MODE_*): 0 microphone sleep, 1 standard voice 512 clk, 2 high quality 512 clk, 3 high quality 768 clk, 4 high quality 1024 clk, 5 wide band 1536 clk, 6 full band 2400 clk, 7 full band 3071 clk, 8 ultrasound 4800 clk, 9 ultrasound 96 kHz | — |
+
+## Build Integration
+
+| Field | Value |
+| ----- | ----- |
+| C++ class | `AlifPdmNode` |
+| Header | `alif/modules/zephyr/alif_pdm_node.hpp` |
+| CMake module | `alif::pdm` |
+
