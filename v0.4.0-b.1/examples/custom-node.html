@@ -470,7 +470,7 @@ implement the node.</p>
 </li>
 <li><p><strong>Declare the node.</strong></p>
 <p>Create <code class="docutils literal notranslate"><span class="pre">src/moving_average_node.hpp</span></code> with the following content, also
-available in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/src/moving_average_node.hpp" target="_blank">src/moving_average_node.hpp</a>:</p>
+available in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/src/moving_average_node.hpp" target="_blank">src/moving_average_node.hpp</a>:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/*</span>
 <span class="cm"> * Copyright (c) 2026 Analog Devices, Inc.</span>
 <span class="cm"> *</span>
@@ -521,7 +521,7 @@ the ATL conventions.</p>
 </li>
 <li><p><strong>Configure the buffers and initialize history.</strong></p>
 <p>Create <code class="docutils literal notranslate"><span class="pre">src/moving_average_node.cpp</span></code> with the beginning of
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/src/moving_average_node.cpp" target="_blank">src/moving_average_node.cpp</a>:</p>
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/src/moving_average_node.cpp" target="_blank">src/moving_average_node.cpp</a>:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/*</span>
 <span class="cm"> * Copyright (c) 2026 Analog Devices, Inc.</span>
 <span class="cm"> *</span>
@@ -711,7 +711,7 @@ generator or cached input, clean or recreate it first; see the
 </li>
 <li><p><strong>Describe your node.</strong></p>
 <p>Create <code class="docutils literal notranslate"><span class="pre">src/moving_average_node.yaml</span></code> with the contents of
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/src/moving_average_node.yaml" target="_blank">src/moving_average_node.yaml</a>:</p>
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/src/moving_average_node.yaml" target="_blank">src/moving_average_node.yaml</a>:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Copyright (c) 2026 Analog Devices, Inc.</span>
 <span class="c1"># SPDX-License-Identifier: BSD-3-Clause</span>
 
@@ -787,7 +787,7 @@ output appears.</p>
 <p>These optional sections connect your implementation to the supplied
 application.</p>
 <section id="module-registration-cmakelists-txt">
-<h3>Module Registration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#module-registration-cmakelists-txt" title="Link to this heading"></a></h3>
+<h3>Module Registration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#module-registration-cmakelists-txt" title="Link to this heading"></a></h3>
 <p>The supplied build file registers your source as <code class="docutils literal notranslate"><span class="pre">dxrt::moving_average</span></code>
 and links the same implementation into the app and tests:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">register_module</span><span class="p">(</span>
@@ -806,7 +806,7 @@ and links the same implementation into the app and tests:</p>
 keyword reference.</p>
 </section>
 <section id="factory-and-chain-src-main-cpp">
-<h3>Factory and Chain: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#factory-and-chain-src-main-cpp" title="Link to this heading"></a></h3>
+<h3>Factory and Chain: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#factory-and-chain-src-main-cpp" title="Link to this heading"></a></h3>
 <p>The driver’s <code class="docutils literal notranslate"><span class="pre">pipeline</span></code> gives all three nodes host ID <code class="docutils literal notranslate"><span class="pre">0</span></code>. It configures
 the counter to emit four samples from <code class="docutils literal notranslate"><span class="pre">2</span></code> to <code class="docutils literal notranslate"><span class="pre">8</span></code>, and gives your node a
 two-sample window. Its factory associates each node ID with its C++ type:</p>
@@ -821,7 +821,7 @@ thread. <code class="docutils literal notranslate"><span class="pre">CaptureNode
 driver’s numerical check.</p>
 </section>
 <section id="node-tests-tests-moving-average-node-test-cpp">
-<h3>Node Tests: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/tests/moving_average_node_test.cpp" target="_blank">tests/moving_average_node_test.cpp</a><a class="headerlink" href="#node-tests-tests-moving-average-node-test-cpp" title="Link to this heading"></a></h3>
+<h3>Node Tests: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/tests/moving_average_node_test.cpp" target="_blank">tests/moving_average_node_test.cpp</a><a class="headerlink" href="#node-tests-tests-moving-average-node-test-cpp" title="Link to this heading"></a></h3>
 <p>The tests cover zero-filled startup, history across buffers, channel
 independence, both buffer layouts, backpressure, window changes and bounds,
 input rejection, and stop/start reset. Rejection tests deliberately emit
@@ -883,7 +883,7 @@ shows the same <code class="docutils literal notranslate"><span class="pre">PASS
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure<span class="w"> </span>--no-tests<span class="o">=</span>error
 </pre></div>
 </div>
-<div class="clear-left"></div></div></div><p>Its <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/custom_node/CMakePresets.json" target="_blank">CMakePresets.json</a> also provides a configure/build/test workflow:</p>
+<div class="clear-left"></div></div></div><p>Its <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/custom_node/CMakePresets.json" target="_blank">CMakePresets.json</a> also provides a configure/build/test workflow:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>

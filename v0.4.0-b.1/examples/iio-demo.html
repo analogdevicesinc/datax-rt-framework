@@ -909,7 +909,7 @@ confirms connectivity but not sample accuracy.</p>
 <p>This optional walkthrough preserves the details behind the tutorial.</p>
 <section id="build-configuration-cmakelists-txt">
 <h3>Build Configuration: CMakeLists.txt<a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/iio_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a> provides platform and target defaults before initializing the
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/iio_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a> provides platform and target defaults before initializing the
 framework:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="p">(</span><span class="s">DXRT_PLATFORM</span><span class="w"> </span><span class="s2">"zephyr"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Framework platform layer"</span><span class="p">)</span>
 <span class="nb">set</span><span class="p">(</span><span class="s">DXRT_TARGET</span><span class="w"> </span><span class="s2">"apard32690/max32690/m4"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Target board/SoC/subsystem"</span><span class="p">)</span>
@@ -923,7 +923,7 @@ modules.</p>
 </section>
 <section id="identifiers-and-chains-src-main-cpp">
 <h3>Identifiers and Chains: src/main.cpp<a class="headerlink" href="#identifiers-and-chains-src-main-cpp" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/iio_demo/src/main.cpp" target="_blank">src/main.cpp</a> defines stable node IDs and a <code class="docutils literal notranslate"><span class="pre">PIPELINE</span></code> containing two
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/iio_demo/src/main.cpp" target="_blank">src/main.cpp</a> defines stable node IDs and a <code class="docutils literal notranslate"><span class="pre">PIPELINE</span></code> containing two
 chains.
 Chain 1 consumes counter samples through one gain and a null sink. Chain 2
 adds a second gain and ends at an IIO sink. The shared counter and first gain
@@ -971,7 +971,7 @@ framework’s manager and server implementation.</p>
 </section>
 <section id="consuming-samples-src-null-sink-node-hpp">
 <h3>Consuming Samples: src/null_sink_node.hpp<a class="headerlink" href="#consuming-samples-src-null-sink-node-hpp" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/iio_demo/src/null_sink_node.hpp" target="_blank">src/null_sink_node.hpp</a> implements the example-owned sink. Configuration
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/iio_demo/src/null_sink_node.hpp" target="_blank">src/null_sink_node.hpp</a> implements the example-owned sink. Configuration
 stores its input buffer and leaves no output. Polling releases each filled
 input so upstream nodes can produce another block:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m_input</span><span class="o">-&gt;</span><span class="n">is_filled</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
@@ -983,8 +983,8 @@ input so upstream nodes can produce another block:</p>
 </section>
 <section id="configuration-and-board-assets">
 <h3>Configuration and Board Assets<a class="headerlink" href="#configuration-and-board-assets" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/iio_demo/prj.conf" target="_blank">prj.conf</a> supplies the common C/C++ runtime, memory, threading, and logging
-configuration. <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/tree/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/iio_demo/boards" target="_blank">boards/</a> contains the MAX32690 configuration and devicetree
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/iio_demo/prj.conf" target="_blank">prj.conf</a> supplies the common C/C++ runtime, memory, threading, and logging
+configuration. <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/tree/a6afd49f4cf627508173e6d72083b22604060893/examples/iio_demo/boards" target="_blank">boards/</a> contains the MAX32690 configuration and devicetree
 overlay. The overlay selects USB CDC ACM for IIO and configures the board’s
 AD7124 integration.</p>
 <p>These files must accompany the application when it is copied.

@@ -428,9 +428,9 @@ outside the workspace. That directory must not already exist.</p>
 </div>
 <div class="clear-left"></div></div></div></li>
 <li><p><strong>Inspect the package files.</strong></p>
-<p>The package root contains <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a>, which identifies the package.
-Its <code class="docutils literal notranslate"><span class="pre">examples/dummy_example/</span></code> directory contains <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a> and
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a>. The <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/cim.mk" target="_blank">cim.mk</a> file provides optional workspace Make integration;
+<p>The package root contains <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a>, which identifies the package.
+Its <code class="docutils literal notranslate"><span class="pre">examples/dummy_example/</span></code> directory contains <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a> and
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a>. The <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/cim.mk" target="_blank">cim.mk</a> file provides optional workspace Make integration;
 CMake does not read it.</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
@@ -539,8 +539,8 @@ status <code class="docutils literal notranslate"><span class="pre">0</span></co
 <h2>Code Walkthrough<a class="headerlink" href="#code-walkthrough" title="Link to this heading"></a></h2>
 <p>These optional notes explain why each step worked.</p>
 <section id="package-identity-dxrt-package-yaml">
-<h3>Package Identity: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a><a class="headerlink" href="#package-identity-dxrt-package-yaml" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a> sits at the package root and identifies the package:</p>
+<h3>Package Identity: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a><a class="headerlink" href="#package-identity-dxrt-package-yaml" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/dxrt-package.yaml" target="_blank">dxrt-package.yaml</a> sits at the package root and identifies the package:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dummy-external</span>
 <span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"0.0.1"</span>
 <span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dummy External Package</span>
@@ -562,15 +562,15 @@ are named without their <code class="docutils literal notranslate"><span class="
 the variable, or open a new shell, after deleting the copy.</p>
 </section>
 <section id="build-configuration-cmakelists-txt">
-<h3>Build Configuration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a> is an ordinary CMake project with one executable:</p>
+<h3>Build Configuration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/CMakeLists.txt" target="_blank">CMakeLists.txt</a> is an ordinary CMake project with one executable:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">project</span><span class="p">(</span><span class="s">dummy_external_package_example</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">C</span><span class="p">)</span>
 
 <span class="nb">add_executable</span><span class="p">(</span><span class="s">dummy_external_example</span><span class="w"> </span><span class="s">main.c</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">-S</span> <span class="pre">.</span> <span class="pre">-B</span> <span class="pre">build</span></code> reads this file and generates the build system in
-<code class="docutils literal notranslate"><span class="pre">build/</span></code>. <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span></code> compiles <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a> and links the executable.
+<code class="docutils literal notranslate"><span class="pre">build/</span></code>. <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span></code> compiles <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a> and links the executable.
 The starter needs no framework libraries; an application that uses them would
 add <code class="docutils literal notranslate"><span class="pre">find_package(DataxRtFramework</span> <span class="pre">...)</span></code> and the required modules. It finds
 the framework through <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code>, which workspace activation sets.
@@ -578,8 +578,8 @@ If <code class="docutils literal notranslate"><span class="pre">build/</span></c
 or target, clean or recreate it first; see the <a class="reference external" href="../reference/cmake-integration.html#cmake-build-directories">CMake build directory rule</a>.</p>
 </section>
 <section id="program-main-c">
-<h3>Program: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a><a class="headerlink" href="#program-main-c" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a> prints the greeting and exits with status <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<h3>Program: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a><a class="headerlink" href="#program-main-c" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/external_package/examples/dummy_example/main.c" target="_blank">main.c</a> prints the greeting and exits with status <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 </section>
 </section>
 <section id="next-steps">

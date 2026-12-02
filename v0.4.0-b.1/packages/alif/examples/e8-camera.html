@@ -912,7 +912,7 @@ arena it uses. Once the Ethernet link is up, the two sinks log
 </section>
 <section id="view-the-detections">
 <h2>View the Detections<a class="headerlink" href="#view-the-detections" title="Link to this heading"></a></h2>
-<p>On the PC, from the example directory, <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/examples/e8_camera/scripts/view_person.py" target="_blank">scripts/view_person.py</a> receives both
+<p>On the PC, from the example directory, <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/examples/e8_camera/scripts/view_person.py" target="_blank">scripts/view_person.py</a> receives both
 streams and shows the preview with the boxes drawn on it, and the frame rate:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
@@ -923,7 +923,7 @@ streams and shows the preview with the boxes drawn on it, and the frame rate:</p
 <div class="clear-left"></div></div></div><p>Allow UDP 5014 and 5015 in the PC’s firewall.
 Make sure the WSL2’s configuration is mirrored for this to work.
 Otherwise this can be tested from the Windows Command Prompt.</p>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/examples/e8_camera/scripts/view_camera.py" target="_blank">scripts/view_camera.py</a> shows the preview alone with <code class="docutils literal notranslate"><span class="pre">ffplay</span></code> (part of
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/examples/e8_camera/scripts/view_camera.py" target="_blank">scripts/view_camera.py</a> shows the preview alone with <code class="docutils literal notranslate"><span class="pre">ffplay</span></code> (part of
 FFmpeg). Its <code class="docutils literal notranslate"><span class="pre">--rgb</span></code> option reorders the colour planes for ffplay’s
 <code class="docutils literal notranslate"><span class="pre">gbrp</span></code> format:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
@@ -965,7 +965,7 @@ nodes. The shell has no login, so only use it on a trusted network.</p>
 </section>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>The pipeline is in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/examples/e8_camera/src/host_config.hpp" target="_blank">src/host_config.hpp</a>:</p>
+<p>The pipeline is in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/examples/e8_camera/src/host_config.hpp" target="_blank">src/host_config.hpp</a>:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Bin</span></code>: <code class="docutils literal notranslate"><span class="pre">format</span></code> (<code class="docutils literal notranslate"><span class="pre">rgb</span></code>, or <code class="docutils literal notranslate"><span class="pre">grey</span></code>), <code class="docutils literal notranslate"><span class="pre">pattern</span></code>, the Bayer order of
 the camera mode (the colours of a 2x2 quad’s top-left, top-right,

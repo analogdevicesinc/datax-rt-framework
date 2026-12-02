@@ -923,8 +923,8 @@ prove that the ADC is producing valid samples.</p>
 <h2>Code Walkthrough<a class="headerlink" href="#code-walkthrough" title="Link to this heading"></a></h2>
 <p>This optional walkthrough preserves the details behind the tutorial.</p>
 <section id="build-configuration-cmakelists-txt">
-<h3>Build Configuration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a> selects the bare-metal platform and native board integration
+<h3>Build Configuration: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a><a class="headerlink" href="#build-configuration-cmakelists-txt" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/CMakeLists.txt" target="_blank">CMakeLists.txt</a> selects the bare-metal platform and native board integration
 before framework initialization:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="p">(</span><span class="s">DXRT_PLATFORM</span><span class="w"> </span><span class="s2">"noos"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Framework platform layer"</span><span class="p">)</span>
 <span class="nb">set</span><span class="p">(</span><span class="s">DXRT_TARGET</span><span class="w"> </span><span class="s2">"apard32690/max32690/m4"</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">"Target board/SoC/subsystem"</span><span class="p">)</span>
@@ -952,7 +952,7 @@ root. The executable links the modules used by its factory:</p>
 </pre></div>
 </div>
 <p>Board drivers, console integration, and flashing remain framework-owned.
-This example has no application Kconfig file. <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/CMakePresets.json" target="_blank">CMakePresets.json</a> is a
+This example has no application Kconfig file. <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/CMakePresets.json" target="_blank">CMakePresets.json</a> is a
 developer convenience, not a prerequisite for the commands above.</p>
 <div><div class="collapsible docutils">
 <input class="collapsible_input" id="756cd764ad0d818565fea3fca9a97cb0c0189506" name="756cd764ad0d818565fea3fca9a97cb0c0189506" type="checkbox"></input><label for="756cd764ad0d818565fea3fca9a97cb0c0189506"><p>Advanced: Enable debug logging</p>
@@ -964,8 +964,8 @@ is <code class="docutils literal notranslate"><span class="pre">3</span></code>.
 </div>
 </div></section>
 <section id="identifiers-and-pipeline-src-main-cpp">
-<h3>Identifiers and Pipeline: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#identifiers-and-pipeline-src-main-cpp" title="Link to this heading"></a></h3>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a> gives the acquisition source, gain, filter, sink, tap, and
+<h3>Identifiers and Pipeline: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#identifiers-and-pipeline-src-main-cpp" title="Link to this heading"></a></h3>
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a> gives the acquisition source, gain, filter, sink, tap, and
 counter distinct IDs:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="nc">NodeIds</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">NodeId</span>
 <span class="p">{</span>
@@ -999,7 +999,7 @@ in the pipeline, so its registration does not enable filtering. Adapt the
 pipeline parameters and active node list when changing the acquisition task.</p>
 </section>
 <section id="board-startup-and-node-factory-src-main-cpp">
-<h3>Board Startup and Node Factory: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#board-startup-and-node-factory-src-main-cpp" title="Link to this heading"></a></h3>
+<h3>Board Startup and Node Factory: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#board-startup-and-node-factory-src-main-cpp" title="Link to this heading"></a></h3>
 <p>Startup selects the MAX32690 internal oscillator, updates the core-clock
 value, and initializes the console:</p>
 <div class="admonition important">
@@ -1039,7 +1039,7 @@ order when adapting this pattern:</p>
 </div>
 </section>
 <section id="lifecycle-and-polling-src-main-cpp">
-<h3>Lifecycle and Polling: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#lifecycle-and-polling-src-main-cpp" title="Link to this heading"></a></h3>
+<h3>Lifecycle and Polling: <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/no_os_demo/src/main.cpp" target="_blank">src/main.cpp</a><a class="headerlink" href="#lifecycle-and-polling-src-main-cpp" title="Link to this heading"></a></h3>
 <p>The tap has a buffer-size parameter of <code class="docutils literal notranslate"><span class="pre">256</span></code>. The application then prepares
 and starts chain <code class="docutils literal notranslate"><span class="pre">1</span></code>:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span><span class="o">-&gt;</span><span class="n">init_tap</span><span class="p">(</span>

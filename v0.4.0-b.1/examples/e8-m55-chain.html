@@ -900,7 +900,7 @@ generated on the HE core crossed the shared-memory link to the HP core.</p>
 </section>
 <section id="code-walkthrough">
 <h2>Code Walkthrough<a class="headerlink" href="#code-walkthrough" title="Link to this heading"></a></h2>
-<p>The pipeline definition in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/e8_m55_chain/src/host_config.hpp" target="_blank">host_config.hpp</a> assigns the sine-wave source to
+<p>The pipeline definition in <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/e8_m55_chain/src/host_config.hpp" target="_blank">host_config.hpp</a> assigns the sine-wave source to
 <code class="docutils literal notranslate"><span class="pre">HostHe</span></code> and the gain and sink to <code class="docutils literal notranslate"><span class="pre">HostHp</span></code>. The same definition is
 available to both firmware images:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="p">{.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeSineWave</span><span class="p">,</span>
@@ -917,12 +917,12 @@ available to both firmware images:</p>
 <span class="p">{.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NodeSink</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HostHp</span><span class="p">},</span>
 </pre></div>
 </div>
-<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/e8_m55_chain/src/main_rtss_he.cpp" target="_blank">main_rtss_he.cpp</a> registers <code class="docutils literal notranslate"><span class="pre">SineWaveNode</span></code> and runs the HE host.
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/e8_m55_chain/src/main_rtss_hp.cpp" target="_blank">main_rtss_hp.cpp</a> creates the pipeline manager, registers the gain and log
+<p><a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/e8_m55_chain/src/main_rtss_he.cpp" target="_blank">main_rtss_he.cpp</a> registers <code class="docutils literal notranslate"><span class="pre">SineWaveNode</span></code> and runs the HE host.
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/e8_m55_chain/src/main_rtss_hp.cpp" target="_blank">main_rtss_hp.cpp</a> creates the pipeline manager, registers the gain and log
 sink, and services the chain. The <code class="docutils literal notranslate"><span class="pre">make_link()</span></code> helper in
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/e8_m55_chain/src/host_config.hpp" target="_blank">host_config.hpp</a> points both cores at opposite sides of the shared-memory
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/e8_m55_chain/src/host_config.hpp" target="_blank">host_config.hpp</a> points both cores at opposite sides of the shared-memory
 rings.</p>
-<p><code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> selects the core; <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/examples/e8_m55_chain/CMakeLists.txt" target="_blank">CMakeLists.txt</a> uses it to add that core’s
+<p><code class="docutils literal notranslate"><span class="pre">DXRT_TARGET</span></code> selects the core; <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/examples/e8_m55_chain/CMakeLists.txt" target="_blank">CMakeLists.txt</a> uses it to add that core’s
 entry point and node modules. See <a class="reference external" href="../explanation/pipeline-architecture.html">Pipeline Architecture</a> for the
 manager/host model.</p>
 </section>

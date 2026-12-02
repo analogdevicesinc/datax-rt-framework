@@ -489,7 +489,7 @@ CONFIG_ETHOS_U=y
 </div>
 <p>The NPU driver and TFLM come from the <code class="docutils literal notranslate"><span class="pre">hal_ethos_u</span></code> and <code class="docutils literal notranslate"><span class="pre">tflite-micro</span></code>
 west projects, which the workspace manifest
-(<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/zephyr/west.yml" target="_blank">zephyr/west.yml</a>) already pulls in.
+(<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/zephyr/west.yml" target="_blank">zephyr/west.yml</a>) already pulls in.
 <code class="docutils literal notranslate"><span class="pre">tflite-micro</span></code> is in Zephyr’s <code class="docutils literal notranslate"><span class="pre">optional</span></code> group, which the manifest
 enables.</p>
 </section>
@@ -557,11 +557,11 @@ example’s <code class="docutils literal notranslate"><span class="pre">0x80400
 directory that holds them. It defaults to <code class="docutils literal notranslate"><span class="pre">$WORKSPACE/ethos_models</span></code>.</p>
 <p>An example can fetch its own with <code class="docutils literal notranslate"><span class="pre">alif_fetch_ml_zoo_model(&lt;model&gt;</span>
 <span class="pre">&lt;ML-Zoo</span> <span class="pre">models/</span> <span class="pre">directory&gt;</span> <span class="pre">&lt;SHA-256&gt;)</span></code>, from
-<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/modules/cmake/ethos_models.cmake" target="_blank">ethos_models.cmake</a>.
+<a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/modules/cmake/ethos_models.cmake" target="_blank">ethos_models.cmake</a>.
 It downloads <code class="docutils literal notranslate"><span class="pre">&lt;model&gt;.tflite</span></code> from Arm’s ML-Zoo at a pinned commit into
 <code class="docutils literal notranslate"><span class="pre">DXRT_ETHOS_MODEL_DIR</span></code>, checks the SHA-256, and reuses a file that is
 already there. <code class="docutils literal notranslate"><span class="pre">e8_mic_vad_kws</span></code> fetches MicroNet small and medium this way
-in its <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/examples/e8_mic_vad_kws/CMakeLists.txt" target="_blank">CMakeLists.txt</a>. When <code class="docutils literal notranslate"><span class="pre">DXRT_ETHOS_MODEL_DIR</span></code> is
+in its <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/examples/e8_mic_vad_kws/CMakeLists.txt" target="_blank">CMakeLists.txt</a>. When <code class="docutils literal notranslate"><span class="pre">DXRT_ETHOS_MODEL_DIR</span></code> is
 empty, the example uses <code class="docutils literal notranslate"><span class="pre">&lt;build&gt;/ethos_models</span></code> instead.</p>
 <p>For a model hosted elsewhere, <code class="docutils literal notranslate"><span class="pre">alif_fetch_model(&lt;model&gt;</span> <span class="pre">&lt;URL&gt;</span> <span class="pre">&lt;SHA-256&gt;)</span></code>
 does the same from any URL; pin the URL to one revision so the SHA-256 stays
@@ -659,11 +659,11 @@ within the ITCM.</p></li>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$DATAX_RT_FRAMEWORK_WORKSPACE</span><span class="s2">"</span><span class="w"> </span>e8_mic_vad_kws-flash
 </pre></div>
 </div>
-<div class="clear-left"></div></div></div><p>Underneath, it calls <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/lib/target/alif/ae822fa0e5597ls0/ensemble_e8_dk/scripts/flash.sh" target="_blank">flash.sh</a> with the
+<div class="clear-left"></div></div></div><p>Underneath, it calls <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/lib/target/alif/ae822fa0e5597ls0/ensemble_e8_dk/scripts/flash.sh" target="_blank">flash.sh</a> with the
 two images and one <code class="docutils literal notranslate"><span class="pre">--xip</span> <span class="pre">&lt;file&gt;&#64;&lt;address&gt;</span></code> for each line of
 <code class="docutils literal notranslate"><span class="pre">xip_images.txt</span></code>. <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> writes one Secure Enclave TOC package, so
 both cores are flashed together every time. For your own application, copy
-the flash target from the example’s <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/bf5cc4e1c22b21be04f2fa70776a945d5977e0d8/packages/alif/examples/e8_mic_vad_kws/cim.mk" target="_blank">cim.mk</a>.</p>
+the flash target from the example’s <a class="icon link reference external" href="https://github.com/analogdevicesinc/datax-rt-framework/blob/a6afd49f4cf627508173e6d72083b22604060893/packages/alif/examples/e8_mic_vad_kws/cim.mk" target="_blank">cim.mk</a>.</p>
 </section>
 </section>
 
